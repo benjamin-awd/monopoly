@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.9](https://github.com/benjamin-awd/monopoly/compare/v0.23.8...v0.23.9) (2026-12-02)
+
+
+### Bug Fixes
+
+* **statements:** read subtotals printed in parentheses ([fb93af9](https://github.com/benjamin-awd/monopoly/commit/fb93af92fddfe54fb28caca22b6971e28cccd5f4))
+
 ## [0.23.8](https://github.com/benjamin-awd/monopoly/compare/v0.23.7...v0.23.8) (2026-11-27)
 
 
