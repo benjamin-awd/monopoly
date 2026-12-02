@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796063150679,
+  "lastUpdate": 1796221448930,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -2601,6 +2601,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.76542055488,
             "range": "± 0.005211423091777254",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "160968744+wavebyrd@users.noreply.github.com",
+            "name": "wavebyrd",
+            "username": "wavebyrd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "fb93af92fddfe54fb28caca22b6971e28cccd5f4",
+          "message": "fix(statements): read subtotals printed in parentheses",
+          "timestamp": "2026-12-02T22:22:59+08:00",
+          "tree_id": "743a2a50c47ae176e5fd7ad41977f3b39272d2e6",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/fb93af92fddfe54fb28caca22b6971e28cccd5f4"
+        },
+        "date": 1796221448590,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.53736913148,
+            "range": "± 0.11284103122498317",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.77232326458,
+            "range": "± 0.0101824108506407",
             "unit": "s"
           }
         ]
