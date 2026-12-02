@@ -4,6 +4,7 @@ import re
 
 from monopoly.constants import Columns, SharedPatterns
 from monopoly.pdf import PdfPage
+from monopoly.statements.transaction import strip_non_numeric
 
 _NUMBER_RE = re.compile(r"[\d.,]+")
 _DECIMAL_RE = re.compile(r"\d+\.\d+$")
@@ -48,5 +49,5 @@ class NumberExtractor:
             subtotals.extend(
                 match.groupdict()[Columns.AMOUNT] for line in page.lines if (match := _SUBTOTAL_RE.search(line))
             )
-        cleaned_subtotals = [float(amount.replace(",", "")) for amount in subtotals]
+        cleaned_subtotals = [float(strip_non_numeric(amount)) for amount in subtotals]
         return sum(cleaned_subtotals)

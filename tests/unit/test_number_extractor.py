@@ -105,6 +105,15 @@ class TestNumberExtractorGetSubtotalSum:
 
         assert result == 1234.56
 
+    def test_handles_subtotal_in_parentheses(self):
+        """Test that a subtotal printed in parentheses is read as a number."""
+        pages = [PdfPage(raw_text="sub total (25.00)")]
+        extractor = NumberExtractor(pages)
+
+        result = extractor._get_subtotal_sum()
+
+        assert result == 25.00
+
     def test_sums_across_multiple_pages(self):
         """Test that subtotals are summed across multiple pages."""
         pages = [
