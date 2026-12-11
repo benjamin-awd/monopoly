@@ -70,3 +70,20 @@ def test_missing_header_on_page_yields_no_layout():
     assert statement.get_withdrawal_pos(0) is None
     assert statement.get_deposit_pos(0) is None
     assert statement.column_layouts[0] is None
+
+
+def test_amount_also_in_description_is_placed_by_its_own_column():
+    header = "DATE     DESCRIPTION                  WITHDRAWAL       DEPOSIT"
+    config = StatementConfig(
+        statement_type=EntryType.DEBIT,
+        header_pattern=re.compile(r"(WITHDRAWAL.*DEPOSIT)"),
+        transaction_pattern=re.compile(
+            r"(?P<transaction_date>\d{2} \w{3})\s+(?P<description>.*?)\s+(?P<amount>\d+\.\d{2})$"
+        ),
+        statement_date_pattern=re.compile(""),
+        transaction_date_order=DateOrder("DMY"),
+    )
+    page = PdfPage(f"{header}\n15 OCT   REFUND 50.00                                   50.00\n")
+    statement = DebitStatement([page], "bank", config, header.lower())
+
+    assert statement.transactions[0].direction is Direction.CREDIT
