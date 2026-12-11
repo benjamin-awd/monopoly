@@ -2,7 +2,7 @@ import logging
 import re
 from functools import cached_property
 
-from monopoly.constants import Direction, EntryType
+from monopoly.constants import Columns, Direction, EntryType
 from monopoly.statements.column_layout import ColumnLayout
 from monopoly.statements.safety import sums_reconcile
 from monopoly.statements.transaction import RawTransaction
@@ -52,8 +52,7 @@ class DebitStatement(BaseStatement):
         if raw_transaction.match is None:
             msg = "RawTransaction.match is required for direction detection"
             raise ValueError(msg)
-        line = raw_transaction.match.string
-        return line.find(raw_transaction.amount) + len(raw_transaction.amount) - 1
+        return raw_transaction.match.end(Columns.AMOUNT) - 1
 
     def get_withdrawal_pos(self, page_number: int) -> int | None:
         return self._first_column_pos(["withdraw", "debit", r"from\ your\ account"], page_number)
