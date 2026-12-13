@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.9](https://github.com/benjamin-awd/monopoly/compare/v0.23.8...v0.23.9) (2026-12-13)
+
+
+### Bug Fixes
+
+* **statements:** place a debit statement amount by its own match position ([e5b0e92](https://github.com/benjamin-awd/monopoly/commit/e5b0e92762c106a6901450c12e53617330acbae4))
+* **statements:** read subtotals printed in parentheses ([fb93af9](https://github.com/benjamin-awd/monopoly/commit/fb93af92fddfe54fb28caca22b6971e28cccd5f4))
+
 ## [0.23.8](https://github.com/benjamin-awd/monopoly/compare/v0.23.7...v0.23.8) (2026-11-27)
 
 
