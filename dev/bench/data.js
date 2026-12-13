@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796669108614,
+  "lastUpdate": 1797131577250,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -2671,6 +2671,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 1.0385138451000002,
             "range": "± 0.025193495428832362",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "160968744+wavebyrd@users.noreply.github.com",
+            "name": "wavebyrd",
+            "username": "wavebyrd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "e5b0e92762c106a6901450c12e53617330acbae4",
+          "message": "fix(statements): place a debit statement amount by its own match position",
+          "timestamp": "2026-12-13T11:11:46+08:00",
+          "tree_id": "e59a3e9d7c24f642dc392d255281f8fba9cb2f52",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/e5b0e92762c106a6901450c12e53617330acbae4"
+        },
+        "date": 1797131576770,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.65418300144,
+            "range": "± 0.010039985292577956",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 1.0159870533,
+            "range": "± 0.011061227848935075",
             "unit": "s"
           }
         ]
