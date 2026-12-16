@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797434745301,
+  "lastUpdate": 1797434812499,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -2813,6 +2813,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.7843434717800001,
             "range": "± 0.005085360152120718",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "7854d23cfb019411c80abb78875ab45f57d7817e",
+          "message": "build(deps-dev): update uv-build requirement\n\nUpdates the requirements on [uv-build](https://github.com/astral-sh/uv) to permit the latest version.\n\nUpdates `uv-build` to 0.13.10\n- [Release notes](https://github.com/astral-sh/uv/releases)\n- [Changelog](https://github.com/astral-sh/uv/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/astral-sh/uv/compare/0.10.12...0.13.10)\n\n---\nupdated-dependencies:\n- dependency-name: uv-build\n  dependency-version: 0.13.10\n  dependency-type: direct:development\n  dependency-group: deps\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+          "timestamp": "2026-12-16T23:25:33+08:00",
+          "tree_id": "d5b0d142d29528a77cbadeac4d5ae6af8f520402",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/7854d23cfb019411c80abb78875ab45f57d7817e"
+        },
+        "date": 1797434811884,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.43685836034000003,
+            "range": "± 0.029850000976242005",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.5835716795400001,
+            "range": "± 0.012725371205558536",
             "unit": "s"
           }
         ]
