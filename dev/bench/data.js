@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797295844132,
+  "lastUpdate": 1797434745301,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -2777,6 +2777,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.7609146209200001,
             "range": "± 0.005812932070107832",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "de8dee896252e1c15e501c1e9bafc8ee2d195154",
+          "message": "fix(uob): read the payment summary under UOB's current labels\n\nUOB credit statements now label the payment summary \"Amount to Pay\",\n\"Minimum Payment\" and \"Due Date\" instead of \"Total Amount Due\",\n\"Minimum Payment Due\" and \"Payment Due Date\". The patterns only knew the\nolder labels, so every current statement came back with an empty summary.\n\nAccept both. On a statement covering several cards the summary block holds\nthe combined figure, which is what is payable, so that is the one read.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T23:24:30+08:00",
+          "tree_id": "b9f32b27c8e1055b103534e8e7bb52d0a894dda7",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/de8dee896252e1c15e501c1e9bafc8ee2d195154"
+        },
+        "date": 1797434744769,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.51129406166,
+            "range": "± 0.006748754623409402",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.7843434717800001,
+            "range": "± 0.005085360152120718",
             "unit": "s"
           }
         ]
