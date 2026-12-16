@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797434894740,
+  "lastUpdate": 1797435939303,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -2885,6 +2885,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 1.0585404498200002,
             "range": "± 0.09463574598283979",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "67211a5004671eb72917c2dbf0d9e808a693275c",
+          "message": "build(deps): bump pyasn1 from 0.6.4 to 0.6.5\n\nBumps [pyasn1](https://github.com/pyasn1/pyasn1) from 0.6.4 to 0.6.5.\n- [Release notes](https://github.com/pyasn1/pyasn1/releases)\n- [Changelog](https://github.com/pyasn1/pyasn1/blob/main/CHANGES.rst)\n- [Commits](https://github.com/pyasn1/pyasn1/compare/v0.6.4...v0.6.5)\n\n---\nupdated-dependencies:\n- dependency-name: pyasn1\n  dependency-version: 0.6.5\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+          "timestamp": "2026-12-16T23:43:58+08:00",
+          "tree_id": "5e9bd1d152b31de986eb3d2c0feb7462d69d6ebc",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/67211a5004671eb72917c2dbf0d9e808a693275c"
+        },
+        "date": 1797435938846,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.50666116274,
+            "range": "± 0.012154522247116",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.77569823772,
+            "range": "± 0.010552883328247558",
             "unit": "s"
           }
         ]
