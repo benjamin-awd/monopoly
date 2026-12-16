@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.10](https://github.com/benjamin-awd/monopoly/compare/v0.23.9...v0.23.10) (2026-12-16)
+
+
+### Bug Fixes
+
+* **uob:** read the payment summary under UOB's current labels ([de8dee8](https://github.com/benjamin-awd/monopoly/commit/de8dee896252e1c15e501c1e9bafc8ee2d195154))
+
 ## [0.23.9](https://github.com/benjamin-awd/monopoly/compare/v0.23.8...v0.23.9) (2026-12-13)
 
 
