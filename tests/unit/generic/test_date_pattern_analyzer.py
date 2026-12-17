@@ -388,3 +388,8 @@ def test_create_previous_balance_regex_near_top_of_page(date_pattern_analyzer: D
 
     expected = re.compile(rf"(?P<description>Balance Brought Forward)\s+{SharedPatterns.AMOUNT}")
     assert date_pattern_analyzer.create_previous_balance_regex() == expected
+
+
+def test_check_if_multiline_single_transaction(date_pattern_analyzer: DatePatternAnalyzer):
+    date_pattern_analyzer.matches = [MockDateMatch(page_number=0, line_number=57)]
+    assert not date_pattern_analyzer.check_if_multiline()

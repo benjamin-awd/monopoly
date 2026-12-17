@@ -159,6 +159,8 @@ class DatePatternAnalyzer:
         # remove negative numbers, since this indicates that the transaction is
         # from the next page
         line_distance = [i for i in line_distance if i > 0]
+        if not line_distance:
+            return False
 
         # if there's more than two lines between each transaction on average
         # we assume that this is a multiline statement
