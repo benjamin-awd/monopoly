@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.23.11](https://github.com/benjamin-awd/monopoly/compare/v0.23.10...v0.23.11) (2026-12-18)
+
+
+### Features
+
+* **cimb:** add CIMB Singapore credit card statements ([838b1c3](https://github.com/benjamin-awd/monopoly/commit/838b1c389314399c61514433fe1c258ebb7646ab))
+
+
+### Bug Fixes
+
+* **generic:** parse a statement with a single transaction line ([a7de58f](https://github.com/benjamin-awd/monopoly/commit/a7de58f37d06a0e00979c7209f42064530fb0467))
+
 ## [0.23.10](https://github.com/benjamin-awd/monopoly/compare/v0.23.9...v0.23.10) (2026-12-16)
 
 
