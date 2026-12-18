@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797435939303,
+  "lastUpdate": 1797565458669,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -2921,6 +2921,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.77569823772,
             "range": "± 0.010552883328247558",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "visardomi4@gmail.com",
+            "name": "Visar Domi",
+            "username": "VisarDomi"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "a7de58f37d06a0e00979c7209f42064530fb0467",
+          "message": "fix(generic): parse a statement with a single transaction line\n\ncheck_if_multiline averaged the gaps between transaction lines. With one\ntransaction line, or all matches on one line, there is no positive gap,\nso it divided by zero and the generic parser could not read the\nstatement. With no gap there is nothing to show the statement is\nmultiline, so return False.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T11:43:10+08:00",
+          "tree_id": "0329cb47e864bbb1127ba597d0d510a0fd9de2b8",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/a7de58f37d06a0e00979c7209f42064530fb0467"
+        },
+        "date": 1797565458337,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.49116606348,
+            "range": "± 0.004978834058329648",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.7681427511000001,
+            "range": "± 0.006765096283042567",
             "unit": "s"
           }
         ]
