@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797583164505,
+  "lastUpdate": 1797583672366,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -2993,6 +2993,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.78050725704,
             "range": "± 0.010605506731175862",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "351367760+monopoly-release[bot]@users.noreply.github.com",
+            "name": "monopoly-release[bot]",
+            "username": "monopoly-release[bot]"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "330b353d31049599fed5efa2cf3bc20a4244c332",
+          "message": "chore(main): release 0.23.11",
+          "timestamp": "2026-12-18T16:46:32+08:00",
+          "tree_id": "3a5fc60fbb25b8ddc90cf18b7a37d907bd31ea56",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/330b353d31049599fed5efa2cf3bc20a4244c332"
+        },
+        "date": 1797583672080,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.6554503513000001,
+            "range": "± 0.007747318633685281",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 1.08142107072,
+            "range": "± 0.05759747580402893",
             "unit": "s"
           }
         ]
