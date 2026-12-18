@@ -21,6 +21,7 @@ Supported banks:
 | Capital One Canada                     | ✅                 | ❌                   |
 | Capital One 360 (US)                   | ❌                 | ✅                   |
 | Chase                                  | ✅                 | ❌                   |
+| CIMB (Singapore)                       | ✅                 | ❌                   |
 | Citibank                               | ✅                 | ❌                   |
 | DBS/POSB                               | ✅                 | ✅                   |
 | HDFC Bank (India)                      | ✅                 | ❌                   |

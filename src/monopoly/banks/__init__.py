@@ -8,6 +8,7 @@ from .canadian_tire import CanadianTire
 from .capitalone import CapitalOneCanada, CapitalOneUS
 from .chase import Chase
 from .cibc import CIBC
+from .cimb import Cimb
 from .citibank import Citibank
 from .dbs import Dbs
 from .detector import BankDetector
@@ -34,6 +35,7 @@ banks: list[type[BankBase]] = [
     CapitalOneUS,
     Chase,
     CIBC,
+    Cimb,
     Citibank,
     Dbs,
     Hdfc,

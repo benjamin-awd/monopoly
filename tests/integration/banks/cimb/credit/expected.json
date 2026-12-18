@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "bank": "cimb",
+  "statement_type": "credit",
+  "period_start": null,
+  "period_end": "2026-09-11",
+  "payment_summary": {
+    "payment_due_date": "2026-10-05",
+    "total_amount_due": 2017.54,
+    "minimum_payment": 60.53
+  },
+  "balances": [
+    {
+      "type": "previous",
+      "amount": 0.0,
+      "date": "2026-08-22",
+      "direction": "credit",
+      "currency": "SGD"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "e332ddd1e728b5234d8843d8e61a0839ef210ec74ff04d93dd305e46d6c4f3e8",
+      "transaction_date": "2026-08-22",
+      "posting_date": "2026-08-23",
+      "description": "MERCHANT 1",
+      "amount": -21.58,
+      "currency": "SGD",
+      "account": "1234",
+      "balance": null,
+      "direction": "debit"
+    },
+    {
+      "id": "fc791c84cb727da0f5787f7cc90dbc5ada4e488a011648679b0db975e0504164",
+      "transaction_date": "2026-08-22",
+      "posting_date": "2026-08-25",
+      "description": "MERCHANT 2",
+      "amount": -2000.0,
+      "currency": "SGD",
+      "account": "1234",
+      "balance": null,
+      "direction": "debit"
+    },
+    {
+      "id": "28e1609b4e56b2d9bd8be56f37427778667af8b8661b39789f8add93ae8c9257",
+      "transaction_date": "2026-09-10",
+      "posting_date": "2026-09-11",
+      "description": "CASHBACK",
+      "amount": 4.04,
+      "currency": "SGD",
+      "account": "1234",
+      "balance": null,
+      "direction": "credit"
+    }
+  ]
+}
