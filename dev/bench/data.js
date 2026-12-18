@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797565458669,
+  "lastUpdate": 1797583164505,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -2957,6 +2957,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.7681427511000001,
             "range": "± 0.006765096283042567",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "4dd51b93b6b88b5d0c9924b1614b47f0509366b0",
+          "message": "feat(cimb): add CIMB Singapore credit card statements\n\nParses the CIMB Singapore credit card layout: posting and transaction\ndates, bracketed credits (cashback, payments), the previous balance,\nthe card's last 4 digits, and the payment slip's due date, current\nbalance and minimum payment.\n\nThe fixture is a redacted dump of a real Visa Signature statement.\nStatements with several cards and foreign-currency rows are not covered.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T16:38:16+08:00",
+          "tree_id": "eb8cc01ce936cdb4c354fae42da316218cfb92fb",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/4dd51b93b6b88b5d0c9924b1614b47f0509366b0"
+        },
+        "date": 1797583163952,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.48474973366,
+            "range": "± 0.0016465713829832663",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.78050725704,
+            "range": "± 0.010605506731175862",
             "unit": "s"
           }
         ]
