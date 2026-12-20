@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797583672366,
+  "lastUpdate": 1797755690716,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3029,6 +3029,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 1.08142107072,
             "range": "± 0.05759747580402893",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "d6488fb1305cdcbb97c06a4dd3dca99592edb9a8",
+          "message": "docs: link Statement Sensei from the README\n\nPoint the Streamlit badge at the Statement Sensei app and mention it as\nthe GUI option.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-20T16:33:38+08:00",
+          "tree_id": "753d52c85d9ba36d684e25a34691890bf1cb9727",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/d6488fb1305cdcbb97c06a4dd3dca99592edb9a8"
+        },
+        "date": 1797755690296,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.6004098041600001,
+            "range": "± 0.002309391524201535",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.95555255886,
+            "range": "± 0.006309580670391707",
             "unit": "s"
           }
         ]
