@@ -8,6 +8,8 @@
 
 Monopoly is a Python library & CLI that converts bank statement PDFs to CSV.
 
+[![Try Monopoly: Bank Statement PDF to CSV on Socialistic](https://socialistic.ai/api/embed/monopoly-d6f488?lang=en)](https://socialistic.ai/en/skill/monopoly-d6f488?utm_source=github&utm_medium=readme&utm_campaign=20261209-libreoffice-file-problems-social&utm_content=badge)
+
 ![](https://raw.githubusercontent.com/benjamin-awd/monopoly/main/docs/monopoly.gif)
 
 Supported banks:
@@ -39,6 +41,8 @@ Supported banks:
 | Zürcher Kantonalbank                   | ❌                 | ✅                   |
 
 ## Install
+Prefer to test a statement before installing locally? You can [convert a bank statement PDF online in your browser](https://socialistic.ai/en/skill/monopoly-d6f488?utm_source=github&utm_medium=readme&utm_campaign=20261209-libreoffice-file-problems-social&utm_content=hyperlink) without installing system dependencies.
+
 Monopoly is a pip-installable Python package on [PyPI](https://pypi.org/project/monopoly-core) under the name `monopoly-core`.
 
 Since Monopoly uses `pdftotext`, you'll need to install additional dependencies:
