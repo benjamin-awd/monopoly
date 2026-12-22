@@ -19,6 +19,16 @@ class Ocbc(BankBase):
         # statement. It repeats on the closing summary row, which is harmless
         # because no transactions follow it.
         account_pattern=re.compile(r"\b(?P<account>\d{4}-\d{4}-\d{4}-\d{4})\b"),
+        account_details_patterns=(
+            # the line above the cardholder: "OCBC 365 CREDIT CARD"
+            re.compile(r"^ *(?P<name>OCBC .*?) *\n\n?.*?(?P<account>\d{4}-\d{4}-\d{4}-\d{4}) *$", re.MULTILINE),
+            # payment slip row: "4000-0000-0000-5556   210.00   50.00"
+            re.compile(
+                r"^ *(?P<account>\d{4}-\d{4}-\d{4}-\d{4}) +(?P<amount>[\d,]+\.\d{2})(?: ?(?P<direction>CR))?"
+                r" +[\d,]+\.\d{2}",
+                re.MULTILINE,
+            ),
+        ),
         header_pattern=re.compile(r"(TRANSACTION DATE.*DESCRIPTION.*AMOUNT)"),
         prev_balance_pattern=re.compile(
             r"(?P<description>LAST MONTH'S BALANCE?)\s+" + SharedPatterns.AMOUNT_EXTENDED_WITHOUT_EOL
@@ -44,6 +54,10 @@ class Ocbc(BankBase):
         period_start_pattern=re.compile(r"(?i)(\d{1,2} \w{3} \d{4})\s+TO\s+\d{1,2} \w{3} \d{4}"),
         # account number in the header block, e.g. "Account No. 987654321098"
         account_pattern=re.compile(r"(?i)Account No\.?\s+(?P<account>\d{6,})"),
+        # the line above, before the period: "360 ACCOUNT   01 SEP 2024 TO 30 SEP 2024"
+        account_details_patterns=(
+            re.compile(r"^ *(?P<name>\S.*?)(?: {2,}.*)?\n\s*Account No\.? +(?P<account>\d{6,})", re.MULTILINE),
+        ),
         header_pattern=re.compile(r"(Withdrawal.*Deposit.*Balance)"),
         transaction_pattern=re.compile(
             rf"(?P<transaction_date>{ISO8601.DD_MMM})\s+"

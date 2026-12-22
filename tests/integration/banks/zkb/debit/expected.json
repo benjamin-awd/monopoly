@@ -5,6 +5,13 @@
   "period_start": null,
   "period_end": "2025-09-05",
   "payment_summary": null,
+  "accounts": [
+    {
+      "account": "6001",
+      "name": null,
+      "amount_due": null
+    }
+  ],
   "balances": [],
   "transactions": [
     {

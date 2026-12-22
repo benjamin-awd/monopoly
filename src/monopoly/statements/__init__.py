@@ -5,12 +5,14 @@ from monopoly.exceptions import (
     NoTransactionsFoundError,
 )
 
+from .account_details import AccountDetails
 from .base import BaseStatement, SafetyCheckError, Transaction
 from .credit_statement import CreditStatement
 from .debit_statement import DebitStatement
 from .payment_summary import PaymentSummary
 
 __all__ = [
+    "AccountDetails",
     "BaseStatement",
     "CreditStatement",
     "DebitStatement",

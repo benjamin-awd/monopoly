@@ -9,6 +9,13 @@
     "total_amount_due": 310.8,
     "minimum_payment": 50.0
   },
+  "accounts": [
+    {
+      "account": "6677",
+      "name": "CITI CASH BACK PLUS MASTERCARD",
+      "amount_due": 310.8
+    }
+  ],
   "balances": [
     {
       "type": "previous",

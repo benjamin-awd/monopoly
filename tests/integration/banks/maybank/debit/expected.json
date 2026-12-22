@@ -5,6 +5,7 @@
   "period_start": null,
   "period_end": "2023-08-31",
   "payment_summary": null,
+  "accounts": [],
   "balances": [],
   "transactions": [
     {

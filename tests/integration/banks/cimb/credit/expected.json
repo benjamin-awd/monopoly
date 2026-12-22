@@ -9,6 +9,13 @@
     "total_amount_due": 2017.54,
     "minimum_payment": 60.53
   },
+  "accounts": [
+    {
+      "account": "1234",
+      "name": "CIMB VISA SIGNATURE",
+      "amount_due": 2017.54
+    }
+  ],
   "balances": [
     {
       "type": "previous",

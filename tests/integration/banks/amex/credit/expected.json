@@ -9,6 +9,7 @@
     "total_amount_due": null,
     "minimum_payment": null
   },
+  "accounts": [],
   "balances": [],
   "transactions": [
     {

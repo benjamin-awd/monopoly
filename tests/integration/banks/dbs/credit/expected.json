@@ -9,6 +9,13 @@
     "total_amount_due": 550.0,
     "minimum_payment": 50.0
   },
+  "accounts": [
+    {
+      "account": "4444",
+      "name": "DBS ALTITUDE VISA SIGNATURE",
+      "amount_due": 550.0
+    }
+  ],
   "balances": [
     {
       "type": "previous",
