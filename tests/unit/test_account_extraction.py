@@ -16,7 +16,7 @@ from monopoly.statements.account_resolver import extract_last4
 @pytest.mark.parametrize(
     ("token", "expected"),
     [
-        ("4417 88XX XXXX 2031", "2031"),  # masked spaced card number
+        ("4000 00XX XXXX 2031", "2031"),  # masked spaced card number
         ("4111-2222-3333-4444", "4444"),  # dash-separated card number
         ("098-7-654321", "4321"),  # dash-separated account number
         ("987654321098", "1098"),  # bare digits

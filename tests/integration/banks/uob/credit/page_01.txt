@@ -20,7 +20,7 @@
          Summary
          Card Name                        Card Number                            Name on Card                                        Total Amount              Minimum Payment
                                                                                                                                          Due SGD                       Due SGD
-         PLATINUM CARD                    4931-2288-0175-6042                    JORAN VILDE                                                     382.45                             50.00
+         PLATINUM CARD                    4000-0000-0000-6042                    JORAN VILDE                                                     382.45                             50.00
 
                                                                                                                                                 382.45                             50.00
 
@@ -28,7 +28,7 @@
 
          PLATINUM CARD
 
-         4931-2288-0175-6042 JORAN VILDE
+         4000-0000-0000-6042 JORAN VILDE
          Post           Trans            Description of Transaction                                                                                              Transaction Amount
          Date           Date                                                                                                                                                   SGD
 
