@@ -582,7 +582,7 @@ wheels = [
 
 [[package]]
 name = "monopoly-core"
-version = "0.23.11"
+version = "0.23.12"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
