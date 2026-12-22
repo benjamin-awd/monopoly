@@ -16,9 +16,9 @@ class BankOfAmerica(BankBase):
         statement_date_pattern=re.compile(rf"for .* to {ISO8601.MMMM_DD_YYYY}"),
         # period end is the "to" date above; period start is the preceding date
         period_start_pattern=re.compile(rf"for {ISO8601.MMMM_DD_YYYY} to"),
-        # masked account number, e.g. "Account number: 5108 2276 3391"
+        # masked account number, e.g. "Account number: 1000 0000 2222"
         account_pattern=re.compile(r"(?i)Account number:\s+(?P<account>[\dX]{4}(?:[ -][\dX]{2,4})+)"),
-        # "Your deposit accounts" row: "Adv Plus Banking   5108 2276 3391   $2,715.75   Page 3"
+        # "Your deposit accounts" row: "Adv Plus Banking   1000 0000 2222   $2,715.75   Page 3"
         account_details_patterns=(
             re.compile(r"^ *(?P<name>[A-Z].*?) {2,}(?P<account>\d{4} \d{4} \d{4}) +-?\$", re.MULTILINE),
         ),
