@@ -16,7 +16,7 @@ def extract_last4(account_token: str | None) -> str | None:
     Derive the last 4 digits from a matched account/card number token.
 
     Masked tokens are fine because only trailing digits matter:
-    "4417 88XX XXXX 2031" -> "2031", "098-7-654321" -> "4321". Returns None when
+    "4000 00XX XXXX 2031" -> "2031", "098-7-654321" -> "4321". Returns None when
     fewer than 4 digits are present (nothing meaningful to stamp).
     """
     if account_token is None:

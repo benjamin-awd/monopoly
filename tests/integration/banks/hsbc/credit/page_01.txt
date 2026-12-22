@@ -13,7 +13,7 @@ be charged to your card account. In addition, if payment is not made in full by 
 on your card account.
 POST              TRAN
 DATE              DATE          DESCRIPTION                                           AMOUNT(SGD)
- Pat Sampleton 4400-XXXX-XXXX-9021
+ Pat Sampleton 4000-XXXX-XXXX-9021
 
                                 Previous Statement Balance                                                  850.00
 

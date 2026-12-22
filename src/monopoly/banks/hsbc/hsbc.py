@@ -16,7 +16,7 @@ class Hsbc(BankBase):
         statement_date_pattern=re.compile(rf"From \d{{2}} \w{{3}} \d{{4}} to {ISO8601.DD_MMM_YYYY}"),
         # period end is the "to" date above; period start is the "From" date
         period_start_pattern=re.compile(r"From\s+(\d{1,2} \w{3} \d{4})\s+to"),
-        # masked card number in the addressee block, e.g. "4400-XXXX-XXXX-9021"
+        # masked card number in the addressee block, e.g. "4000-XXXX-XXXX-9021"
         account_pattern=re.compile(r"\b(?P<account>\d{4}-[\dX]{4}-[\dX]{4}-\d{4})"),
         # a title on its own line, in capitals: "HSBC TRAVELONE"
         account_details_patterns=(re.compile(r"^ *(?P<name>HSBC [A-Z][A-Z0-9 +]*?) *$", re.MULTILINE),),

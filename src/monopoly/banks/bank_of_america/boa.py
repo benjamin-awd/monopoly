@@ -40,7 +40,7 @@ class BankOfAmerica(BankBase):
         currency="USD",
         statement_type=EntryType.CREDIT,
         statement_date_pattern=re.compile(rf"Statement Closing Date\s+{ISO8601.MM_DD_YYYY}"),
-        # masked account number, e.g. "Account Number  4417 88XX XXXX 2031"
+        # masked account number, e.g. "Account Number  4000 00XX XXXX 2031"
         account_pattern=re.compile(r"(?i)Account Number\s+(?P<account>[\dX]{4}(?:[ -][\dX]{2,4})+)"),
         statement_date_order=DateOrder("MDY"),
         transaction_date_order=DateOrder("MDY"),

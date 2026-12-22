@@ -48,7 +48,7 @@ def test_a_possible_card_is_found(text):
         f"{CARD}7",  # too long
         f"0.{CARD}",
         "4000-XXXX-XXXX-1234",
-        "375-908-221-6",
+        "100-000-221-6",
     ],
 )
 def test_anything_else_is_left_alone(text):

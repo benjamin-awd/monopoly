@@ -14,10 +14,10 @@ class Uob(BankBase):
         currency="SGD",
         statement_type=EntryType.CREDIT,
         statement_date_pattern=re.compile(rf"Statement Date.*{ISO8601.DD_MMM_YYYY}"),
-        # card number in the summary block, e.g. "4931-2288-0175-6042"
+        # card number in the summary block, e.g. "4000-0000-0000-6042"
         account_pattern=re.compile(r"\b(?P<account>\d{4}-\d{4}-\d{4}-\d{4})"),
         account_details_patterns=(
-            # summary row: "UOB ONE CARD   4931-2288-0175-6042   NAME   382.45   50.00"
+            # summary row: "UOB ONE CARD   4000-0000-0000-6042   NAME   382.45   50.00"
             re.compile(
                 r"^ *(?P<name>\S.*?) {2,}(?P<account>\d{4}-\d{4}-\d{4}-\d{4}) .*?"
                 r" {2,}(?P<amount>[\d,]+\.\d{2})(?: ?(?P<direction>CR))? +[\d,]+\.\d{2}",

@@ -144,7 +144,7 @@ def test_a_name_without_a_number_is_nobodys_when_there_are_several():
     [
         (
             Uob.debit,
-            "   Stash Account 375-908-221-6\n   Stash Account 375-908-221-6 (continued)\n",
+            "   Stash Account 100-000-221-6\n   Stash Account 100-000-221-6 (continued)\n",
             [AccountDetails("2216", "Stash Account")],
         ),
         (
