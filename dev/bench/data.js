@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797948381606,
+  "lastUpdate": 1797948463234,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3315,6 +3315,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.8137187422000001,
             "range": "± 0.026228549024722814",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "2c372091a5862a3c622fe87217a8a48a8dc01f8d",
+          "message": "test: use obviously made-up card and account numbers\n\nSeveral examples in fixtures and comments looked like real numbers. The\nlast 4 digits stay the same, so transaction ids and snapshots don't change.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T22:06:08+08:00",
+          "tree_id": "4617eb04ff3008859afe0f265825f7763544d187",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/2c372091a5862a3c622fe87217a8a48a8dc01f8d"
+        },
+        "date": 1797948462759,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.6491624551200001,
+            "range": "± 0.0042115547422119405",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 1.05483353054,
+            "range": "± 0.031211120550101504",
             "unit": "s"
           }
         ]
