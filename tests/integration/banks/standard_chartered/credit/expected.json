@@ -11,14 +11,9 @@
   },
   "accounts": [
     {
-      "account": "4321",
-      "name": null,
-      "amount_due": null
-    },
-    {
       "account": "8890",
-      "name": null,
-      "amount_due": null
+      "name": "SMART CREDIT CARD",
+      "amount_due": 194.75
     }
   ],
   "balances": [

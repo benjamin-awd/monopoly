@@ -22,6 +22,12 @@ class Ocbc(BankBase):
         account_details_patterns=(
             # the line above the cardholder: "OCBC 365 CREDIT CARD"
             re.compile(r"^ *(?P<name>OCBC .*?) *\n\n?.*?(?P<account>\d{4}-\d{4}-\d{4}-\d{4}) *$", re.MULTILINE),
+            # a closed card has a notice beside its name, which wraps before the cardholder's line
+            re.compile(
+                r"^ *(?P<name>OCBC \S+(?: \S+)*) {2,}Your account has been closed.*\n"
+                r"(?:.*\n){0,5}?.*?(?P<account>\d{4}-\d{4}-\d{4}-\d{4}) *$",
+                re.MULTILINE,
+            ),
             # payment slip row: "4000-0000-0000-5556   210.00   50.00"
             re.compile(
                 r"^ *(?P<account>\d{4}-\d{4}-\d{4}-\d{4}) +(?P<amount>[\d,]+\.\d{2})(?: ?(?P<direction>CR))?"
