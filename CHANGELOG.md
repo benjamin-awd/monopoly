@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.23.12](https://github.com/benjamin-awd/monopoly/compare/v0.23.11...v0.23.12) (2026-12-22)
+
+
+### Features
+
+* **uob:** read account numbers from bank account statements ([4ac0c4c](https://github.com/benjamin-awd/monopoly/commit/4ac0c4cf83f05092c81f875a6afad68706a2dcfe))
+
+
+### Documentation
+
+* link Statement Sensei from the README ([d6488fb](https://github.com/benjamin-awd/monopoly/commit/d6488fb1305cdcbb97c06a4dd3dca99592edb9a8))
+
 ## [0.23.11](https://github.com/benjamin-awd/monopoly/compare/v0.23.10...v0.23.11) (2026-12-18)
 
 
