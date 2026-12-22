@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797862720024,
+  "lastUpdate": 1797934419602,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3099,6 +3099,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.84816960692,
             "range": "± 0.05543041938767105",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2485f0c57b5894dbfaa92689ec681fa6274537c5",
+          "message": "Merge pull request #390 from benjamin-awd/feat/uob-debit-account",
+          "timestamp": "2026-12-22T18:12:26+08:00",
+          "tree_id": "165984fe6a2244f3ce6b7ced41cfeacefea2a58e",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/2485f0c57b5894dbfaa92689ec681fa6274537c5"
+        },
+        "date": 1797934419300,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.48488098728000006,
+            "range": "± 0.005475131094553996",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.7838560571800001,
+            "range": "± 0.026213408164657004",
             "unit": "s"
           }
         ]
