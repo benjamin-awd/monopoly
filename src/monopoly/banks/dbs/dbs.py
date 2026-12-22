@@ -8,6 +8,10 @@ from monopoly.identifiers import MetadataIdentifier, TextIdentifier
 
 # Each account's table on a consolidated statement opens with "<account name>   Account No. 123-456789-0"
 CONSOLIDATED_ACCOUNT = re.compile(r"Account No\.\s*(?P<account>\d{3}-\d{1,6}-\d{1,6})")
+# The name before the number: "Details of Your DBS Savings Plus Account   Account No.: 098-7-654321"
+ACCOUNT_NAME = re.compile(
+    r"^ *(?:Details of Your )?(?P<name>\S.*?) {2,}Account No\.:? *(?P<account>[\d-]+)", re.MULTILINE
+)
 # A multi-currency account (e.g. DBS eMulti-Currency Autosave) prints a section per currency, each headed
 # "CURRENCY: UNITED STATES DOLLAR"; a single-currency account prints one "CURRENCY: SINGAPORE DOLLAR".
 CONSOLIDATED_CURRENCY = re.compile(r"^\s*CURRENCY:\s+(?P<currency>[A-Z][A-Z ]*[A-Z])\s*$")
@@ -25,6 +29,15 @@ class Dbs(BankBase):
         statement_date_pattern=ISO8601.DD_MMM_YYYY.regex,
         # card number in the header block, e.g. "... CARD NO.: 4111 2222 3333 4444"
         account_pattern=re.compile(r"(?i)CARD NO\.:\s*(?P<account>\d{4}(?:\s+\d{4}){3})"),
+        account_details_patterns=(
+            re.compile(r"^ *(?P<name>\S.*?) +CARD NO\.: *(?P<account>\d{4}(?: +\d{4}){3})", re.MULTILINE),
+            # payment coupon: "DBS ESSO PLATINUM   $ 550.00   $ 50.00   4111 2222 3333 4444"
+            re.compile(
+                r"^.*?\$ *(?P<amount>[\d,]+\.\d{2})(?: ?(?P<direction>CR))? +\$ *[\d,]+\.\d{2}"
+                r".*? {2,}(?P<account>\d{4}(?: \d{4}){3})\b",
+                re.MULTILINE,
+            ),
+        ),
         header_pattern=re.compile(r"(DATE.*DESCRIPTION.*AMOUNT)"),
         transaction_date_format="%d %b",
         transaction_pattern=re.compile(
@@ -56,6 +69,7 @@ class Dbs(BankBase):
         statement_date_pattern=ISO8601.DD_MMM_YYYY.regex,
         # account number in the header block, e.g. "Account No.: 098-7-654321"
         account_pattern=re.compile(r"(?i)Account No\.:\s*(?P<account>[\d-]+)"),
+        account_details_patterns=(ACCOUNT_NAME,),
         multiline_config=MultilineConfig(
             multiline_descriptions=True,
             description_margin=10,  # Allow for indented PayNow/transaction details
@@ -77,6 +91,7 @@ class Dbs(BankBase):
         # the account table headers repeat on every page; the account summary above them can print the
         # number truncated, so it isn't used
         account_pattern=CONSOLIDATED_ACCOUNT,
+        account_details_patterns=(ACCOUNT_NAME,),
         currency_pattern=CONSOLIDATED_CURRENCY,
         multiline_config=MultilineConfig(
             multiline_descriptions=True,
@@ -106,6 +121,7 @@ class Dbs(BankBase):
         statement_type=EntryType.DEBIT,
         statement_date_pattern=re.compile(rf"As at {ISO8601.DD_MMM_YYYY}"),
         account_pattern=CONSOLIDATED_ACCOUNT,
+        account_details_patterns=(ACCOUNT_NAME,),
         multiline_config=MultilineConfig(
             multiline_descriptions=True,
             description_margin=10,

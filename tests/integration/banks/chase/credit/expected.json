@@ -9,6 +9,13 @@
     "total_amount_due": 957.22,
     "minimum_payment": 40.0
   },
+  "accounts": [
+    {
+      "account": "1234",
+      "name": null,
+      "amount_due": null
+    }
+  ],
   "balances": [
     {
       "type": "previous",

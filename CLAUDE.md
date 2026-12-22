@@ -229,6 +229,10 @@ Customer Services phone on the page, so its `account_pattern` is deliberately le
 unset pending a label-anchored approach — those are open follow-ups. Remaining
 known follow-up (currently `None`): per-transaction original/FX currency + amount.
 
+The envelope's `accounts` lists each card or account that `account_pattern` finds
+(`{account, name, amount_due}`), filled in by `StatementConfig.account_details_patterns`.
+`name` and `amount_due` stay `null` where the bank doesn't print them.
+
 A previous-balance row is not a transaction, so it goes in a separate top-level
 `balances` list (`{type, amount, date, direction, currency}`) rather than in
 `transactions`. `type` is `"previous"` today (`"opening"`/`"closing"` may come

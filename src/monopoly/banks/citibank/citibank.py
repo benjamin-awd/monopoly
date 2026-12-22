@@ -16,6 +16,15 @@ class Citibank(BankBase):
         statement_date_pattern=re.compile(r"Statement\sDate\s+(.*)"),
         # card number under the "ACCOUNT NUMBER" column, e.g. "4111 2233 4455 6677"
         account_pattern=re.compile(r"\b(?P<account>\d{4} \d{4} \d{4} \d{4})\b"),
+        account_details_patterns=(
+            # section heading: "CITI PRESTIGE MASTERCARD 4111 2233 4455 6677"
+            re.compile(r"^ *(?P<name>CITI[^\d\n]*?) +(?P<account>\d{4} \d{4} \d{4} \d{4})\b", re.MULTILINE),
+            # payment slip row, spaced or not: "4111 2233 4455 6677   310.80   50.00"
+            re.compile(
+                r"^ *(?P<account>\d{4} ?\d{4} ?\d{4} ?\d{4}) {2,}(?P<amount>[\d,]+\.\d{2}) {2,}[\d,]+\.\d{2} *$",
+                re.MULTILINE,
+            ),
+        ),
         header_pattern=re.compile(r"(DATE.*DESCRIPTION.*AMOUNT)"),
         transaction_date_format="%d %b",
         prev_balance_pattern=re.compile(

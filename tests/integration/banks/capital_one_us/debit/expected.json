@@ -5,6 +5,18 @@
   "period_start": "2026-03-01",
   "period_end": "2026-03-31",
   "payment_summary": null,
+  "accounts": [
+    {
+      "account": "1234",
+      "name": null,
+      "amount_due": null
+    },
+    {
+      "account": "5678",
+      "name": null,
+      "amount_due": null
+    }
+  ],
   "balances": [],
   "transactions": [
     {

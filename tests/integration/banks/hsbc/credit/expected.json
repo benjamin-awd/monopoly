@@ -9,6 +9,13 @@
     "total_amount_due": 575.94,
     "minimum_payment": 50.0
   },
+  "accounts": [
+    {
+      "account": "9021",
+      "name": "HSBC VISA REVOLUTION",
+      "amount_due": null
+    }
+  ],
   "balances": [
     {
       "type": "previous",

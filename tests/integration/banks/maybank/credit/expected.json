@@ -9,6 +9,13 @@
     "total_amount_due": null,
     "minimum_payment": null
   },
+  "accounts": [
+    {
+      "account": "8890",
+      "name": null,
+      "amount_due": null
+    }
+  ],
   "balances": [
     {
       "type": "previous",

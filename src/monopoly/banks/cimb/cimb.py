@@ -19,6 +19,13 @@ class Cimb(BankBase):
         statement_date_pattern=re.compile(r"^\s+(\d{2} \w{3} \d{4})\s+S\$[\d,]+\s+S\$"),
         # each card's section opens with e.g. "CIMB VISA SIGNATURE 4000-0000-0000-1234 NAME"
         account_pattern=re.compile(rf"^CIMB .*?(?P<account>{CARD_NUMBER})"),
+        # the payment slip row, as below
+        account_details_patterns=(
+            re.compile(
+                rf"^ *(?P<name>CIMB .*?) +(?P<account>{CARD_NUMBER}) +S\$(?P<amount>[\d,]+\.\d{{2}}) +{MONEY}",
+                re.MULTILINE,
+            ),
+        ),
         header_pattern=re.compile(r"Post\s+Transaction\s+Description of Transaction"),
         prev_balance_pattern=re.compile(
             r"(?P<description>PREVIOUS BALANCE)\s+" + SharedPatterns.AMOUNT_EXTENDED_WITHOUT_EOL

@@ -5,6 +5,13 @@
   "period_start": "2024-09-01",
   "period_end": "2024-09-30",
   "payment_summary": null,
+  "accounts": [
+    {
+      "account": "1098",
+      "name": "360 ACCOUNT",
+      "amount_due": null
+    }
+  ],
   "balances": [],
   "transactions": [
     {

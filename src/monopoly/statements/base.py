@@ -11,6 +11,7 @@ from typing import ClassVar
 from monopoly.config import MultilineConfig, StatementConfig
 from monopoly.constants import Columns, Direction, SharedPatterns
 from monopoly.pdf import PdfPage
+from monopoly.statements.account_details import AccountDetails, AccountDetailsExtractor
 from monopoly.statements.account_resolver import AccountResolver
 from monopoly.statements.currency_resolver import CurrencyResolver
 from monopoly.statements.date_resolver import DateResolver
@@ -335,6 +336,11 @@ class BaseStatement(ABC):
     @cached_property
     def account_resolver(self) -> AccountResolver:
         return AccountResolver(self.pages, self.config)
+
+    @cached_property
+    def accounts(self) -> list[AccountDetails]:
+        """Each card or account on the statement, with its name and amount due where printed."""
+        return AccountDetailsExtractor(self.pages, self.config, self.account_resolver).extract()
 
     @cached_property
     def currency_resolver(self) -> CurrencyResolver:

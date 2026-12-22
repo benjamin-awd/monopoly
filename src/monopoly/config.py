@@ -127,6 +127,11 @@ class StatementConfig:
     digits are derived from it. Each match opens a section; a transaction takes the
     nearest one above it, so match section headers, not summary tables. Set per
     config/vintage, same shape as identifiers. Left None where unknown.
+    - `account_details_patterns` read each account's product name and what is owed on
+    it, surfaced as `accounts` in the JSON schema. Each is searched over a whole page
+    with `^`/`$` at line ends, and exposes any of the named groups `account`, `name`,
+    `amount` and `direction`. Without `account`, it speaks for the only account on the
+    statement. Only accounts that `account_pattern` finds are listed.
     - `currency_pattern` is an optional regex that locates the section headers of a
     multi-currency account (e.g. DBS's "CURRENCY: UNITED STATES DOLLAR"). It must expose a
     named `currency` group capturing an ISO 4217 code or a currency name (see
@@ -170,6 +175,7 @@ class StatementConfig:
     header_pattern: Pattern[str]
     period_start_pattern: Pattern[str] | None = None
     account_pattern: Pattern[str] | None = None
+    account_details_patterns: tuple[Pattern[str], ...] = ()
     currency_pattern: Pattern[str] | None = None
     transaction_date_order: DateOrder = field(default_factory=lambda: DateOrder("DMY"))
     statement_date_order: DateOrder = field(default_factory=lambda: DateOrder("DMY"))

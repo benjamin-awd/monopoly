@@ -107,7 +107,8 @@ def statement_to_dict(statement: BaseStatement, transactions: list[Transaction])
 
     `period_end` is the statement date (period end); `period_start` is a nullable
     field populated from `config.period_start_pattern` where a bank configures one.
-    `payment_summary` is populated for credit statements, else None.
+    `payment_summary` is populated for credit statements, else None. `accounts` has a
+    row per card or account number found, and is empty where none is.
 
     A previous-balance row is put in the top-level `balances` list instead of
     `transactions`, so `transactions` only holds real spending. The row still
@@ -122,6 +123,7 @@ def statement_to_dict(statement: BaseStatement, transactions: list[Transaction])
         "period_start": _iso(statement.period_start),
         "period_end": _iso(statement.statement_date),
         "payment_summary": _payment_summary_to_dict(statement),
+        "accounts": [asdict(account) for account in statement.accounts],
         "balances": [_balance_to_dict(tx) for tx in balances],
         "transactions": [
             _transaction_to_dict(tx, tx_id) for tx, tx_id in zip(activity, assign_ids(activity), strict=True)

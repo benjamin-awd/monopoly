@@ -9,6 +9,13 @@
     "total_amount_due": 382.45,
     "minimum_payment": 50.0
   },
+  "accounts": [
+    {
+      "account": "6042",
+      "name": "PLATINUM CARD",
+      "amount_due": 382.45
+    }
+  ],
   "balances": [
     {
       "type": "previous",
