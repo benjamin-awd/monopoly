@@ -18,6 +18,10 @@ class BankOfAmerica(BankBase):
         period_start_pattern=re.compile(rf"for {ISO8601.MMMM_DD_YYYY} to"),
         # masked account number, e.g. "Account number: 5108 2276 3391"
         account_pattern=re.compile(r"(?i)Account number:\s+(?P<account>[\dX]{4}(?:[ -][\dX]{2,4})+)"),
+        # "Your deposit accounts" row: "Adv Plus Banking   5108 2276 3391   $2,715.75   Page 3"
+        account_details_patterns=(
+            re.compile(r"^ *(?P<name>[A-Z].*?) {2,}(?P<account>\d{4} \d{4} \d{4}) +-?\$", re.MULTILINE),
+        ),
         statement_date_order=DateOrder("MDY"),
         transaction_date_order=DateOrder("MDY"),
         header_pattern=re.compile(r"(Date\s+Description\s+Amount)"),

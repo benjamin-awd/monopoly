@@ -2,7 +2,7 @@
 
 import pytest
 
-from monopoly.banks import Cimb, Citibank, Dbs, Hsbc, Ocbc, Uob
+from monopoly.banks import BankOfAmerica, Cimb, Citibank, Dbs, Hsbc, Ocbc, StandardChartered, Uob
 from monopoly.config import StatementConfig
 from monopoly.pdf import PdfPage
 from monopoly.statements import AccountDetails
@@ -75,6 +75,48 @@ def test_card_name_and_total(config, text, expected):
     assert read(config, text) == [expected]
 
 
+def test_a_closed_ocbc_card_has_a_notice_beside_its_name():
+    text = (
+        "OCBC TITANIUM REWARDS      Your account has been closed. Kindly arrange for full payment, if\n"
+        "                           any. Kindly return all cards.\n\n\n"
+        "PAT SAMPLETON        4000-0000-0000-5556\n\n"
+        "OCBC VOYAGE CARD\nPAT SAMPLETON        4000-0000-0000-1111\n"
+    )
+    assert read(Ocbc.credit, text) == [
+        AccountDetails("5556", "OCBC TITANIUM REWARDS"),
+        AccountDetails("1111", "OCBC VOYAGE CARD"),
+    ]
+
+
+def test_a_standard_chartered_card_is_listed_once_when_the_summary_has_another_number():
+    text = (
+        "   JOURNEY CREDIT CARD\n"
+        "                                 88.40              50.00\n"
+        "   4000-00XX-XXXX-3333\n\n"
+        "   TOTAL                         88.40              50.00\n\n"
+        "   JOURNEY CREDIT CARD                              4000-00XX-XXXX-4444\n"
+    )
+    assert read(StandardChartered.credit, text) == [AccountDetails("4444", "JOURNEY CREDIT CARD", 88.40)]
+
+
+def test_each_standard_chartered_card_has_its_own_total():
+    text = (
+        "   JOURNEY CREDIT CARD\n"
+        "                                 88.40              50.00\n"
+        "   4000-00XX-XXXX-3333\n"
+        "   SMART CREDIT CARD\n"
+        "                                 10.00              10.00\n"
+        "   4000-00XX-XXXX-4444\n"
+        "   TOTAL                         98.40              60.00\n\n"
+        "   JOURNEY CREDIT CARD                              4000-00XX-XXXX-3333\n"
+        "   SMART CREDIT CARD                                4000-00XX-XXXX-4444\n"
+    )
+    assert read(StandardChartered.credit, text) == [
+        AccountDetails("3333", "JOURNEY CREDIT CARD", 88.40),
+        AccountDetails("4444", "SMART CREDIT CARD", 10.0),
+    ]
+
+
 def test_a_uob_statement_in_credit_has_no_summary_table():
     text = """
          ONE CARD
@@ -114,6 +156,15 @@ def test_a_name_without_a_number_is_nobodys_when_there_are_several():
             Ocbc.debit,
             "   FRANK ACCOUNT          01 SEP 2024 TO 30 SEP 2024\n\n   Account No. 987654321098\n",
             [AccountDetails("1098", "FRANK ACCOUNT")],
+        ),
+        (
+            BankOfAmerica.debit,
+            (
+                "Adv SafeBalance Banking     1000 0000 2222      $41.07       Page 3\n"
+                "Advantage Savings           1000 0000 3333      -$5.00       Page 5\n"
+                "Account number: 1000 0000 2222\nAccount number: 1000 0000 3333\n"
+            ),
+            [AccountDetails("2222", "Adv SafeBalance Banking"), AccountDetails("3333", "Advantage Savings")],
         ),
     ],
 )
