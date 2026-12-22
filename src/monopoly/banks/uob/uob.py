@@ -45,6 +45,9 @@ class Uob(BankBase):
         statement_date_pattern=re.compile(rf"Period: .* to {ISO8601.DD_MMM_YYYY}"),
         # period end is the "to" date above; period start is the first "Period:" date
         period_start_pattern=re.compile(r"Period:\s+(\d{1,2} \w{3} \d{4})"),
+        # heading above each account's transactions, e.g. "UOB One Account 123-456-789-0";
+        # anchored so a number quoted inside a transaction never opens a section
+        account_pattern=re.compile(r"^\s*[A-Za-z]\D*\s(?P<account>\d{3}-\d{3}-\d{3}-\d)(?:\s+\(continued\))?\s*$"),
         header_pattern=re.compile(r"(Date.*Description.*Withdrawals.*Deposits.*Balance)"),
         transaction_pattern=re.compile(
             rf"(?P<transaction_date>{ISO8601.DD_MMM})\s+"
