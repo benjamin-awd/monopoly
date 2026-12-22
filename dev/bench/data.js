@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797947939354,
+  "lastUpdate": 1797948381606,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3279,6 +3279,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 1.1253817833,
             "range": "± 0.1507437781590019",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "7cd5ecc470104633658c703f7e2f44775b64a8ee",
+          "message": "test: use an obviously made-up Bank of America account number\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T22:04:56+08:00",
+          "tree_id": "ccdc020946fd8d1018728626d0d56f098eeea3bc",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/7cd5ecc470104633658c703f7e2f44775b64a8ee"
+        },
+        "date": 1797948380605,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.49772260474,
+            "range": "± 0.009221474888258734",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.8137187422000001,
+            "range": "± 0.026228549024722814",
             "unit": "s"
           }
         ]
