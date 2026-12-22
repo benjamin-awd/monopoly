@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797947848764,
+  "lastUpdate": 1797947939354,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3243,6 +3243,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.9578763260800001,
             "range": "± 0.01166438641924298",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "3ae690f67d94e5f12c961dfa6205cd8038f508f4",
+          "message": "chore: refuse commits that hold a real-looking card number\n\nA pre-commit hook scans files and commit messages for numbers that pass\nthe Luhn checksum, and CI repeats the file scan. Two made-up numbers in\nthe test samples passed it, so they change.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rcy55Sx7yzcd6wyXNsVoVa",
+          "timestamp": "2026-12-22T21:56:20+08:00",
+          "tree_id": "b5b128f9e2abdcca1f2033533c74504b7258b8c8",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/3ae690f67d94e5f12c961dfa6205cd8038f508f4"
+        },
+        "date": 1797947939030,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.65789548218,
+            "range": "± 0.0057903101576635635",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 1.1253817833,
+            "range": "± 0.1507437781590019",
             "unit": "s"
           }
         ]
