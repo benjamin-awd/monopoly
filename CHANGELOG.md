@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.13](https://github.com/benjamin-awd/monopoly/compare/v0.23.12...v0.23.13) (2026-12-22)
+
+
+### Features
+
+* list each card or account with its name and amount due ([2260a5b](https://github.com/benjamin-awd/monopoly/commit/2260a5bb9b52c5d74708658dee641f7a34a8cf49))
+* name Standard Chartered, Bank of America and closed OCBC cards ([7e8fe1b](https://github.com/benjamin-awd/monopoly/commit/7e8fe1be7eb233bfc5e69b51a6551d8e369c3c16))
+
 ## [0.23.12](https://github.com/benjamin-awd/monopoly/compare/v0.23.11...v0.23.12) (2026-12-22)
 
 
