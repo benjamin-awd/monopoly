@@ -117,6 +117,9 @@ ignore = [
     "SLF001",
 ]
 
+# standalone command-line scripts
+"scripts/**" = ["INP001", "PLR2004", "T201"]
+
 # PLC0415 (import-outside-top-level): these modules defer imports on purpose -
 # to keep the gemini and ocr extras optional, to load dateparser only on the
 # strptime fallback, and to keep the CLI's startup fast. Scoped per-file rather

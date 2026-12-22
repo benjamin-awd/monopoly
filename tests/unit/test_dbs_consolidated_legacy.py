@@ -40,7 +40,7 @@ def test_account_rows_match(line, description, amount):
 
 def test_debit_card_summary_rows_are_not_account_rows():
     # the summary after the accounts dates its rows in capitals and repeats card spending already listed above
-    assert PATTERN.search("31 MAY    CARD PURCHASE EXAMPLE SHOP        4111 1111 1111 1111          12.34") is None
+    assert PATTERN.search("31 MAY    CARD PURCHASE EXAMPLE SHOP        4000 0000 0000 1111          12.34") is None
 
 
 def test_balance_lines_are_not_transactions():

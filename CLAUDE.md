@@ -29,7 +29,10 @@ Two repo-specific rules that override normal instincts:
 - **Real statements are PII.** `*.pdf` and `*.csv` are gitignored, and a
   PreToolUse hook blocks force-adding them. Never work around it. `.env` and
   `*.key` are denied to the Read tool by design. Your own statements live only
-  in `Statements/` (gitignored) — never commit them.
+  in `Statements/` (gitignored) — never commit them. Never copy a number, name or
+  amount from one either, not even into a comment, commit message or PR: make up
+  examples, with card numbers that fail the Luhn checksum. The `card-numbers`
+  pre-commit hook refuses any that pass it, but can't spot account numbers or names.
 - **Bank fixtures are synthetic.** Integration tests run against committed,
   hand-authored `page_NN.txt` text fixtures under
   `tests/integration/banks/<bank>/<type>/` (no encrypted PDFs, no encryption).
