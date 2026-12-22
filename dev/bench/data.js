@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797946179480,
+  "lastUpdate": 1797947848764,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3207,6 +3207,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 1.08889666558,
             "range": "± 0.054527788168235995",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "2260a5bb9b52c5d74708658dee641f7a34a8cf49",
+          "message": "feat: list each card or account with its name and amount due\n\nThe JSON envelope gains `accounts`: the last 4 digits, product name and\namount owed of every card or account on the statement. Patterns cover\nCIMB, Citibank, DBS, HSBC, OCBC and UOB.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rcy55Sx7yzcd6wyXNsVoVa",
+          "timestamp": "2026-12-22T21:56:10+08:00",
+          "tree_id": "f4d5ee592933294a888d87a17f57c9ff5c556ae2",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/2260a5bb9b52c5d74708658dee641f7a34a8cf49"
+        },
+        "date": 1797947848357,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.6055999486199999,
+            "range": "± 0.0030552947529125796",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.9578763260800001,
+            "range": "± 0.01166438641924298",
             "unit": "s"
           }
         ]
