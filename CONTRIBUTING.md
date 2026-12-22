@@ -71,5 +71,8 @@ push, install the hooks:
 uvx pre-commit install --install-hooks
 ```
 
+The hooks also refuse any number that could be a real payment card. If yours is
+made up, change a digit so that it fails the card (Luhn) checksum.
+
 Note that the project is pre-1.0, so a `feat` is a patch bump and only a
 breaking change (`feat!:` or a `BREAKING CHANGE:` footer) bumps the minor.

@@ -29,6 +29,13 @@ repos:
         entry: '^\s*#(?![\s!]|$)|\s#:(\s|$)'
         language: pygrep
         types: [python]
+      # made-up examples must fail the card checksum, which every real card passes
+      - id: card-numbers
+        name: no real card numbers
+        entry: python scripts/check_card_numbers.py
+        language: python
+        types: [text]
+        stages: [pre-commit, commit-msg]
       - id: pytest
         name: pytest
         entry: uv run --locked pytest

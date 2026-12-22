@@ -77,3 +77,4 @@ jobs:
           uv run task lint
           uv run task mypy
           uvx pre-commit run comment-style --all-files
+          uvx pre-commit run card-numbers --all-files
