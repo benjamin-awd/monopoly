@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798005336959,
+  "lastUpdate": 1798005434508,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3459,6 +3459,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 1.08600103532,
             "range": "± 0.04849528935018964",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4f8f18a8c02521bfd539b0c92e9c8f1103694812",
+          "message": "Merge pull request #400 from benjamin-awd/release-please--branches--main--components--monopoly-core\n\nchore(main): release 0.24.0",
+          "timestamp": "2026-12-23T13:56:08+08:00",
+          "tree_id": "f6cfead3315cd43d5e604321787c46afcc4c101b",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/4f8f18a8c02521bfd539b0c92e9c8f1103694812"
+        },
+        "date": 1798005434164,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.37147358254,
+            "range": "± 0.03595432338668909",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.5436542335000001,
+            "range": "± 0.008269551233790978",
             "unit": "s"
           }
         ]
