@@ -33,7 +33,7 @@ repository = "https://github.com/benjamin-awd/monopoly"
 
 [project.optional-dependencies]
 ocr = [
-    "ocrmypdf>=16.5.0,<17.0.0",
+    "ocrmypdf>=16.5.0,<18.0.0",
     # used by ocrmypdf; older versions have known vulnerabilities
     "pdfminer-six>=20251230",
     "pillow>=13.0.0",
