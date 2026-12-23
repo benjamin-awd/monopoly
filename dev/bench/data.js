@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797948543757,
+  "lastUpdate": 1798004867123,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3387,6 +3387,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 1.03159727048,
             "range": "± 0.0316447651158654",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "42544b527ac791bd36204d841d2ae16edb8b002b",
+          "message": "Merge pull request #396 from benjamin-awd/worktree-harden-actions",
+          "timestamp": "2026-12-23T13:46:42+08:00",
+          "tree_id": "aae6a2ef9f6502a1584244c802411f947413afdb",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/42544b527ac791bd36204d841d2ae16edb8b002b"
+        },
+        "date": 1798004866649,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.37035209652,
+            "range": "± 0.019119822801518922",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.5277563999400001,
+            "range": "± 0.006788710269529386",
             "unit": "s"
           }
         ]
