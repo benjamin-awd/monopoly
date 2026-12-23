@@ -656,7 +656,7 @@ requires-dist = [
     { name = "click", specifier = ">=8.2.1" },
     { name = "dateparser", specifier = ">=1.2.1" },
     { name = "google-genai", marker = "extra == 'gemini'", specifier = ">=2.9.0" },
-    { name = "ocrmypdf", marker = "extra == 'ocr'", specifier = ">=16.5.0,<18.0.0" },
+    { name = "ocrmypdf", marker = "extra == 'ocr'", specifier = ">=17.15.1,<18.0.0" },
     { name = "pdfminer-six", marker = "extra == 'ocr'", specifier = ">=20251230" },
     { name = "pdftotext", specifier = ">=4.0.0" },
     { name = "pillow", marker = "extra == 'ocr'", specifier = ">=13.0.0" },
