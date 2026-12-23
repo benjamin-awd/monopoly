@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798004867123,
+  "lastUpdate": 1798005336959,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3423,6 +3423,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.5277563999400001,
             "range": "± 0.006788710269529386",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "85deb3a41a2135e193ed260188cc91ecc42dbe32",
+          "message": "Merge pull request #399 from benjamin-awd/fix/security-deps\n\ndeps!: require patched Pillow and pdfminer.six",
+          "timestamp": "2026-12-23T13:54:00+08:00",
+          "tree_id": "798a939fd7a8b61402433b912abab67639a3a5d0",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/85deb3a41a2135e193ed260188cc91ecc42dbe32"
+        },
+        "date": 1798005335995,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.685015121,
+            "range": "± 0.006617734693222904",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 1.08600103532,
+            "range": "± 0.04849528935018964",
             "unit": "s"
           }
         ]
