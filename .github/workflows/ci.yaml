@@ -85,8 +85,7 @@ jobs:
           uvx pre-commit run comment-style --all-files
           uvx pre-commit run card-numbers --all-files
 
-      # Catches risky triggers, script injection and unpinned actions.
+      # Catches risky triggers, script injection and unpinned actions. Offline, so
+      # a GitHub API error can't block a merge.
       - name: Audit workflows
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: uvx zizmor@1.33.1 .github
+        run: uvx zizmor@1.33.1 --offline .github
