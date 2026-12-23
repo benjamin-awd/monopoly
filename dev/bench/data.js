@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798005434508,
+  "lastUpdate": 1798010156714,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3495,6 +3495,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.5436542335000001,
             "range": "± 0.008269551233790978",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "58b22b93fecf510a64c1f5f24745370e4c7f573a",
+          "message": "build(deps): keep Ghostscript as the OCR rasterizer\n\nocrmypdf 17 changed the default tool that turns pages into images. On\nrasterized HSBC statements that default found fewer transactions than\nocrmypdf 16 did; Ghostscript gives the same counts as before.\n\nocrmypdf 16 rejects the rasterizer option, so the minimum is now 17.15.1.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T15:13:58+08:00",
+          "tree_id": "0c6491482ef1468d321c922704299eff0dd810ad",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/58b22b93fecf510a64c1f5f24745370e4c7f573a"
+        },
+        "date": 1798010155662,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.6592929736,
+            "range": "± 0.008274238078627929",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 1.0766398367199999,
+            "range": "± 0.10621812198274908",
             "unit": "s"
           }
         ]
