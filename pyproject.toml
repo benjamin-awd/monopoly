@@ -4,7 +4,7 @@ authors = [
 ]
 license = "AGPL-3.0-only"
 license-files = ["LICENSE.md"]
-requires-python = "<3.15,>=3.10"
+requires-python = "<3.15,>=3.11"
 dependencies = [
     "pydantic-settings>=2.9.1",
     "pymupdf>=1.26.0",
@@ -22,7 +22,6 @@ description = "Monopoly is a Python library & CLI that converts bank statement P
 readme = "README.md"
 classifiers = [
     "Development Status :: 3 - Alpha",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -35,6 +34,9 @@ repository = "https://github.com/benjamin-awd/monopoly"
 [project.optional-dependencies]
 ocr = [
     "ocrmypdf>=16.5.0,<17.0.0",
+    # used by ocrmypdf; older versions have known vulnerabilities
+    "pdfminer-six>=20251230",
+    "pillow>=13.0.0",
 ]
 gemini = [
     "google-genai>=2.9.0",
@@ -141,7 +143,7 @@ mypy = "mypy src"
 
 [tool.mypy]
 # check against the oldest supported Python, not the one running mypy
-python_version = "3.10"
+python_version = "3.11"
 # also check the bodies of functions that have no annotations
 check_untyped_defs = true
 

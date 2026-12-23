@@ -274,7 +274,7 @@ class PdfParser:
 
                 return [PdfPage(page) for page in pdf]
             # a two-attempt retry, not a hot loop
-            except pdftotext.Error:  # noqa: PERF203
+            except pdftotext.Error:
                 continue
         msg = "Unable to retrieve pages"
         raise RuntimeError(msg)
