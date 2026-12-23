@@ -4,6 +4,9 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "monthly"
+    # malicious releases are usually pulled within days
+    cooldown:
+      default-days: 7
     groups:
       deps:
         patterns:
@@ -12,6 +15,9 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    # malicious releases are usually pulled within days
+    cooldown:
+      default-days: 7
     groups:
       deps:
         patterns:
