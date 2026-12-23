@@ -26,7 +26,7 @@ jobs:
 
       # pdftotext is an sdist-only C extension, so libpoppler-cpp-dev is needed to
       # build it (and provides the runtime lib). gcc/pkg-config are preinstalled;
-      # ocrmypdf is a lazy, optional runtime dep and the OCR tests are fully mocked.
+      # ocrmypdf is a lazy, optional runtime dep and its test skips without tesseract.
       - name: Install pdftotext dependencies
         run: |
           sudo apt-get update

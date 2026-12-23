@@ -327,8 +327,8 @@ class PdfParser:
             ocr(
                 BytesIO(document.tobytes()),
                 output_bytes,
-                language="eng",
-                tesseract_config="tesseract.cfg",
+                language=["eng"],
+                tesseract_config=["tesseract.cfg"],
                 progress_bar=False,
                 optimize=0,
                 fast_web_view=999999,
