@@ -329,6 +329,8 @@ class PdfParser:
                 output_bytes,
                 language=["eng"],
                 tesseract_config=["tesseract.cfg"],
+                # the default rasterizer made OCR miss more transactions on HSBC statements
+                rasterizer="ghostscript",
                 progress_bar=False,
                 optimize=0,
                 fast_web_view=999999,
