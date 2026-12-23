@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.24.0](https://github.com/benjamin-awd/monopoly/compare/v0.23.13...v0.24.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* Python 3.10 is no longer supported. It has reached end of life, and the patched Pillow needs Python 3.11 or newer.
+
+### Dependencies
+
+* require patched Pillow and pdfminer.six ([2bdba7f](https://github.com/benjamin-awd/monopoly/commit/2bdba7fc01cb33d54eff9334eecea0d85eb5662b))
+
 ## [0.23.13](https://github.com/benjamin-awd/monopoly/compare/v0.23.12...v0.23.13) (2026-12-22)
 
 
