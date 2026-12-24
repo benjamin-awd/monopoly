@@ -1,5 +1,6 @@
 import json
 import re
+import shutil
 from pathlib import Path
 
 import pytest
@@ -253,3 +254,35 @@ def test_monopoly_bank_override_unknown(cli_runner: CliRunner):
     assert result.exit_code == 2
     assert "'nope' is not a supported bank" in result.output
     assert "dbs" in result.output
+
+
+EXAMPLE_PDF = "src/monopoly/examples/example_statement.pdf"
+
+
+@pytest.fixture
+def same_name_in_two_folders(tmp_path: Path) -> Path:
+    for folder, name in (("january", "statement.pdf"), ("february", "Statement.pdf")):
+        (tmp_path / "in" / folder).mkdir(parents=True)
+        shutil.copy(EXAMPLE_PDF, tmp_path / "in" / folder / name)
+    (tmp_path / "out").mkdir()
+    return tmp_path
+
+
+def test_preserve_filename_refuses_to_overwrite(cli_runner: CliRunner, same_name_in_two_folders: Path):
+    folders = [str(same_name_in_two_folders / "in"), "--output", str(same_name_in_two_folders / "out")]
+
+    result = cli_runner.invoke(monopoly, [*folders, "--preserve-filename"])
+
+    assert result.exit_code == 2
+    assert "january" in result.output
+    assert "february" in result.output
+    assert not list((same_name_in_two_folders / "out").iterdir())
+
+
+def test_preserve_filename_without_output_keeps_both(cli_runner: CliRunner, same_name_in_two_folders: Path):
+    result = cli_runner.invoke(
+        monopoly, [str(same_name_in_two_folders / "in"), "--preserve-filename", "--single-process"]
+    )
+
+    assert result.exit_code == 0
+    assert len(list((same_name_in_two_folders / "in").glob("*/*.csv"))) == 2
