@@ -15,6 +15,7 @@ from .detector import BankDetector
 from .hdfc import Hdfc
 from .hsbc import Hsbc
 from .maybank import Maybank
+from .natwest import NatWest
 from .ocbc import Ocbc
 from .rbc import RoyalBankOfCanada
 from .schwab_bank import Schwab
@@ -41,6 +42,7 @@ banks: list[type[BankBase]] = [
     Hdfc,
     Hsbc,
     Maybank,
+    NatWest,
     Ocbc,
     RoyalBankOfCanada,
     Schwab,

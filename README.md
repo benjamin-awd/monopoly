@@ -29,6 +29,7 @@ Supported banks:
 | HDFC Bank (India)                      | ✅                 | ❌                   |
 | HSBC                                   | ✅                 | ❌                   |
 | Maybank                                | ✅                 | ✅                   |
+| NatWest (UK, online transactions export) | ✅               | ❌                   |
 | OCBC                                   | ✅                 | ✅                   |
 | Royal Bank of Canada (RBC)             | ✅                 | ✅                   |
 | Schwab Bank                            | N/A                | ✅                   |
