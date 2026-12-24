@@ -1,5 +1,6 @@
 import csv
 import traceback
+from collections import defaultdict
 from collections.abc import Collection, Iterable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
@@ -43,12 +44,8 @@ def _process_with_gemini(file: Path, config: RunConfig) -> Result | None:
             _pprint_gemini_transactions(result.transactions, file)
             return None
 
-        if not config.output_directory:
-            config.output_directory = file.parent
-
-        output_file = _write_gemini_csv(
-            result, config.output_directory, file, preserve_filename=config.preserve_filename
-        )
+        output_directory = config.output_directory or file.parent
+        output_file = _write_gemini_csv(result, output_directory, file, preserve_filename=config.preserve_filename)
         return Result(file.name, output_file.name)
 
     # ruff: noqa: BLE001
@@ -119,13 +116,11 @@ def _process_with_pipeline(file: Path, config: RunConfig) -> Result | None:
             return None
 
         # saves processed statements to the same directory by default
-        if not config.output_directory:
-            config.output_directory = file.parent
-
+        output_directory = config.output_directory or file.parent
         output_file = pipeline.load(
             transactions,
             statement,
-            config.output_directory,
+            output_directory,
             preserve_filename=config.preserve_filename,
             format_type=config.output_format,
         )
@@ -172,6 +167,20 @@ def get_results(input_files: Collection[Path], config: RunConfig):
                 **tqdm_settings,
             )
         )
+
+
+def check_name_clashes(files: Collection[Path], config: RunConfig) -> None:
+    """Stop if `--preserve-filename` would save two files in the output folder under one name."""
+    if not (config.preserve_filename and config.output_directory) or config.pprint:
+        return
+    by_stem = defaultdict(list)
+    for file in sorted(files):
+        # casefold because macOS and Windows filenames ignore case
+        by_stem[file.stem.casefold()].append(file)
+    if clashes := [file for group in by_stem.values() if len(group) > 1 for file in group]:
+        names = "\n".join(f"  {file}" for file in clashes)
+        msg = f"--preserve-filename would save these files over each other:\n{names}"
+        raise click.UsageError(msg)
 
 
 def run(input_files: Collection[Path], config: RunConfig):
@@ -302,7 +311,9 @@ def monopoly(ctx: click.Context, files: list[Path], **kwargs):
         matched_files = get_statement_paths(files)
 
         if matched_files:
-            run(matched_files, RunConfig(**kwargs))
+            config = RunConfig(**kwargs)
+            check_name_clashes(matched_files, config)
+            run(matched_files, config)
 
         else:
             click.echo(
