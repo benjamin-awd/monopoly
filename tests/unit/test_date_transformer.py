@@ -67,8 +67,8 @@ class TestFallback:
 
     def test_ambiguous_numeric_dates_follow_the_configured_order(self):
         """DMY vs MDY is a per-bank setting, and the fallback must honour it."""
-        assert _transformer(datetime(2023, 7, 15), order="DMY").to_iso8601("2023-08-04") == "2023-04-08"
-        assert _transformer(datetime(2023, 7, 15), order="MDY").to_iso8601("2023-08-04") == "2023-08-04"
+        assert _transformer(datetime(2023, 7, 15), order="DMY").to_iso8601("04/08/2023") == "2023-08-04"
+        assert _transformer(datetime(2023, 7, 15), order="MDY").to_iso8601("04/08/2023") == "2023-04-08"
 
     def test_an_unparseable_date_raises(self):
         transformer = _transformer(datetime(2023, 7, 15))
