@@ -13,6 +13,7 @@ from monopoly.constants import Columns, Direction, SharedPatterns
 from monopoly.pdf import PdfPage
 from monopoly.statements.account_details import AccountDetails, AccountDetailsExtractor
 from monopoly.statements.account_resolver import AccountResolver
+from monopoly.statements.column_layout import ColumnLayout
 from monopoly.statements.currency_resolver import CurrencyResolver
 from monopoly.statements.date_resolver import DateResolver
 from monopoly.statements.number_extractor import NumberExtractor
@@ -181,6 +182,9 @@ class BaseStatement(ABC):
     # How a bare "-" marker reads for this statement type. Debit statements
     # print it on withdrawals, credit statements on refunds.
     minus_direction: ClassVar[Direction] = Direction.DEBIT
+    # Column headings used to find the direction when no marker is printed.
+    withdrawal_columns: ClassVar[tuple[str, ...]] = ("paid out",)
+    deposit_columns: ClassVar[tuple[str, ...]] = ("paid in",)
     columns: ClassVar[list[str]] = [
         Columns.DATE,
         Columns.DESCRIPTION,
@@ -271,7 +275,81 @@ class BaseStatement(ABC):
                 raw_transaction.transaction_date = self.previous_transaction_date
 
         raw_transaction.direction = Direction.parse(raw_transaction.direction, minus=self.minus_direction)
+
+        # No explicit marker: infer from which amount column the value sits under.
+        # Previous-balance rows have no match.
+        if (
+            raw_transaction.direction is None
+            and raw_transaction.match is not None
+            and (layout := self.column_layouts[raw_transaction.page_number])
+        ):
+            # amounts are right-aligned, so the final character is what locates the column
+            raw_transaction.direction = layout.classify(raw_transaction.match.end(Columns.AMOUNT) - 1)
         return raw_transaction
+
+    @cached_property
+    def column_layouts(self) -> list[ColumnLayout | None]:
+        """
+        The withdrawal/deposit geometry of each page, indexed by page number.
+
+        Computed once per statement. A page is `None` when either column is
+        missing from it, which is the same thing as having no usable geometry —
+        the two positions are only meaningful together.
+        """
+        layouts: list[ColumnLayout | None] = []
+        for page_number in range(len(self.pages)):
+            withdrawal = self.get_withdrawal_pos(page_number)
+            deposit = self.get_deposit_pos(page_number)
+            layouts.append(None if withdrawal is None or deposit is None else ColumnLayout(withdrawal, deposit))
+        return layouts
+
+    def get_withdrawal_pos(self, page_number: int) -> int | None:
+        return self._first_column_pos(self.withdrawal_columns, page_number)
+
+    def get_deposit_pos(self, page_number: int) -> int | None:
+        return self._first_column_pos(self.deposit_columns, page_number)
+
+    def _first_column_pos(self, common_names: tuple[str, ...], page_number: int) -> int | None:
+        """Return the position of the first of `common_names` found in the header."""
+        for name in common_names:
+            if (pos := self.get_column_pos(name, page_number=page_number)) is not None:
+                return pos
+        logger.debug("%s column not found in header on page %s", common_names, page_number)
+        return None
+
+    def get_column_pos(self, column_type: str, page_number: int) -> int | None:
+        pattern = re.compile(rf"{column_type}[\w()$]*", re.IGNORECASE)
+        if match := pattern.search(self.header):
+            return self.get_header_pos(match.group(), page_number)
+        return None
+
+    def get_header_pos(self, column_name: str, page_number: int) -> int | None:
+        """
+        Return position of the 'WITHDRAWAL' or 'DEPOSIT' header for a particular page.
+
+        An assumption is made here that numbers are right aligned, meaning
+        that if an amount matches with the end of the withdrawal string position,
+        the item is in fact a withdrawal
+
+        e.g.
+        ```
+        DATE         DESCRIPTION          WITHDRAWAL         DEPOSIT
+        15 OCT       bill payment             322.07
+        16 OCT       item                                     123.12
+        ```
+        """
+        header_pattern = self.config.header_pattern
+        lines = self.pages[page_number].lines
+        for line in lines:
+            if match := header_pattern.search(line):
+                header = match.string.lower()
+                header_start_pos = header.find(column_name.lower())
+                if header_start_pos == -1:
+                    continue
+                return header_start_pos + len(column_name)
+
+        logger.debug("Debit header %s cannot be found on page %s", column_name, page_number)
+        return None
 
     def post_process_transactions(self, transactions: list[Transaction]) -> list[Transaction]:
         return transactions
