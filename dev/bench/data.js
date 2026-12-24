@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798010156714,
+  "lastUpdate": 1798111055417,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3531,6 +3531,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 1.0766398367199999,
             "range": "± 0.10621812198274908",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "53968cc60498225539c90d1c1d530485091b2d3e",
+          "message": "feat: support Python 3.15\n\nPython 3.15 rejects parsing a day of month without a year. dateparser 1.2\nrelied on that, so day-first dates were silently read as month-first.\nRequire dateparser 1.3.0, which adds the year itself.\n\nLock lxml, cffi and regex to releases with 3.15 wheels.\n\ndateparser 1.5 reads YYYY-MM-DD as ISO whatever the date order, so the\ndate order test now uses a date that is really ambiguous.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T19:16:22+08:00",
+          "tree_id": "2889f9aa135a570468c52a0c05da429df2614ef2",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/53968cc60498225539c90d1c1d530485091b2d3e"
+        },
+        "date": 1798111054556,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.34189695382000007,
+            "range": "± 0.010457503591402436",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.5502633617400001,
+            "range": "± 0.021365448955900944",
             "unit": "s"
           }
         ]
