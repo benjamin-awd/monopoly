@@ -124,7 +124,8 @@ def _process_with_pipeline(file: Path, config: RunConfig) -> Result | None:
             preserve_filename=config.preserve_filename,
             format_type=config.output_format,
         )
-        return Result(file.name, output_file.name)
+        unchecked = config.safety_check and not statement.config.safety_check
+        return Result(file.name, output_file.name, unchecked=unchecked)
 
     # ruff: noqa: BLE001
     except Exception as err:

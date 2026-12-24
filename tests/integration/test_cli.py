@@ -1,6 +1,7 @@
 import json
 import re
 import shutil
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -14,6 +15,7 @@ from monopoly.cli import (
 )
 from monopoly.cli.models import Report, Result
 from monopoly.examples.example_bank import ExampleBank
+from monopoly.pipeline import Pipeline
 from monopoly.statements.transaction import Transaction
 
 
@@ -286,3 +288,22 @@ def test_preserve_filename_without_output_keeps_both(cli_runner: CliRunner, same
 
     assert result.exit_code == 0
     assert len(list((same_name_in_two_folders / "in").glob("*/*.csv"))) == 2
+
+
+@pytest.mark.parametrize(
+    ("args", "bank_has_totals", "warns"),
+    [([EXAMPLE_PDF], False, True), ([EXAMPLE_PDF], True, False), ([EXAMPLE_PDF, "--nosafe"], False, False)],
+)
+def test_warns_when_the_bank_prints_no_totals(tmp_path, monkeypatch, args, bank_has_totals, warns):
+    extract = Pipeline.extract
+
+    def extract_with_config(self, *, safety_check=True):
+        statement = extract(self, safety_check=safety_check)
+        statement.config = replace(statement.config, safety_check=bank_has_totals)
+        return statement
+
+    monkeypatch.setattr(Pipeline, "extract", extract_with_config)
+    result = CliRunner().invoke(monopoly, [*args, "--output", str(tmp_path)])
+
+    assert result.exit_code == 0
+    assert ("no totals to check against" in result.output) is warns
