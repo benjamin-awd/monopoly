@@ -5,7 +5,7 @@ import pytest
 from monopoly.config import DateOrder, StatementConfig
 from monopoly.constants import Direction, EntryType
 from monopoly.pdf import PdfPage
-from monopoly.statements import DebitStatement
+from monopoly.statements import CreditStatement, DebitStatement
 from monopoly.statements.column_layout import ColumnLayout
 
 LAYOUT = ColumnLayout(withdrawal=40, deposit=55)
@@ -87,3 +87,24 @@ def test_amount_also_in_description_is_placed_by_its_own_column():
     statement = DebitStatement([page], "bank", config, header.lower())
 
     assert statement.transactions[0].direction is Direction.CREDIT
+
+
+def test_credit_statement_reads_paid_in_and_paid_out_columns_per_page():
+    header = "Posting date   Description            Paid in   Paid out"
+    wide_header = "Posting date   Description                      Paid in         Paid out"
+    config = StatementConfig(
+        statement_type=EntryType.CREDIT,
+        header_pattern=re.compile(r"(Posting date.*Paid in\s+Paid out)"),
+        transaction_pattern=re.compile(
+            r"(?P<transaction_date>\d{2} \w{3})\s+(?P<description>.*?)\s+£(?P<amount>\d+\.\d{2})$"
+        ),
+        statement_date_pattern=re.compile(""),
+    )
+    # the wide page's "Paid in" ends where the narrow page's "Paid out" does
+    pages = [
+        PdfPage(f"{header}\n{'15 OCT         refund'.ljust(38)}£50.00\n{'16 OCT         shop'.ljust(49)}£20.00\n"),
+        PdfPage(f"{wide_header}\n{'17 OCT         refund'.ljust(49)}£50.00\n{'18 OCT         shop'.ljust(66)}£20.00\n"),
+    ]
+    statement = CreditStatement(pages, "bank", config, header.lower())
+
+    assert [t.amount for t in statement.transactions] == [50.0, -20.0, 50.0, -20.0]
