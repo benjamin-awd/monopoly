@@ -108,3 +108,36 @@ def test_credit_statement_reads_paid_in_and_paid_out_columns_per_page():
     statement = CreditStatement(pages, "bank", config, header.lower())
 
     assert [t.amount for t in statement.transactions] == [50.0, -20.0, 50.0, -20.0]
+
+
+def test_debit_statement_reads_paid_in_and_paid_out_columns():
+    header = "Date     Description            Paid in   Paid out"
+    config = StatementConfig(
+        statement_type=EntryType.DEBIT,
+        header_pattern=re.compile(r"(Date.*Paid in\s+Paid out)"),
+        transaction_pattern=re.compile(
+            r"(?P<transaction_date>\d{2} \w{3})\s+(?P<description>.*?)\s+(?P<amount>\d+\.\d{2})$"
+        ),
+        statement_date_pattern=re.compile(""),
+    )
+    page = PdfPage(f"{header}\n{'15 OCT   salary'.ljust(33)}50.00\n{'16 OCT   shop'.ljust(44)}20.00\n")
+    statement = DebitStatement([page], "bank", config, header.lower())
+
+    assert [t.amount for t in statement.transactions] == [50.0, -20.0]
+
+
+def test_previous_balance_works_alongside_paid_in_and_paid_out_columns():
+    header = "Date     Description            Paid in   Paid out"
+    config = StatementConfig(
+        statement_type=EntryType.CREDIT,
+        header_pattern=re.compile(r"(Date.*Paid in\s+Paid out)"),
+        prev_balance_pattern=re.compile(r"(?P<description>PREVIOUS BALANCE)\s+(?P<amount>\d+\.\d{2})"),
+        transaction_pattern=re.compile(
+            r"(?P<transaction_date>\d{2} \w{3})\s+(?P<description>.*?)\s+(?P<amount>\d+\.\d{2})$"
+        ),
+        statement_date_pattern=re.compile(""),
+    )
+    page = PdfPage(f"{header}\nPREVIOUS BALANCE                 80.00\n{'16 OCT   shop'.ljust(44)}20.00\n")
+    statement = CreditStatement([page], "bank", config, header.lower())
+
+    assert [t.amount for t in statement.transactions] == [-80.0, -20.0]
