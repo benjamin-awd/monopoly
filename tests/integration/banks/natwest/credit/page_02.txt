@@ -1,0 +1,11 @@
+Posting date   Type       Description                        Paid in    Paid out
+31 Dec 2025    PURCHASE   EXAMPLE CAFE                                      £3.40
+31 Dec 2025    PURCHASE   EXAMPLE CAFE                                      £3.40
+29 Dec 2025    PURCHASE   Sample Shop ref-                                 £27.35
+18 Dec 2025    PAYMENT    EXAMPLE PAYMENT -                  £1,000.00
+03 Mar 2025    PURCHASE   EXAMPLE OUTFITTERS                              £110.00
+20 Jan 2025    PURCHASE   EXAMPLE GROCER                                   £64.20
+
+© National Westminster Bank plc, downloaded from the NatWest online transactions service on 16 January 2026.
+
+                                                  Page 2 of 2

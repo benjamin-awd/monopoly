@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "bank": "natwest",
+  "statement_type": "credit",
+  "period_start": "2025-01-16",
+  "period_end": "2026-01-15",
+  "payment_summary": {
+    "payment_due_date": null,
+    "total_amount_due": null,
+    "minimum_payment": null
+  },
+  "accounts": [
+    {
+      "account": "2468",
+      "name": "EXAMPLE CC",
+      "amount_due": null
+    }
+  ],
+  "balances": [],
+  "transactions": [
+    {
+      "id": "8ac75a10a78289caf609d309dbc501f8ec13d5da135169d424add9f5e9af4fc1",
+      "transaction_date": "2026-01-14",
+      "posting_date": null,
+      "description": "EXAMPLE CAFE",
+      "amount": -3.4,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "debit"
+    },
+    {
+      "id": "fdc51caf24d95cab6c1fa07c604cc66292271deaeda2439373bd1a74111780a9",
+      "transaction_date": "2026-01-12",
+      "posting_date": null,
+      "description": "Sample*Books 1X2 Ltd",
+      "amount": -18.99,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "debit"
+    },
+    {
+      "id": "2f83a1543ea03aa9142750f57b426b6feb0abcf7da87184f50c08acc8c4dc273",
+      "transaction_date": "2026-01-12",
+      "posting_date": null,
+      "description": "EXAMPLE OUTFITTERS",
+      "amount": 45.0,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "credit"
+    },
+    {
+      "id": "5f707be1d40951e5110146b4116698140e631c30039723403d70fa30298b985f",
+      "transaction_date": "2026-01-09",
+      "posting_date": null,
+      "description": "EXAMPLE MONTHLY FEE",
+      "amount": -12.0,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "debit"
+    },
+    {
+      "id": "1467adb5103d07f799499df5fc0790013e30de539a7a1175f766c187b095cf45",
+      "transaction_date": "2026-01-09",
+      "posting_date": null,
+      "description": "EXAMPLE FEE REFUND",
+      "amount": 12.0,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "credit"
+    },
+    {
+      "id": "4e69e4a253b2937ae9626c0dd08b9c9832adfd49608185b0204d6e6e06f84246",
+      "transaction_date": "2026-01-05",
+      "posting_date": null,
+      "description": "DIRECT DEBIT PAYMENT",
+      "amount": 1250.75,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "credit"
+    },
+    {
+      "id": "7fd4eaafc119fb7e653d78b0724995c81ee2d02876cc13fb62b454e851db3d7a",
+      "transaction_date": "2026-01-02",
+      "posting_date": null,
+      "description": "EXAMPLE TRAVEL LONDON",
+      "amount": -1102.5,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "debit"
+    },
+    {
+      "id": "b90d4958dd773352dfbd598ce95675df6c9b2b432e1a60adb18445572e071571",
+      "transaction_date": "2025-12-31",
+      "posting_date": null,
+      "description": "EXAMPLE CAFE",
+      "amount": -3.4,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "debit"
+    },
+    {
+      "id": "43cc6ac1ec7d2e593c59a1e057ba0d0d3a15c9edfdb0bcaa3df5ef5d577ae808",
+      "transaction_date": "2025-12-31",
+      "posting_date": null,
+      "description": "EXAMPLE CAFE",
+      "amount": -3.4,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "debit"
+    },
+    {
+      "id": "3775b7ce26daafab7671224a8d2ed1f1d3844806f3fee8c2613a8a84ab57023a",
+      "transaction_date": "2025-12-29",
+      "posting_date": null,
+      "description": "Sample Shop ref-",
+      "amount": -27.35,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "debit"
+    },
+    {
+      "id": "1d64c8c35ab2c05505c5bc6108c74c47f851aa4461e05569438ef4ffcae0142b",
+      "transaction_date": "2025-12-18",
+      "posting_date": null,
+      "description": "EXAMPLE PAYMENT -",
+      "amount": 1000.0,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "credit"
+    },
+    {
+      "id": "f68afdbd21c93dfa0d4b8daa2ef4ff9838b600df046054a1c5b4c228c0aefbfa",
+      "transaction_date": "2025-03-03",
+      "posting_date": null,
+      "description": "EXAMPLE OUTFITTERS",
+      "amount": -110.0,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "debit"
+    },
+    {
+      "id": "1ac39cee4bb9d830b09401ffaa72ed4a1aa73dede0f3b04d484634691df1e536",
+      "transaction_date": "2025-01-20",
+      "posting_date": null,
+      "description": "EXAMPLE GROCER",
+      "amount": -64.2,
+      "currency": "GBP",
+      "account": "2468",
+      "balance": null,
+      "direction": "debit"
+    }
+  ]
+}

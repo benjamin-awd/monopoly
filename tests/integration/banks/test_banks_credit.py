@@ -4,7 +4,20 @@ from pathlib import Path
 import pytest
 from test_utils.transactions import get_transactions_as_dict, read_pages, read_transactions_from_csv
 
-from monopoly.banks import BankOfAmerica, Chase, Cimb, Citibank, Dbs, Hsbc, Maybank, Ocbc, StandardChartered, Trust, Uob
+from monopoly.banks import (
+    BankOfAmerica,
+    Chase,
+    Cimb,
+    Citibank,
+    Dbs,
+    Hsbc,
+    Maybank,
+    NatWest,
+    Ocbc,
+    StandardChartered,
+    Trust,
+    Uob,
+)
 from monopoly.banks.base import BankBase
 from monopoly.pdf import PdfParser
 from monopoly.pipeline import Pipeline
@@ -21,6 +34,7 @@ test_cases = [
     (Dbs, -550.0, datetime(2023, 11, 20)),
     (Hsbc, -575.94, datetime(2024, 9, 24)),
     (Maybank, -1209.5, datetime(2024, 11, 8)),
+    (NatWest, 962.51, datetime(2026, 1, 15)),
     (Ocbc, -210.0, datetime(2023, 9, 1)),
     (StandardChartered, -194.75, datetime(2024, 6, 18)),
     (Trust, -27.0, datetime(2025, 3, 15)),

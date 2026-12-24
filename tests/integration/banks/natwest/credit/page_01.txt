@@ -1,0 +1,18 @@
+                                                                     Account type: CREDITCARD
+                                                                   Account name: EXAMPLE CC
+Transactions                                                      Card number: 400000******2468
+
+Your transactions                                                             Date: 16 Jan 2026
+
+Showing: 16 Jan 2025 to 15 Jan 2026, All Transactions
+
+Posting date   Type       Description                               Paid in         Paid out
+14 Jan 2026    PURCHASE   EXAMPLE CAFE                                                  £3.40
+12 Jan 2026    PURCHASE   Sample*Books 1X2 Ltd                                         £18.99
+12 Jan 2026    PURCHASE   EXAMPLE OUTFITTERS                           £45.00
+09 Jan 2026    FEES       EXAMPLE MONTHLY FEE                                          £12.00
+09 Jan 2026    FEES       EXAMPLE FEE REFUND                           £12.00
+05 Jan 2026    PAYMENT    DIRECT DEBIT PAYMENT                      £1,250.75
+02 Jan 2026    PURCHASE   EXAMPLE TRAVEL LONDON                                     £1,102.50
+
+                                                   Page 1 of 2
