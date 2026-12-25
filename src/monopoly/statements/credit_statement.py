@@ -32,6 +32,10 @@ class CreditStatement(BaseStatement):
         """Extract the statement's payment due date, total amount due, and minimum payment."""
         return PaymentSummaryExtractor(self.pages, self.config).extract()
 
+    def get_transactions(self) -> list[Transaction]:
+        transactions = super().get_transactions()
+        return self.get_previous_balances(transactions) + transactions
+
     def get_previous_balances(self, transactions: list[Transaction]) -> list[Transaction]:
         """Return the previous-balance rows, last one first, dated like the first transaction."""
         # a statement with no activity stays empty: the balance alone is nothing to extract

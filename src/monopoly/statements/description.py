@@ -43,7 +43,7 @@ def _continues(line: str, position: int, margin: int, pattern: re.Pattern[str]) 
         return False
 
     indent = len(line) - len(line.lstrip())
-    if abs(position - indent) > (margin or 0):
+    if abs(position - indent) > margin:
         return False
 
     return not _looks_like_footer(line)

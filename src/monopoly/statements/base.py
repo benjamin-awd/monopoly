@@ -62,8 +62,7 @@ class BaseStatement(ABC):
     def get_transactions(self) -> list[Transaction]:
         rows = list(find_rows(self.pages, self.config))
         dates = read_dates(rows, self.config)
-        transactions = [self._build_transaction(row, date) for row, date in zip(rows, dates, strict=True)]
-        return self.get_previous_balances(transactions) + transactions
+        return [self._build_transaction(row, date) for row, date in zip(rows, dates, strict=True)]
 
     def _build_transaction(self, row: Row, date: str | None) -> Transaction:
         # still text as printed: Transaction converts it to its own types
@@ -81,10 +80,6 @@ class BaseStatement(ABC):
             account=self.account_resolver.at(row.page_num, row.line_num),
             auto_direction=self.config.transaction_auto_direction,
         )
-
-    def get_previous_balances(self, transactions: list[Transaction]) -> list[Transaction]:  # noqa: ARG002
-        """Return the previous-balance rows to put before `transactions`. Only credit statements have them."""
-        return []
 
     def read_direction(self, row: Row) -> Direction | None:
         """
