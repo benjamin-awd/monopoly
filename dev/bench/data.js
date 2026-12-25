@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798111055417,
+  "lastUpdate": 1798180728097,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3567,6 +3567,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.5502633617400001,
             "range": "± 0.021365448955900944",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "e76637545969a289d9b4f9dd2313beff0fceb0b8",
+          "message": "fix(cli): say totals could not be checked\n\nSome banks do print totals, but only per page, so \"no totals to check\nagainst\" was wrong for them.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T14:37:20+08:00",
+          "tree_id": "0b69080acb0c8bd62e93a4438f2a3f7fc65f9634",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/e76637545969a289d9b4f9dd2313beff0fceb0b8"
+        },
+        "date": 1798180727527,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.5762016484200001,
+            "range": "± 0.0035121137593752344",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.96694072378,
+            "range": "± 0.01350217704505629",
             "unit": "s"
           }
         ]
