@@ -134,9 +134,11 @@ The ETL (Extract, Transform, Load) pipeline follows this flow:
      matched header) and builds a debit or credit statement; `GenericBank` synthesises its
      candidate via `GenericConfigBuilder`
    - `BaseStatement` (parent of `DebitStatement` and `CreditStatement`) extracts transactions:
-     - Matches transaction patterns line-by-line
-     - Handles multiline descriptions using `DescriptionExtractor`
-     - Applies transaction bounds to filter out summary lines
+     - `find_rows()` (`row.py`) repairs split lines (`line_repair.py`), matches the transaction
+       pattern line-by-line and applies transaction bounds to filter out summary lines
+     - `_build_transaction()` reads each field once from the immutable `Row`: `read_dates()`,
+       `read_description()` (`description.py`) and `read_direction()`
+     - `CreditStatement.get_previous_balances()` adds previous-balance rows
      - Performs safety checks to validate transaction totals
 
 4. **Pipeline Processing** (`pipeline.py`)
@@ -213,8 +215,7 @@ The CLI (`src/monopoly/cli/cli.py`) supports:
 The JSON schema carries `currency` (per-`StatementConfig` settlement currency),
 `posting_date`, a normalized `direction` (`"credit"`/`"debit"`, replacing the old
 raw `polarity` marker), and a nullable `account` slot. `Transaction.direction` is
-normalized in the model; the internal parser still captures raw markers into
-`RawTransaction.direction`.
+normalized in the model; `BaseStatement.read_direction` parses the raw markers.
 
 `account` (per-transaction last-4) and `period_start` (envelope) are populated by
 opt-in, per-config regex patterns — `StatementConfig.account_pattern` (named

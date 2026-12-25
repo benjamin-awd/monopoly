@@ -7,7 +7,6 @@ from monopoly.constants import Direction, EntryType
 from monopoly.pdf import PdfPage
 from monopoly.statements import CreditStatement, DebitStatement
 from monopoly.statements.column_layout import ColumnLayout
-from monopoly.statements.transaction import RawTransaction
 
 LAYOUT = ColumnLayout(withdrawal=40, deposit=55)
 
@@ -169,10 +168,3 @@ def test_multiline_direction_keeps_the_column_direction_without_a_marker(stateme
     statement = statement_cls([page], "bank", config, header.lower())
 
     assert [t.amount for t in statement.transactions] == [50.0, -20.0, 30.0]
-
-
-def test_debit_row_without_a_marker_or_match_is_an_error(debit_statement: DebitStatement):
-    raw = RawTransaction(description="shop", amount="20.00", transaction_date="16 OCT")
-
-    with pytest.raises(ValueError, match="match is required"):
-        debit_statement.pre_process_match(raw)

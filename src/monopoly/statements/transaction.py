@@ -1,6 +1,5 @@
 import json
 import re
-from dataclasses import dataclass, field
 from hashlib import sha256
 from typing import Any
 
@@ -24,39 +23,6 @@ def strip_non_numeric(value: str) -> str:
 
 
 # ruff: noqa: N805
-@dataclass
-class RawTransaction:
-    """
-    Intermediate transaction data during the parsing pipeline.
-
-    Holds both the extracted transaction fields and parse context
-    (regex match object, page number) needed for processing.
-    """
-
-    # Transaction fields
-    description: str
-    amount: str
-    transaction_date: str | None = None
-    posting_date: str | None = None
-    direction: str | None = None
-    balance: str | None = None
-
-    # Parse context
-    match: re.Match | None = field(default=None)
-    page_number: int = 0
-
-    def as_dict(self) -> dict[str, Any]:
-        """Return transaction fields as dict for unpacking into Transaction."""
-        return {
-            "description": self.description,
-            "amount": self.amount,
-            "transaction_date": self.transaction_date,
-            "posting_date": self.posting_date,
-            "direction": self.direction,
-            "balance": self.balance,
-        }
-
-
 @pydantic_dataclass
 class Transaction:
     """
@@ -124,7 +90,7 @@ class Transaction:
         """
         Coerce a raw marker to a `Direction`.
 
-        Statements parse the marker in `pre_process_match`, so this only does
+        Statements parse the marker in `BaseStatement.read_direction`, so this only does
         work for callers that construct a `Transaction` directly (library users,
         tests). At this layer a bare "-" reads as `DEBIT`.
         """
