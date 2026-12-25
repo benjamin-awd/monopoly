@@ -76,9 +76,6 @@ class DateResolver:
 
     def _get_search_text(self, lines: list[str], i: int, line: str) -> str:
         """Get text to search, optionally combining multiple lines and removing whitespace."""
-        if not self.multiline_config:
-            return line
-
         if self.multiline_config.multiline_statement_date:
             return " ".join(" ".join(lines[i : i + 3]).split())
 

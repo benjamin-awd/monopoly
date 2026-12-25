@@ -3,7 +3,7 @@
 import re
 
 from monopoly.constants import Columns, SharedPatterns
-from monopoly.pdf import PdfPage
+from monopoly.pdf import PdfPage, search_lines
 from monopoly.statements.transaction import strip_non_numeric
 
 _NUMBER_RE = re.compile(r"[\d.,]+")
@@ -44,10 +44,6 @@ class NumberExtractor:
         Useful for statements that don't give a total figure over
         several cards/months in a single statement.
         """
-        subtotals: list[str] = []
-        for page in self.pages:
-            subtotals.extend(
-                match.groupdict()[Columns.AMOUNT] for line in page.lines if (match := _SUBTOTAL_RE.search(line))
-            )
-        cleaned_subtotals = [float(strip_non_numeric(amount)) for amount in subtotals]
-        return sum(cleaned_subtotals)
+        return sum(
+            float(strip_non_numeric(found.match[Columns.AMOUNT])) for found in search_lines(self.pages, _SUBTOTAL_RE)
+        )

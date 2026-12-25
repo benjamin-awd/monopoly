@@ -35,7 +35,7 @@ class GenericConfigBuilder:
     def candidates(self) -> list[Candidate]:
         # the header line was already found while analysing the document, so it
         # is paired with the config directly rather than searched for again
-        return [(config, self._raw_header) for config in (self.debit, self.credit) if config]
+        return [(self.config, self._raw_header)]
 
     @cached_property
     def _date_order(self):
@@ -45,41 +45,19 @@ class GenericConfigBuilder:
         return DateOrder("DMY")
 
     @cached_property
-    def debit(self):
-        if self.statement_type == EntryType.DEBIT:
-            logger.debug("Creating debit statement config")
-
-            return StatementConfig(
-                statement_type=EntryType.DEBIT,
-                transaction_pattern=self.transaction_pattern,
-                statement_date_pattern=self.statement_date_pattern,
-                multiline_config=MultilineConfig(self.multiline_descriptions),
-                header_pattern=re.compile(self._header_regex),
-                transaction_date_order=self._date_order,
-                statement_date_order=self._date_order,
-            )
-        return None
-
-    @cached_property
-    def credit(self):
-        if self.statement_type == EntryType.CREDIT:
-            logger.debug("Creating credit statement config")
-
-            return StatementConfig(
-                statement_type=EntryType.CREDIT,
-                prev_balance_pattern=self.prev_balance_pattern,
-                transaction_pattern=self.transaction_pattern,
-                statement_date_pattern=self.statement_date_pattern,
-                header_pattern=re.compile(self._header_regex),
-                multiline_config=MultilineConfig(self.multiline_descriptions),
-                transaction_date_order=self._date_order,
-                statement_date_order=self._date_order,
-            )
-        return None
-
-    @cached_property
-    def transaction_pattern(self):
-        return self.analyzer.create_transaction_pattern()
+    def config(self) -> StatementConfig:
+        logger.debug("Creating %s statement config", self.statement_type)
+        return StatementConfig(
+            statement_type=self.statement_type,
+            prev_balance_pattern=self.prev_balance_pattern if self.statement_type == EntryType.CREDIT else None,
+            transaction_pattern=self.analyzer.transaction_pattern,
+            transaction_date_format=self.analyzer.transaction_date_format,
+            statement_date_pattern=self.statement_date_pattern,
+            header_pattern=re.compile(self._header_regex),
+            multiline_config=MultilineConfig(self.multiline_descriptions),
+            transaction_date_order=self._date_order,
+            statement_date_order=self._date_order,
+        )
 
     @cached_property
     def statement_type(self):

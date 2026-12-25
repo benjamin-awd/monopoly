@@ -7,7 +7,7 @@ from dateparser import parse
 
 from monopoly.config import StatementConfig
 from monopoly.constants import Direction
-from monopoly.pdf import PdfPage
+from monopoly.pdf import PdfPage, search_lines
 from monopoly.statements.transaction import strip_non_numeric
 
 logger = logging.getLogger(__name__)
@@ -61,13 +61,7 @@ class PaymentSummaryExtractor:
 
     def _search(self, pattern) -> re.Match | None:
         """Return the first match of `pattern` across all page lines."""
-        if not pattern:
-            return None
-        for page in self.pages:
-            for line in page.lines:
-                if match := pattern.search(line):
-                    return match
-        return None
+        return next((found.match for found in search_lines(self.pages, pattern)), None)
 
     def _extract_amount(self, pattern) -> float | None:
         if match := self._search(pattern):
