@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.24.1](https://github.com/benjamin-awd/monopoly/compare/v0.24.0...v0.24.1) (2026-12-25)
+
+
+### Features
+
+* **cli:** say when a bank prints no totals to check against ([229f067](https://github.com/benjamin-awd/monopoly/commit/229f067da92ee8fc5a4d3db749abe857780ec5b2))
+* **natwest:** add NatWest (UK) credit card transactions ([1675b7a](https://github.com/benjamin-awd/monopoly/commit/1675b7a6900c5cf4fdb1d93a44eded0e97e274a5))
+* support Python 3.15 ([53968cc](https://github.com/benjamin-awd/monopoly/commit/53968cc60498225539c90d1c1d530485091b2d3e))
+
+
+### Bug Fixes
+
+* **cli:** say totals could not be checked ([e766375](https://github.com/benjamin-awd/monopoly/commit/e76637545969a289d9b4f9dd2313beff0fceb0b8))
+* **cli:** stop saving statements over each other ([a638688](https://github.com/benjamin-awd/monopoly/commit/a638688857a0f49a7c056de9dbfd7c2c560e1a45))
+* **statements:** keep the column direction when no marker follows ([3a14d34](https://github.com/benjamin-awd/monopoly/commit/3a14d34d8f5acf44e1f7dfdde1ffad362939ab89))
+
+
+### Code Refactoring
+
+* **cli:** simplify the name clash check and its tests ([9e595f6](https://github.com/benjamin-awd/monopoly/commit/9e595f6657fbbf96e553814b894f64bd562cd1fe))
+* **statements:** add previous balances in CreditStatement only ([f919731](https://github.com/benjamin-awd/monopoly/commit/f919731dfd0c238eec8db8ca4ebd6b16004e7385))
+* **statements:** read each transaction field in one place ([31c3c9f](https://github.com/benjamin-awd/monopoly/commit/31c3c9f557c1c91cf5af5c822fb8e8e89ca6b4a1))
+* **statements:** read paid in/out columns on credit statements ([4300c92](https://github.com/benjamin-awd/monopoly/commit/4300c925278f0f07a769723c7a16ca01f6a51a8e))
+
 ## [0.24.0](https://github.com/benjamin-awd/monopoly/compare/v0.23.13...v0.24.0) (2026-12-23)
 
 
