@@ -292,14 +292,14 @@ def test_preserve_filename_without_output_keeps_both(
 
 
 @pytest.mark.parametrize(
-    ("flag", "bank_has_totals", "warns"),
+    ("flag", "bank_is_checked", "warns"),
     [("--safe", False, True), ("--safe", True, False), ("--nosafe", False, False)],
 )
-def test_warns_when_the_bank_prints_no_totals(tmp_path, monkeypatch, flag, bank_has_totals, warns):
+def test_warns_when_totals_could_not_be_checked(tmp_path, monkeypatch, flag, bank_is_checked, warns):
     monkeypatch.setattr(banks, "banks", [*banks.banks, ExampleBank])
-    monkeypatch.setattr(ExampleBank.credit, "safety_check", bank_has_totals)
+    monkeypatch.setattr(ExampleBank.credit, "safety_check", bank_is_checked)
 
     result = CliRunner().invoke(monopoly, [EXAMPLE_PDF, flag, "--bank", "Example", "--output", str(tmp_path)])
 
     assert result.exit_code == 0
-    assert ("no totals to check against" in result.output) is warns
+    assert ("totals could not be checked" in result.output) is warns
