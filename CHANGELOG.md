@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.25.0](https://github.com/benjamin-awd/monopoly/compare/v0.24.1...v0.25.0) (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* `PdfConfig.ocr_identifiers` and `PdfParser.ocr_available` are removed. To apply OCR to scanned statements, catch `MissingOCRError` and call `PdfParser.apply_ocr()`.
+
+### Code Refactoring
+
+* remove the unused ocr_identifiers setting ([61d98c0](https://github.com/benjamin-awd/monopoly/commit/61d98c00bcbf6edbd036653e5d3a8c150f6fb4fd))
+
 ## [0.24.1](https://github.com/benjamin-awd/monopoly/compare/v0.24.0...v0.24.1) (2026-12-25)
 
 
