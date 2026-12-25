@@ -1,6 +1,6 @@
 import csv
 import traceback
-from collections import defaultdict
+from collections import Counter
 from collections.abc import Collection, Iterable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
@@ -172,13 +172,13 @@ def get_results(input_files: Collection[Path], config: RunConfig):
 
 def check_name_clashes(files: Collection[Path], config: RunConfig) -> None:
     """Stop if `--preserve-filename` would save two files in the output folder under one name."""
-    if not (config.preserve_filename and config.output_directory) or config.pprint:
+    if config.pprint or not config.preserve_filename or not config.output_directory:
         return
-    by_stem = defaultdict(list)
-    for file in sorted(files):
-        # casefold because macOS and Windows filenames ignore case
-        by_stem[file.stem.casefold()].append(file)
-    if clashes := [file for group in by_stem.values() if len(group) > 1 for file in group]:
+    # casefold because macOS and Windows filenames ignore case
+    stems = Counter(file.stem.casefold() for file in files)
+    clashes = [file for file in files if stems[file.stem.casefold()] > 1]
+    if clashes:
+        clashes.sort(key=lambda file: (file.stem.casefold(), file))
         names = "\n".join(f"  {file}" for file in clashes)
         msg = f"--preserve-filename would save these files over each other:\n{names}"
         raise click.UsageError(msg)
