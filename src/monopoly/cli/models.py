@@ -37,7 +37,7 @@ class Result:
     source_file_name: str
     target_file_name: str | None = None
     error_info: dict[str, str] = field(default_factory=dict)
-    # the bank prints no totals, so the safety check could not run
+    # the safety check is off for this bank, so the totals were not checked
     unchecked: bool = False
 
 
@@ -80,7 +80,7 @@ class Report:
 
         for res in self.processed_results:
             if res.unchecked:
-                msg = f"{res.source_file_name} -- no totals to check against, compare the result with the PDF"
+                msg = f"{res.source_file_name} -- totals could not be checked, compare the result with the PDF"
                 click.echo(click.style(msg, fg="yellow"))
 
         for res in self.errored_results:
