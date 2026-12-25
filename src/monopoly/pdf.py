@@ -1,10 +1,11 @@
 import logging
-from collections.abc import Sequence
+import re
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, field
 from functools import cached_property
 from io import BytesIO
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 import pdftotext
 from pydantic import SecretStr
@@ -47,6 +48,24 @@ class PdfPage:
     @cached_property
     def lines(self) -> list[str]:
         return self.raw_text.split("\n")
+
+
+class LineMatch(NamedTuple):
+    """A line that matched a pattern, and where it is."""
+
+    page_num: int
+    line_num: int
+    match: re.Match
+
+
+def search_lines(pages: Iterable[PdfPage], pattern: re.Pattern | None) -> Iterator[LineMatch]:
+    """Yield each line that `pattern` matches, in reading order. No pattern matches nothing."""
+    if pattern is None:
+        return
+    for page_num, page in enumerate(pages):
+        for line_num, line in enumerate(page.lines):
+            if match := pattern.search(line):
+                yield LineMatch(page_num, line_num, match)
 
 
 class WrongPasswordError(Exception):
@@ -236,9 +255,7 @@ class PdfParser:
             from monopoly.ocr import GeminiOcr
 
             gemini = GeminiOcr()
-            pages = gemini.extract_pages(document)
-            num_pages = list(range(len(pages)))
-            return [pages[i] for i in num_pages[self.page_range]]
+            return gemini.extract_pages(document)[self.page_range]
 
         num_pages = list(range(document.page_count))
         document.select(num_pages[self.page_range])
@@ -265,14 +282,15 @@ class PdfParser:
         for garbage in garbage_values:
             try:
                 pdf_byte_stream = BytesIO(document.tobytes(garbage=garbage))
-                pdf = pdftotext.PDF(pdf_byte_stream, physical=True)
+                # pdftotext renders a page each time it is read, so read each one once
+                texts = list(pdftotext.PDF(pdf_byte_stream, physical=True))
 
                 # assume PDF is missing OCR if text is less than 10 chars on every page
-                if all(len(page) < MIN_OCR_TEXT_LENGTH for page in pdf):
+                if all(len(text) < MIN_OCR_TEXT_LENGTH for text in texts):
                     msg = "No selectable text found"
                     raise MissingOCRError(msg)
 
-                return [PdfPage(page) for page in pdf]
+                return [PdfPage(text) for text in texts]
             # a two-attempt retry, not a hot loop
             except pdftotext.Error:
                 continue
@@ -317,7 +335,6 @@ class PdfParser:
             logger.warning("ocrmypdf not installed, skipping OCR")
             return document
 
-        added_ocr = False
         try:
             logger.debug("Attempting to apply OCR on %s", document.name)
             original_metadata = document.metadata
@@ -336,16 +353,12 @@ class PdfParser:
                 fast_web_view=999999,
                 output_type="pdf",
             )
-            output_bytes.seek(0)
-            added_ocr = True
-            if added_ocr:
-                logger.debug("OCR applied to %s", {document.name})
-
         except (PriorOcrFoundError, TaggedPDFError) as err:
             logger.debug("OCR skipped: %s", str(err))
+            return document
 
-        if added_ocr:
-            logger.debug("Adding OCR layer to document")
-            document = PdfDocument(file_bytes=output_bytes)
-            document.metadata = original_metadata
-        return document
+        logger.debug("OCR applied to %s", document.name)
+        output_bytes.seek(0)
+        ocr_document = PdfDocument(file_bytes=output_bytes)
+        ocr_document.metadata = original_metadata
+        return ocr_document

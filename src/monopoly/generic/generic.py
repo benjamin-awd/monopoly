@@ -2,12 +2,13 @@ import logging
 import re
 from collections import defaultdict
 from functools import cached_property
+from itertools import chain, zip_longest
 
 from monopoly.constants import EntryType, SharedPatterns
 from monopoly.exceptions import ExtractionError
-from monopoly.pdf import MetadataIdentifier, PdfPage
+from monopoly.pdf import MetadataIdentifier, PdfPage, search_lines
 
-from .patterns import DateMatch, DatePattern, PatternMatcher
+from .patterns import STRPTIME_FORMATS, DateMatch, DatePattern, PatternMatcher
 
 logger = logging.getLogger(__name__)
 
@@ -68,6 +69,28 @@ class DatePatternAnalyzer:
 
         logger.warning("Could not identify difference between transaction and posting date")
         return True
+
+    @cached_property
+    def transaction_pattern(self) -> re.Pattern:
+        return self.create_transaction_pattern()
+
+    @cached_property
+    def transaction_date_format(self) -> str:
+        """
+        The `strptime` format of the transaction dates, with the separators they are printed with.
+
+        Empty if there isn't one, which leaves the dates to the slower `dateparser`.
+        """
+        fmt = STRPTIME_FORMATS.get(self.pattern.name, "")
+        # DateTransformer only recognises four-digit years in a date
+        if "%y" in fmt:
+            return ""
+        raw_date = next(match.raw_date for match in self.matches if match.span in self.spans)
+        directives = fmt.split()
+        separators = re.findall(r"[\W_]+", raw_date)
+        if len(separators) != len(directives) - 1:
+            return ""
+        return "".join(chain.from_iterable(zip_longest(directives, separators, fillvalue="")))
 
     def create_transaction_pattern(self) -> re.Pattern:
         """Create a regex pattern that will be used for date parsing by the generic statement handler."""
@@ -209,13 +232,8 @@ class DatePatternAnalyzer:
 
     def get_first_transaction_location(self):
         # uses the transaction pattern to find the first transaction
-        pattern = self.create_transaction_pattern()
-
-        for page_num, page in enumerate(self.pages):
-            for line_num, line in enumerate(page.lines):
-                match = pattern.search(line)
-                if match:
-                    logger.debug("Found first transaction at page %s line %s", page_num, line_num)
-                    return page_num, line_num
+        if found := next(search_lines(self.pages, self.transaction_pattern), None):
+            logger.debug("Found first transaction at page %s line %s", found.page_num, found.line_num)
+            return found.page_num, found.line_num
         msg = f"Could not find any transactions. PDF metadata: {self.metadata})"
         raise GenericParserError(msg)
