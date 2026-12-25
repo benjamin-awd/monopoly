@@ -74,7 +74,7 @@ def test_inject_prev_month_balance(credit_statement):
     for i in range(3):
         transactions[i].date = "2024-01-01"
 
-    result = credit_statement.post_process_transactions(transactions)
+    result = credit_statement.get_previous_balances(transactions)
     expected = [
         Transaction(
             transaction_date="2024-01-01",
@@ -91,6 +91,4 @@ def test_inject_prev_month_balance(credit_statement):
             kind=TransactionKind.PREVIOUS_BALANCE,
         ),
     ]
-    assert result[0] in expected
-    assert result[1] in expected
-    assert len(transactions) == 5
+    assert result == expected

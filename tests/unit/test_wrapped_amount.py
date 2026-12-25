@@ -1,7 +1,7 @@
 import pytest
 
 from monopoly.banks.capitalone.capitalone_us import CapitalOneUS
-from monopoly.statements.base import TRAILING_AMOUNT, merge_wrapped_amounts
+from monopoly.statements.line_repair import TRAILING_AMOUNT, merge_wrapped_amounts
 
 PATTERN = CapitalOneUS.debit.transaction_pattern
 

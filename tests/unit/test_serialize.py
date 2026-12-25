@@ -189,13 +189,14 @@ def test_envelope_gives_duplicate_rows_distinct_ids(credit_statement):
 
 
 def test_credit_prev_balance_prepend_preserves_duplicate_ordinals(credit_statement, monkeypatch):
-    """`post_process_transactions` prepends a synthetic prev-balance row via
-    insert(0, ...). Ensure the reorder doesn't break ordinal assignment for a
+    """`get_transactions` puts a synthetic prev-balance row first.
+    Ensure that doesn't break ordinal assignment for a
     real duplicate pair, and the synthetic row isn't content-identical to them."""
     match = re.compile(r"(?P<description>PREV BAL) (?P<amount>[\d.]+)").search("PREV BAL 500.00")
     monkeypatch.setattr(credit_statement, "get_prev_month_balances", lambda: [PrevBalanceMatch(0, 0, match)])
 
-    processed = credit_statement.post_process_transactions([_dup(), _dup()])
+    transactions = [_dup(), _dup()]
+    processed = credit_statement.get_previous_balances(transactions) + transactions
 
     # synthetic row prepended
     assert len(processed) == 3

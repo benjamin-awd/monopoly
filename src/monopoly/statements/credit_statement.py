@@ -6,7 +6,7 @@ from typing import NamedTuple
 from monopoly.constants import Direction, EntryType, TransactionKind
 from monopoly.statements.payment_summary import PaymentSummary, PaymentSummaryExtractor
 from monopoly.statements.safety import sums_reconcile
-from monopoly.statements.transaction import RawTransaction, Transaction
+from monopoly.statements.transaction import Transaction
 
 from .base import BaseStatement, SafetyCheckError
 
@@ -32,31 +32,33 @@ class CreditStatement(BaseStatement):
         """Extract the statement's payment due date, total amount due, and minimum payment."""
         return PaymentSummaryExtractor(self.pages, self.config).extract()
 
-    def post_process_transactions(self, transactions) -> list[Transaction]:
+    def get_previous_balances(self, transactions: list[Transaction]) -> list[Transaction]:
+        """Return the previous-balance rows, last one first, dated like the first transaction."""
         # a statement with no activity stays empty: the balance alone is nothing to extract
         if not transactions:
-            return transactions
+            return []
+        date = transactions[0].date
+        return [self._build_previous_balance(balance, date) for balance in reversed(self.get_prev_month_balances())]
 
-        first_transaction_date = next(iter(transactions)).date
-        for prev_month_balance in self.get_prev_month_balances():
-            groupdict = prev_month_balance.match.groupdict()
-            groupdict["transaction_date"] = first_transaction_date
-            raw_transaction = self.pre_process_match(RawTransaction(**groupdict))
-            # keep the default auto_direction: TDCT/CIBC turn it off for activity rows, not for this balance
-            prev_month_transaction = Transaction(
-                **raw_transaction.as_dict(),
-                currency=self.config.currency,
-                account=self.account_resolver.at(prev_month_balance.page_num, prev_month_balance.line_num),
-                kind=TransactionKind.PREVIOUS_BALANCE,
-            )
-            transactions.insert(0, prev_month_transaction)
-        return transactions
+    def _build_previous_balance(self, balance: PrevBalanceMatch, date: str) -> Transaction:
+        groups = balance.match.groupdict()
+        # auto_direction keeps its default: TDCT/CIBC turn it off for activity rows, not for this balance
+        return Transaction(
+            transaction_date=date,
+            description=groups["description"],
+            amount=groups["amount"],
+            balance=groups.get("balance"),
+            direction=self.parse_marker(groups.get("direction")),
+            currency=self.config.currency,
+            account=self.account_resolver.at(balance.page_num, balance.line_num),
+            kind=TransactionKind.PREVIOUS_BALANCE,
+        )
 
     def get_prev_month_balances(self) -> list[PrevBalanceMatch]:
         """
         Return the previous month's statement balances, if they exist in the statement.
 
-        The row has no date of its own; `post_process_transactions` gives it the
+        The row has no date of its own; `get_previous_balances` gives it the
         date of the first transaction.
         """
         prev_balances: list[PrevBalanceMatch] = []
