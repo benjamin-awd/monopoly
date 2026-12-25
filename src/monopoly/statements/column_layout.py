@@ -1,4 +1,4 @@
-"""The withdrawal/deposit column geometry of a debit statement page."""
+"""The withdrawal/deposit column geometry of a statement page."""
 
 from dataclasses import dataclass
 
