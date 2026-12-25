@@ -127,8 +127,6 @@ class StatementConfig:
     - `transaction_date_order` represents the datetime format that a specific bank uses
     for transactions. For example, "DMY" will parse 01/02/2024 as 1 Feb 2024.
     Defaults to DMY.
-    - `statement_date_format` represents the datetime format that a specific bank uses
-    to represent a statement date.
     - `statement_date_pattern` locates the statement date, which is the *period end*
     surfaced as `period_end` in the JSON schema.
     - `period_start_pattern` is an optional regex that locates the statement's *period

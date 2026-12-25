@@ -19,8 +19,7 @@ class Maybank(BankBase):
         transaction_pattern=re.compile(
             rf"(?P<transaction_date>{ISO8601.DD_MM_YY})\s+"
             + SharedPatterns.DESCRIPTION
-            # remove *\s
-            + SharedPatterns.AMOUNT[:-3]
+            + SharedPatterns.AMOUNT_GROUP
             + r"(?P<direction>\-|\+)\s+"
             + SharedPatterns.BALANCE
         ),
@@ -50,6 +49,7 @@ class Maybank(BankBase):
         statement_type=EntryType.CREDIT,
         statement_date_pattern=re.compile(f"AS AT {ISO8601.DD_MMM_YYYY}"),
         header_pattern=re.compile(r"(.*DESCRIPTION OF TRANSACTION.*TRANSACTION AMOUNT)"),
+        transaction_date_format="%d%b",
         transaction_pattern=re.compile(
             r"(?P<posting_date>\b[A-Z]?\d{1,2}(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b)\s+"
             r"(?P<transaction_date>\b[A-Z]?\d{1,2}(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b)\s+"

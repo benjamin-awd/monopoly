@@ -129,6 +129,7 @@ ignore = [
 # than ignored globally so stray function-level imports elsewhere still fail.
 "src/monopoly/cli/cli.py" = ["PLC0415"]
 "src/monopoly/gemini.py" = ["PLC0415"]
+"src/monopoly/llm.py" = ["PLC0415"]
 "src/monopoly/generic/patterns.py" = ["PLC0415"]
 "src/monopoly/ocr.py" = ["PLC0415"]
 "src/monopoly/pdf.py" = ["PLC0415"]

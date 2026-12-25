@@ -1,7 +1,9 @@
 import logging
 
-from monopoly.llm import GeminiSettings, MissingApiKeyError
+from monopoly.llm import MissingApiKeyError, create_client, page_to_part
 from monopoly.pdf import PdfDocument, PdfPage
+
+__all__ = ["GeminiOcr", "MissingApiKeyError"]
 
 logger = logging.getLogger(__name__)
 
@@ -15,22 +17,7 @@ EXTRACTION_PROMPT = (
 
 class GeminiOcr:
     def __init__(self, api_key: str | None = None):
-        try:
-            from google import genai
-        except ImportError:
-            msg = "google-genai is not installed. Install it with: pip install monopoly-core[gemini]"
-            raise ImportError(msg) from None
-
-        settings = GeminiSettings()
-        key = api_key or (settings.google_api_key.get_secret_value() if settings.google_api_key else None)
-
-        if not key:
-            msg = "Google API key not found. Set GOOGLE_API_KEY environment variable or add it to your .env file."
-            raise MissingApiKeyError(msg)
-
-        from google import genai
-
-        self.client = genai.Client(api_key=key)
+        self.client = create_client(api_key)
         self.model = "gemini-2.0-flash"
 
     def extract_pages(self, document: PdfDocument) -> list[PdfPage]:
@@ -40,14 +27,11 @@ class GeminiOcr:
         for page_num, page in enumerate(document):
             logger.debug("Extracting text from page %d via Gemini", page_num + 1)
 
-            pixmap = page.get_pixmap(dpi=300)
-            image_bytes = pixmap.tobytes("png")
-
             response = self.client.models.generate_content(
                 model=self.model,
                 contents=types.Content(
                     parts=[
-                        types.Part.from_bytes(data=image_bytes, mime_type="image/png"),
+                        page_to_part(page),
                         types.Part.from_text(text=EXTRACTION_PROMPT),
                     ]
                 ),

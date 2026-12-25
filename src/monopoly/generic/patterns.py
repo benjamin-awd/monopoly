@@ -7,7 +7,7 @@ from datetime import datetime
 
 from monopoly.constants.date import ISO8601
 from monopoly.enums import RegexEnum
-from monopoly.pdf import PdfPage
+from monopoly.pdf import PdfPage, search_lines
 
 logger = logging.getLogger(__name__)
 
@@ -57,36 +57,16 @@ class DateMatch:
 @dataclass
 class DatePattern:
     regex: RegexEnum
-    num_matches: int = 0
     matches: list[DateMatch] = field(default_factory=list)
-    spans: list[tuple] = field(default_factory=list)
-
-    def add_occurrence(self, matches: list[DateMatch]):
-        """Add an occurrence and update the span list."""
-        for match in matches:
-            self.num_matches += 1
-            self.matches.append(match)
-            self.spans.append(match.span)
 
     @property
     def name(self) -> str:
         return self.regex.name.lower()
 
     @property
-    def unique_spans(self):
-        return set(self.spans)
-
-    @property
     def span_occurrences(self) -> Counter:
         """Counts the number of occurrences per span."""
-        return Counter(self.spans)
-
-    @property
-    def matched_lines(self) -> list[str] | None:
-        """Shows lines that are possible transactions."""
-        lines_with_dates = [match.line for match in self.matches if match.span in self.unique_spans]
-
-        return lines_with_dates or None
+        return Counter(match.span for match in self.matches)
 
 
 class PatternMatcher:
@@ -113,8 +93,7 @@ class PatternMatcher:
             logger.debug("Searching for date matches for pattern %s", pattern.name)
             for i, page in enumerate(self.pages):
                 for j, line in enumerate(page.lines):
-                    if matches := self._extract_match(pattern, line, i, j):
-                        pattern.add_occurrence(matches)
+                    pattern.matches.extend(self._extract_match(pattern, line, i, j))
 
     def _extract_match(self, pattern: DatePattern, line: str, page_num: int, line_num: int) -> list[DateMatch]:
         matches = []
@@ -259,11 +238,9 @@ class PatternMatcher:
                 r"((?:January|February|March|April|May|June|July|August|September"
                 r"|October|November|December)\s+20\d{2})"
             )
-            for page in self.pages:
-                for line in page.lines:
-                    if match := month_year.search(line):
-                        logger.debug("Found month-year fallback: %s", match.group())
-                        return re.escape(match.group())
+            if found := next(search_lines(self.pages, month_year), None):
+                logger.debug("Found month-year fallback: %s", found.match.group())
+                return re.escape(found.match.group())
             msg = "No lines with `yy` or `yyyy` dates - unable to create statement date pattern"
             raise RuntimeError(msg)
 

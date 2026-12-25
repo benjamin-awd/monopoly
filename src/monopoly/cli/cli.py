@@ -22,32 +22,9 @@ def process_statement(file: Path, config: RunConfig) -> Result | None:
     if config.verbose:
         file_context.set(file.name)
 
-    if config.parser == "gemini":
-        return _process_with_gemini(file, config)
-
-    return _process_with_pipeline(file, config)
-
-
-def _process_with_gemini(file: Path, config: RunConfig) -> Result | None:
-    """Process a statement using Google Gemini for full extraction."""
-    from monopoly.gemini import GeminiParser
-    from monopoly.pdf import PdfDocument
-
+    process = _process_with_gemini if config.parser == "gemini" else _process_with_pipeline
     try:
-        document = PdfDocument(file)
-        document.unlock_document()
-
-        parser = GeminiParser()
-        result = parser.parse(document)
-
-        if config.pprint:
-            _pprint_gemini_transactions(result.transactions, file)
-            return None
-
-        output_directory = config.output_directory or file.parent
-        output_file = _write_gemini_csv(result, output_directory, file, preserve_filename=config.preserve_filename)
-        return Result(file.name, output_file.name)
-
+        return process(file, config)
     # ruff: noqa: BLE001
     except Exception as err:
         error_info = {
@@ -57,12 +34,24 @@ def _process_with_gemini(file: Path, config: RunConfig) -> Result | None:
         return Result(file.name, error_info=error_info)
 
 
-def _pprint_gemini_transactions(transactions: list, file: Path) -> None:
-    click.echo(f"{file.name}")
-    rows = [{"date": tx.date, "description": tx.description, "amount": str(tx.amount)} for tx in transactions]
-    headers = {col: col for col in ["date", "description", "amount"]}
-    click.echo(tabulate(rows, headers=headers, tablefmt="psql", numalign="right"))
-    click.echo()
+def _process_with_gemini(file: Path, config: RunConfig) -> Result | None:
+    """Process a statement using Google Gemini for full extraction."""
+    from monopoly.gemini import GeminiParser
+    from monopoly.pdf import PdfDocument
+
+    document = PdfDocument(file)
+    document.unlock_document()
+
+    parser = GeminiParser()
+    result = parser.parse(document)
+
+    if config.pprint:
+        _print_table(result.transactions, ["date", "description", "amount"], file)
+        return None
+
+    output_directory = config.output_directory or file.parent
+    output_file = _write_gemini_csv(result, output_directory, file, preserve_filename=config.preserve_filename)
+    return Result(file.name, output_file.name)
 
 
 def _write_gemini_csv(result, output_directory: Path, file: Path, *, preserve_filename: bool) -> Path:
@@ -92,63 +81,51 @@ def _process_with_pipeline(file: Path, config: RunConfig) -> Result | None:
     from monopoly.pdf import PdfDocument, PdfParser
     from monopoly.pipeline import Pipeline
 
-    try:
-        document = PdfDocument(file)
-        document.unlock_document()
+    document = PdfDocument(file)
+    document.unlock_document()
 
-        if config.ocr_engine == "tesseract":
-            document = PdfParser.apply_ocr(document)
+    if config.ocr_engine == "tesseract":
+        document = PdfParser.apply_ocr(document)
 
-        if config.bank:
-            bank = get_bank(config.bank)
-        else:
-            analyzer = BankDetector(document)
-            bank = analyzer.detect_bank(banks) or GenericBank
-        parser = PdfParser(bank, document, ocr_engine=config.ocr_engine)
-        pipeline = Pipeline(parser)
+    if config.bank:
+        bank = get_bank(config.bank)
+    else:
+        analyzer = BankDetector(document)
+        bank = analyzer.detect_bank(banks) or GenericBank
+    parser = PdfParser(bank, document, ocr_engine=config.ocr_engine)
+    pipeline = Pipeline(parser)
 
-        statement = pipeline.extract(safety_check=config.safety_check)
-        transactions = pipeline.transform(statement)
+    statement = pipeline.extract(safety_check=config.safety_check)
+    transactions = pipeline.transform(statement)
 
-        if config.pprint:
-            pprint_transactions(transactions, statement, file)
-            # don't load to CSV if pprint
-            return None
+    if config.pprint:
+        pprint_transactions(transactions, statement, file)
+        # don't load to CSV if pprint
+        return None
 
-        # saves processed statements to the same directory by default
-        output_directory = config.output_directory or file.parent
-        output_file = pipeline.load(
-            transactions,
-            statement,
-            output_directory,
-            preserve_filename=config.preserve_filename,
-            format_type=config.output_format,
-        )
-        unchecked = config.safety_check and not statement.config.safety_check
-        return Result(file.name, output_file.name, unchecked=unchecked)
-
-    # ruff: noqa: BLE001
-    except Exception as err:
-        error_info = {
-            "message": f"{type(err).__name__}: {err!s}",
-            "traceback": traceback.format_exc(),
-        }
-        return Result(file.name, error_info=error_info)
+    # saves processed statements to the same directory by default
+    output_directory = config.output_directory or file.parent
+    output_file = pipeline.load(
+        transactions,
+        statement,
+        output_directory,
+        preserve_filename=config.preserve_filename,
+        format_type=config.output_format,
+    )
+    unchecked = config.safety_check and not statement.config.safety_check
+    return Result(file.name, output_file.name, unchecked=unchecked)
 
 
 def pprint_transactions(transactions: list, statement, file: Path) -> None:
     """Print transactions in a markdown style tabular format."""
+    _print_table(transactions, statement.columns, file)
+
+
+def _print_table(transactions: list, columns: list[str], file: Path) -> None:
+    rows = [transaction.as_raw_dict() for transaction in transactions]
+    headers = {col: col for col in columns}
     click.echo(f"{file.name}")
-    transactions_as_dict = [transaction.as_raw_dict() for transaction in transactions]
-    headers = {col: col for col in statement.columns}
-    click.echo(
-        tabulate(
-            transactions_as_dict,
-            headers=headers,
-            tablefmt="psql",
-            numalign="right",
-        )
-    )
+    click.echo(tabulate(rows, headers=headers, tablefmt="psql", numalign="right"))
     click.echo()
 
 
