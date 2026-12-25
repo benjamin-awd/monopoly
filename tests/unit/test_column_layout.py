@@ -2,11 +2,12 @@ import re
 
 import pytest
 
-from monopoly.config import DateOrder, StatementConfig
+from monopoly.config import DateOrder, MultilineConfig, StatementConfig
 from monopoly.constants import Direction, EntryType
 from monopoly.pdf import PdfPage
 from monopoly.statements import CreditStatement, DebitStatement
 from monopoly.statements.column_layout import ColumnLayout
+from monopoly.statements.transaction import RawTransaction
 
 LAYOUT = ColumnLayout(withdrawal=40, deposit=55)
 
@@ -141,3 +142,37 @@ def test_previous_balance_works_alongside_paid_in_and_paid_out_columns():
     statement = CreditStatement([page], "bank", config, header.lower())
 
     assert [t.amount for t in statement.transactions] == [-80.0, -20.0]
+
+
+@pytest.mark.parametrize(
+    ("statement_cls", "entry_type"), [(CreditStatement, EntryType.CREDIT), (DebitStatement, EntryType.DEBIT)]
+)
+def test_multiline_direction_keeps_the_column_direction_without_a_marker(statement_cls, entry_type):
+    header = "Date     Description            Paid in   Paid out"
+    config = StatementConfig(
+        statement_type=entry_type,
+        header_pattern=re.compile(r"(Date.*Paid in\s+Paid out)"),
+        transaction_pattern=re.compile(
+            r"(?P<transaction_date>\d{2} \w{3})\s+(?P<description>.*?)\s+(?P<amount>\d+\.\d{2})$"
+        ),
+        statement_date_pattern=re.compile(""),
+        multiline_config=MultilineConfig(multiline_direction=True),
+    )
+    rows = [
+        "15 OCT   refund".ljust(33) + "50.00",
+        "16 OCT   shop".ljust(44) + "20.00",
+        # a marker on the next line still wins over the column
+        "17 OCT   reversal".ljust(44) + "30.00",
+        "CR",
+    ]
+    page = PdfPage("\n".join([header, *rows]))
+    statement = statement_cls([page], "bank", config, header.lower())
+
+    assert [t.amount for t in statement.transactions] == [50.0, -20.0, 30.0]
+
+
+def test_debit_row_without_a_marker_or_match_is_an_error(debit_statement: DebitStatement):
+    raw = RawTransaction(description="shop", amount="20.00", transaction_date="16 OCT")
+
+    with pytest.raises(ValueError, match="match is required"):
+        debit_statement.pre_process_match(raw)

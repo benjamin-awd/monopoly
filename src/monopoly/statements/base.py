@@ -348,7 +348,7 @@ class BaseStatement(ABC):
                     continue
                 return header_start_pos + len(column_name)
 
-        logger.debug("Debit header %s cannot be found on page %s", column_name, page_number)
+        logger.debug("Column header %s cannot be found on page %s", column_name, page_number)
         return None
 
     def post_process_transactions(self, transactions: list[Transaction]) -> list[Transaction]:
@@ -363,7 +363,8 @@ class BaseStatement(ABC):
             return match
 
         if config.multiline_direction:
-            match.direction = self.get_multiline_direction(context)
+            # without a marker on the next line, keep the direction already found
+            match.direction = self.get_multiline_direction(context) or match.direction
 
         if config.multiline_descriptions:
             match.description = DescriptionBuilder(context, self.pattern, config).build()

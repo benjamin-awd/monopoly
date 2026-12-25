@@ -20,6 +20,9 @@ class DebitStatement(BaseStatement):
     def pre_process_match(self, raw_transaction: RawTransaction) -> RawTransaction:
         """Pre-process transactions by adding a debit or credit direction identifier to the group dict."""
         raw_transaction = super().pre_process_match(raw_transaction)
+        if raw_transaction.direction is None and raw_transaction.match is None:
+            msg = "RawTransaction.match is required for direction detection"
+            raise ValueError(msg)
         raw_transaction.direction = raw_transaction.direction or Direction.CREDIT  # default to credit
         return raw_transaction
 
