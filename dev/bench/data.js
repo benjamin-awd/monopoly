@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798180728097,
+  "lastUpdate": 1798181285583,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3603,6 +3603,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.96694072378,
             "range": "± 0.01350217704505629",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "3a14d34d8f5acf44e1f7dfdde1ffad362939ab89",
+          "message": "fix(statements): keep the column direction when no marker follows\n\nWith `multiline_direction` on, a next line without a marker cleared the\ndirection already read from the amount's column, so refunds came out as\nspending.\n\nAlso raise again when a debit row has neither a marker nor a match, and\nstop describing the column code as debit-only.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T14:46:33+08:00",
+          "tree_id": "02409ee0dff07b5c9ffe94ac18e2437d5a6bf04b",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/3a14d34d8f5acf44e1f7dfdde1ffad362939ab89"
+        },
+        "date": 1798181285204,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.45095126572,
+            "range": "± 0.00306848647151379",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.7618262514200002,
+            "range": "± 0.011872541189376267",
             "unit": "s"
           }
         ]
