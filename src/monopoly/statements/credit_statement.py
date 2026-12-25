@@ -1,9 +1,8 @@
 import logging
-import re
 from functools import cached_property
-from typing import NamedTuple
 
 from monopoly.constants import Direction, EntryType, TransactionKind
+from monopoly.pdf import LineMatch, search_lines
 from monopoly.statements.payment_summary import PaymentSummary, PaymentSummaryExtractor
 from monopoly.statements.safety import sums_reconcile
 from monopoly.statements.transaction import Transaction
@@ -11,14 +10,6 @@ from monopoly.statements.transaction import Transaction
 from .base import BaseStatement, SafetyCheckError
 
 logger = logging.getLogger(__name__)
-
-
-class PrevBalanceMatch(NamedTuple):
-    """A previous-balance line, with its position so it takes the account of its own section."""
-
-    page_num: int
-    line_num: int
-    match: re.Match
 
 
 class CreditStatement(BaseStatement):
@@ -44,7 +35,7 @@ class CreditStatement(BaseStatement):
         date = transactions[0].date
         return [self._build_previous_balance(balance, date) for balance in reversed(self.get_prev_month_balances())]
 
-    def _build_previous_balance(self, balance: PrevBalanceMatch, date: str) -> Transaction:
+    def _build_previous_balance(self, balance: LineMatch, date: str) -> Transaction:
         groups = balance.match.groupdict()
         # auto_direction keeps its default: TDCT/CIBC turn it off for activity rows, not for this balance
         return Transaction(
@@ -58,22 +49,14 @@ class CreditStatement(BaseStatement):
             kind=TransactionKind.PREVIOUS_BALANCE,
         )
 
-    def get_prev_month_balances(self) -> list[PrevBalanceMatch]:
+    def get_prev_month_balances(self) -> list[LineMatch]:
         """
         Return the previous month's statement balances, if they exist in the statement.
 
         The row has no date of its own; `get_previous_balances` gives it the
         date of the first transaction.
         """
-        prev_balances: list[PrevBalanceMatch] = []
-
-        if pattern := self.config.prev_balance_pattern:
-            for page_num, page in enumerate(self.pages):
-                for line_num, line in enumerate(page.lines):
-                    if match := pattern.search(line):
-                        prev_balances.append(PrevBalanceMatch(page_num, line_num, match))
-
-        return prev_balances
+        return list(search_lines(self.pages, self.config.prev_balance_pattern))
 
     def perform_safety_check(self) -> bool:
         """

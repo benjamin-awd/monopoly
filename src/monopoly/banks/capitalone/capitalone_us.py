@@ -29,6 +29,7 @@ class CapitalOneUS(BankBase):
         # "360 Checking...1234" lines don't match
         account_pattern=re.compile(r"\b360 [A-Za-z ]+? - (?P<account>\d{6,})\b"),
         statement_date_order=DateOrder("MDY"),
+        transaction_date_format="%b %d",
         transaction_date_order=DateOrder("MDY"),
         header_pattern=re.compile(r"(DATE\s+DESCRIPTION\s+CATEGORY\s+AMOUNT\s+BALANCE)"),
         # "Aug 7   Check Deposit (Mobile)   Credit   + $143.66   $5,889.04"; the opening and

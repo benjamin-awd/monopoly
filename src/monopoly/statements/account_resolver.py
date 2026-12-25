@@ -1,12 +1,11 @@
 """Account resolution: which account/card each line of a statement belongs to."""
 
 import re
-from bisect import bisect_right
-from operator import attrgetter
 from typing import NamedTuple
 
 from monopoly.config import StatementConfig
-from monopoly.pdf import PdfPage
+from monopoly.pdf import PdfPage, search_lines
+from monopoly.statements.sections import nearest_header
 
 ACCOUNT_LAST_N = 4  # number of trailing account/card digits stamped onto transactions
 
@@ -42,14 +41,9 @@ class AccountResolver:
 
     def __init__(self, pages: list[PdfPage], config: StatementConfig):
         self.headers: list[AccountHeader] = []  # in reading order
-        if (pattern := config.account_pattern) is None:
-            return
-        for page_num, page in enumerate(pages):
-            for line_num, line in enumerate(page.lines):
-                if not (match := pattern.search(line)):
-                    continue
-                if last4 := extract_last4(match["account"]):
-                    self.headers.append(AccountHeader((page_num, line_num), last4))
+        for page_num, line_num, match in search_lines(pages, config.account_pattern):
+            if last4 := extract_last4(match["account"]):
+                self.headers.append(AccountHeader((page_num, line_num), last4))
 
     @property
     def first(self) -> str | None:
@@ -58,5 +52,5 @@ class AccountResolver:
 
     def at(self, page_num: int, line_num: int) -> str | None:
         """Return the account of the section a line is in."""
-        idx = bisect_right(self.headers, (page_num, line_num), key=attrgetter("position"))
-        return self.headers[idx - 1].last4 if idx else self.first
+        header = nearest_header(self.headers, page_num, line_num)
+        return header.last4 if header else self.first

@@ -14,6 +14,7 @@ class CapitalOneCanada(BankBase):
         statement_type=EntryType.CREDIT,
         header_pattern=re.compile(r"(\s+)?Transaction Date\s+Posting Date\s+Description\s+Amount"),
         statement_date_pattern=re.compile(rf" - (?P<statement_date>{ISO8601.MMM_DD_YYYY})"),
+        transaction_date_format="%b %d",
         transaction_pattern=re.compile(
             r"^\s*"
             rf"(?P<transaction_date>\b({DateFormats.MMM}\s+{DateFormats.D}))\s+"

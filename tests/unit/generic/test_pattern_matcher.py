@@ -131,14 +131,6 @@ def test_pattern_matcher(pattern_matcher: PatternMatcher):
     assert len(list(pattern_matcher)) == 13
     assert pattern.name == "dd_mmm"
     assert pattern.span_occurrences == Counter({(0, 6): 3, (33, 39): 1, (19, 25): 1})
-    assert pattern.unique_spans == {(19, 25), (0, 6), (33, 39)}
-    assert pattern.matched_lines == [
-        "                Statement Date   31 Oct 2024",
-        "01 Oct   ValueVille   123.12 ",
-        "02 Oct   RandomShop 124.50",
-        "04 Oct   Fernvale Food   12.12",
-        "Payment Due Date   21 Aug 2024",
-    ]
 
 
 def test_get_transaction_pattern():

@@ -1,12 +1,11 @@
 """Currency resolution: which currency each line of a multi-currency statement is in."""
 
 import logging
-from bisect import bisect_right
-from operator import attrgetter
 from typing import NamedTuple
 
 from monopoly.config import StatementConfig
-from monopoly.pdf import PdfPage
+from monopoly.pdf import PdfPage, search_lines
+from monopoly.statements.sections import nearest_header
 
 logger = logging.getLogger(__name__)
 
@@ -64,20 +63,13 @@ class CurrencyResolver:
     def __init__(self, pages: list[PdfPage], config: StatementConfig):
         self.default = config.currency
         self.headers: list[CurrencyHeader] = []  # in reading order
-        if (pattern := config.currency_pattern) is None:
-            return
-        for page_num, page in enumerate(pages):
-            for line_num, line in enumerate(page.lines):
-                if not (match := pattern.search(line)):
-                    continue
-                code = to_currency_code(match["currency"])
-                if code is None:
-                    logger.warning(
-                        "Unknown currency %r: its section's transactions have no currency", match["currency"]
-                    )
-                self.headers.append(CurrencyHeader((page_num, line_num), code))
+        for page_num, line_num, match in search_lines(pages, config.currency_pattern):
+            code = to_currency_code(match["currency"])
+            if code is None:
+                logger.warning("Unknown currency %r: its section's transactions have no currency", match["currency"])
+            self.headers.append(CurrencyHeader((page_num, line_num), code))
 
     def at(self, page_num: int, line_num: int) -> str | None:
         """Return the currency of the section a line is in."""
-        idx = bisect_right(self.headers, (page_num, line_num), key=attrgetter("position"))
-        return self.headers[idx - 1].currency if idx else self.default
+        header = nearest_header(self.headers, page_num, line_num)
+        return header.currency if header else self.default

@@ -61,7 +61,9 @@ class SharedPatterns(StrEnum):
     OPTIONAL_NEGATIVE_SYMBOL = r"(?:-)?"
     DIRECTION = r"(?P<direction>CR\b|DR\b|DB\b|\+|\-)?\s*"
 
-    AMOUNT = rf"(?P<amount>{COMMA_FORMAT}|{ENCLOSED_COMMA_FORMAT}\s*"
+    # ENCLOSED_COMMA_FORMAT ends with the parenthesis that closes the amount group
+    AMOUNT_GROUP = rf"(?P<amount>{COMMA_FORMAT}|{ENCLOSED_COMMA_FORMAT}"
+    AMOUNT = AMOUNT_GROUP + r"\s*"
     AMOUNT_EXTENDED_WITHOUT_EOL = AMOUNT + DIRECTION
     AMOUNT_EXTENDED = AMOUNT_EXTENDED_WITHOUT_EOL + r"$"
 

@@ -4,9 +4,11 @@ import re
 from datetime import datetime
 
 from monopoly.constants import TransactionKind
-from monopoly.llm import GeminiSettings, MissingApiKeyError
+from monopoly.llm import MissingApiKeyError, create_client, page_to_part
 from monopoly.pdf import PdfDocument
 from monopoly.statements.transaction import Transaction
+
+__all__ = ["GeminiParser", "GeminiResult", "MissingApiKeyError"]
 
 logger = logging.getLogger(__name__)
 
@@ -85,30 +87,13 @@ class GeminiResult:
 
 class GeminiParser:
     def __init__(self, api_key: str | None = None):
-        try:
-            from google import genai
-        except ImportError:
-            msg = "google-genai is not installed. Install it with: pip install monopoly-core[gemini]"
-            raise ImportError(msg) from None
-
-        settings = GeminiSettings()
-        key = api_key or (settings.google_api_key.get_secret_value() if settings.google_api_key else None)
-
-        if not key:
-            msg = "Google API key not found. Set GOOGLE_API_KEY environment variable or add it to your .env file."
-            raise MissingApiKeyError(msg)
-
-        self.client = genai.Client(api_key=key)
+        self.client = create_client(api_key)
         self.model = "gemini-2.5-flash"
 
     def parse(self, document: PdfDocument) -> GeminiResult:
         from google.genai import types
 
-        parts = []
-        for page in document:
-            pixmap = page.get_pixmap(dpi=300)
-            image_bytes = pixmap.tobytes("png")
-            parts.append(types.Part.from_bytes(data=image_bytes, mime_type="image/png"))
+        parts = [page_to_part(page) for page in document]
 
         prompt = EXTRACTION_PROMPT
         if document.file_path:

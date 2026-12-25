@@ -32,7 +32,7 @@ def test_missing_api_key(monkeypatch):
     from monopoly.ocr import GeminiOcr
 
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
-    with patch("monopoly.ocr.GeminiSettings") as mock_settings_cls:
+    with patch("monopoly.llm.GeminiSettings") as mock_settings_cls:
         mock_settings_cls.return_value.google_api_key = None
         with pytest.raises(MissingApiKeyError, match="Google API key not found"):
             GeminiOcr()
