@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798182291687,
+  "lastUpdate": 1798184990718,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3675,6 +3675,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.54116211418,
             "range": "± 0.012669396431902605",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "f919731dfd0c238eec8db8ca4ebd6b16004e7385",
+          "message": "refactor(statements): add previous balances in CreditStatement only\n\nDrop the empty hook on BaseStatement, a margin fallback that could never apply, and tests that repeated test_transaction_extraction.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T15:48:36+08:00",
+          "tree_id": "7d9cc9db09724ce5b193abf397b1020fa1a28e78",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/f919731dfd0c238eec8db8ca4ebd6b16004e7385"
+        },
+        "date": 1798184989860,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.4586901202600001,
+            "range": "± 0.011874605591869846",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.66904665496,
+            "range": "± 0.03336476481805078",
             "unit": "s"
           }
         ]
