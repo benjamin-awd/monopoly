@@ -273,7 +273,7 @@ why the integration `expected.json` fixtures were regenerated when patterns land
 - The system tries each password until one works
 
 ### OCR Support
-- OCR is applied when `--ocr` flag is used or when `ocr_identifiers` match
+- OCR is applied only when the `--ocr` flag is used
 - Requires `ocrmypdf` package (installed with `[ocr]` extra)
 - OCR configuration in `tesseract.cfg`
 

@@ -1,7 +1,7 @@
 import re
 
 from monopoly.banks.base import BankBase
-from monopoly.config import MultilineConfig, PdfConfig, StatementConfig
+from monopoly.config import MultilineConfig, StatementConfig
 from monopoly.constants import EntryType, SharedPatterns
 from monopoly.constants.date import ISO8601
 from monopoly.identifiers import IdentifierGroup, MetadataIdentifier, TextIdentifier
@@ -81,9 +81,5 @@ class Maybank(BankBase):
             ),
         ],
     ]
-
-    pdf_config = PdfConfig(
-        ocr_identifiers=sg_credit_identifier,
-    )
 
     statement_configs = [my_credit, my_debit, sg_credit]
