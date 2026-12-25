@@ -128,11 +128,12 @@ def test_previous_balances_come_first_last_one_leading():
         prev_balance_pattern=r"(?P<description>PREVIOUS BALANCE)\s+(?P<amount>\d+\.\d\d)",
     )
 
-    assert [(t.amount, t.date, t.account, t.currency) for t in transactions] == [
-        (-6.0, "01/02", "0002", "SGD"),
-        (-5.0, "01/02", "0001", "SGD"),
-        (-10.0, "01/02", "0001", "USD"),
-        (-20.0, "02/02", "0002", "USD"),
+    assert [t.kind.is_balance for t in transactions] == [True, True, False, False]
+    assert [(t.description, t.amount, t.date, t.account, t.currency) for t in transactions] == [
+        ("PREVIOUS BALANCE", -6.0, "01/02", "0002", "SGD"),
+        ("PREVIOUS BALANCE", -5.0, "01/02", "0001", "SGD"),
+        ("SHOP", -10.0, "01/02", "0001", "USD"),
+        ("CAFE", -20.0, "02/02", "0002", "USD"),
     ]
 
 
@@ -156,3 +157,8 @@ def test_first_row_without_a_date_is_an_error(enabled):
     """Nothing to carry forward: a validation error (a ValueError), not a crash or a made-up date."""
     with pytest.raises(ValueError, match="transaction_date"):
         extract(["          CAFE      20.00", SHOP], multiline=MultilineConfig(multiline_transaction_date=enabled))
+
+
+def test_undated_row_is_an_error_when_dates_are_not_carried():
+    with pytest.raises(ValueError, match="transaction_date"):
+        extract([SHOP, "          CAFE      20.00"])
