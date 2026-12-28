@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798204777445,
+  "lastUpdate": 1798472368313,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3783,6 +3783,40 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 1.0054600326,
             "range": "± 0.011259884284448516",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd",
+            "email": "benjamindornel@gmail.com"
+          },
+          "committer": {
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd",
+            "email": "benjamindornel@gmail.com"
+          },
+          "id": "61d98c00bcbf6edbd036653e5d3a8c150f6fb4fd",
+          "message": "refactor!: remove the unused ocr_identifiers setting\n\nNothing has acted on it since parser creation moved into the CLI, so\nsetting it on a bank had no effect. OCR runs only when asked for with\n`--ocr`.\n\nBREAKING CHANGE: `PdfConfig.ocr_identifiers` and `PdfParser.ocr_available` are removed. To apply OCR to scanned statements, catch `MissingOCRError` and call `PdfParser.apply_ocr()`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rcy55TyYagpc2BCNg9qE16",
+          "timestamp": "2026-12-25T11:56:22Z",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/61d98c00bcbf6edbd036653e5d3a8c150f6fb4fd"
+        },
+        "date": 1798472367589,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.4783354294800001,
+            "range": "± 0.006662397089588287",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.7717938763400001,
+            "range": "± 0.016311543881265534",
             "unit": "s"
           }
         ]
