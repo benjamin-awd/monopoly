@@ -369,4 +369,5 @@ class PdfParser:
         output_bytes.seek(0)
         ocr_document = PdfDocument(file_bytes=output_bytes)
         ocr_document.metadata = original_metadata
+        ocr_document.file_path = document.file_path
         return ocr_document
