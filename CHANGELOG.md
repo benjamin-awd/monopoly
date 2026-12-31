@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.25.0](https://github.com/benjamin-awd/monopoly/compare/v0.24.1...v0.25.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* **statements:** statements no longer take a `header` argument, and `BankBase.statement_candidates()` is replaced by `select_config()`. `StatementConfig.find_header()`, `config.Candidate` and the statements' `get_*_pos()` methods are removed.
+* **cli:** files saved with `--parser gemini` use the standard name, e.g. `hsbc-credit-2023-06-b960bf.csv` instead of `hsbc-2023-06.csv`, and `--format json` now saves JSON instead of a CSV.
+* `PdfConfig.ocr_identifiers` and `PdfParser.ocr_available` are removed. To apply OCR to scanned statements, catch `MissingOCRError` and call `PdfParser.apply_ocr()`.
+
+### Features
+
+* **cli:** save Gemini results like any other statement ([9b69345](https://github.com/benjamin-awd/monopoly/commit/9b693451390cbd0194f69f693ac1c52810617adb))
+* **statements:** read rewards points from UOB, Citibank, HSBC and DBS ([af7cb78](https://github.com/benjamin-awd/monopoly/commit/af7cb78e17d98d92bde011fbc1a9e93609dad64c))
+
+
+### Bug Fixes
+
+* **generic:** read a credit marker on the previous balance ([9dececf](https://github.com/benjamin-awd/monopoly/commit/9dececf555ab10ff329c9a128a307834be256b9b))
+* **ocr:** keep the file path after OCR ([6ab4fce](https://github.com/benjamin-awd/monopoly/commit/6ab4fce7a3d75a49a21ccdb57459e50ecc8c231a))
+
+
+### Code Refactoring
+
+* remove the unused ocr_identifiers setting ([61d98c0](https://github.com/benjamin-awd/monopoly/commit/61d98c00bcbf6edbd036653e5d3a8c150f6fb4fd))
+* share line search, section lookup and Gemini setup ([afbd984](https://github.com/benjamin-awd/monopoly/commit/afbd9848e6a8851d8587e4341c36eb0e12102275))
+* **statements:** find the withdrawal and deposit columns on each page ([323d317](https://github.com/benjamin-awd/monopoly/commit/323d31721acccfe05b944c19a9f901ed65a3abed))
+
 ## [0.24.1](https://github.com/benjamin-awd/monopoly/compare/v0.24.0...v0.24.1) (2026-12-25)
 
 
