@@ -1,10 +1,10 @@
 from datetime import datetime
 from hashlib import sha256
 
-from monopoly.statements import BaseStatement
+from monopoly.statements import ParsedStatement
 
 
-def generate_hash(statement: BaseStatement) -> str:
+def generate_hash(statement: ParsedStatement) -> str:
     """
     Generate a short filename UUID from the statement's transactions.
 
@@ -25,7 +25,7 @@ def generate_hash(statement: BaseStatement) -> str:
 
 
 def generate_name(
-    statement: BaseStatement,
+    statement: ParsedStatement,
     format_type: str,
     bank_name: str,
     statement_type: str,

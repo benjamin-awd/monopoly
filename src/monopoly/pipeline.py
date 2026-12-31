@@ -6,10 +6,11 @@ from pathlib import Path
 
 from pydantic import SecretStr
 
+from monopoly.constants import Columns
 from monopoly.handler import select_statement
 from monopoly.pdf import PdfParser
 from monopoly.serialize import statement_to_dict
-from monopoly.statements import BaseStatement, NoTransactionsFoundError, Transaction
+from monopoly.statements import BaseStatement, NoTransactionsFoundError, ParsedStatement, Transaction
 from monopoly.statements.date_transformer import DateTransformer
 from monopoly.write import generate_name
 
@@ -74,7 +75,7 @@ class Pipeline:
     @staticmethod
     def load(
         transactions: list[Transaction],
-        statement: BaseStatement,
+        statement: ParsedStatement,
         output_directory: Path | str,
         *,
         preserve_filename: bool,
@@ -113,24 +114,21 @@ class Pipeline:
         return output_path
 
     @staticmethod
-    def _write_csv(output_path: Path, statement: BaseStatement, transactions: list[Transaction]) -> None:
+    def _write_csv(output_path: Path, statement: ParsedStatement, transactions: list[Transaction]) -> None:
         with open(output_path, mode="w", encoding="utf8") as file:
             writer = csv.writer(file)
-
-            # header
             writer.writerow(statement.columns)
 
             for transaction in transactions:
-                writer.writerow(
-                    [
-                        transaction.date,
-                        transaction.description,
-                        transaction.amount,
-                        transaction.balance or 0,
-                    ]
-                )
+                row: dict[str, str | float] = {
+                    Columns.DATE: transaction.date,
+                    Columns.DESCRIPTION: transaction.description,
+                    Columns.AMOUNT: transaction.amount,
+                    Columns.BALANCE: transaction.balance or 0,
+                }
+                writer.writerow([row[column] for column in statement.columns])
 
     @staticmethod
-    def _write_json(output_path: Path, statement: BaseStatement, transactions: list[Transaction]) -> None:
+    def _write_json(output_path: Path, statement: ParsedStatement, transactions: list[Transaction]) -> None:
         with open(output_path, mode="w", encoding="utf8") as file:
             json.dump(statement_to_dict(statement, transactions), file, indent=2)

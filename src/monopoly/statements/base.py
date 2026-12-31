@@ -190,6 +190,10 @@ class BaseStatement(ABC):
         return None
 
     @property
+    def has_safety_check(self) -> bool:
+        return self.config.safety_check
+
+    @property
     def failed_safety_message(self) -> str:
         return "Safety check failed - transactions may be inaccurate"
 
