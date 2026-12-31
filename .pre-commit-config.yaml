@@ -22,6 +22,13 @@ repos:
         language: system
         types_or: [python, pyi]
         require_serial: true
+      # the whole package, as a change in one file can break the types of another
+      - id: ty
+        name: ty check
+        entry: uv run --locked ty check src
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
       # ruff's comment rules are preview-only and exempt "#:", so match directly.
       # Inline comments only check "#:", as a line regex can't tell "#" in a string.
       - id: comment-style

@@ -95,7 +95,7 @@ ruff check .
 # Type checking
 ty check src
 
-# Pre-commit hooks (runs ruff-check, ruff-format, pytest)
+# Pre-commit hooks (runs ruff-check, ruff-format, ty, pytest)
 pre-commit run --all-files
 ```
 
