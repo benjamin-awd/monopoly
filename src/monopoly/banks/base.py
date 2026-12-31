@@ -1,12 +1,10 @@
 import logging
-from collections.abc import Iterable
-from typing import TYPE_CHECKING, ClassVar
+from typing import ClassVar
 
-from monopoly.config import Candidate, PdfConfig, StatementConfig
+from monopoly.config import PdfConfig, StatementConfig
+from monopoly.exceptions import MissingHeaderError
 from monopoly.identifiers import Identifier, IdentifierGroup
-
-if TYPE_CHECKING:
-    from monopoly.pdf import PdfParser
+from monopoly.pdf import PdfParser, search_lines
 
 logger = logging.getLogger(__name__)
 
@@ -39,10 +37,14 @@ class BankBase:
         return super().__init_subclass__(**kwargs)
 
     @classmethod
-    def statement_candidates(cls, parser: "PdfParser") -> Iterable[Candidate]:
-        """Yield each statement config, in order, with the header it matched."""
+    def select_config(cls, parser: PdfParser) -> StatementConfig:
+        """Return the first config whose header is in the document. The generic bank builds its own instead."""
         for config in cls.statement_configs:
-            yield config, config.find_header(parser.pages)
+            if any(search_lines(parser.pages, config.header_pattern)):
+                return config
+
+        msg = "Could not find header in statement"
+        raise MissingHeaderError(msg)
 
     @classmethod
     def _validate_identifiers(cls) -> None:

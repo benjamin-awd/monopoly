@@ -45,31 +45,11 @@ def test_layout_is_frozen():
         LAYOUT.withdrawal = 99
 
 
-def test_missing_header_on_page_yields_no_layout():
-    """
-    A column the page does not contain must not become position -1.
+def test_page_without_the_header_has_no_layout():
+    lines = ["15 OCT   bill payment             322.07"]
+    header_pattern = re.compile(r"WITHDRAWAL.*DEPOSIT")
 
-    `get_header_pos` returned `-1` when the header line was absent from a given
-    page, and `-1` is truthy — so `get_withdrawal_pos`'s walrus returned it and
-    the old `withdrawal_pos and deposit_pos` gate accepted it. Every
-    transaction on such a page was then classified against (-1, -1), whose
-    distances are equal, forcing DEBIT regardless of the real column.
-    """
-    config = StatementConfig(
-        statement_type=EntryType.DEBIT,
-        header_pattern=re.compile(r"(WITHDRAWAL.*DEPOSIT.*BALANCE)"),
-        transaction_pattern=re.compile("foo"),
-        statement_date_pattern=re.compile(""),
-        transaction_date_order=DateOrder("DMY"),
-    )
-    # `header` was found on some other page; this page does not repeat it
-    page = PdfPage("15 OCT   bill payment             322.07\n")
-    statement = DebitStatement([page], "bank", config, "date description withdrawal deposit balance")
-
-    assert statement.get_header_pos("withdrawal", 0) is None
-    assert statement.get_withdrawal_pos(0) is None
-    assert statement.get_deposit_pos(0) is None
-    assert statement.column_layouts[0] is None
+    assert ColumnLayout.find(lines, header_pattern, ("withdraw",), ("deposit",)) is None
 
 
 def test_amount_also_in_description_is_placed_by_its_own_column():
@@ -84,7 +64,7 @@ def test_amount_also_in_description_is_placed_by_its_own_column():
         transaction_date_order=DateOrder("DMY"),
     )
     page = PdfPage(f"{header}\n15 OCT   REFUND 50.00                                   50.00\n")
-    statement = DebitStatement([page], "bank", config, header.lower())
+    statement = DebitStatement([page], "bank", config)
 
     assert statement.transactions[0].direction is Direction.CREDIT
 
@@ -105,9 +85,27 @@ def test_credit_statement_reads_paid_in_and_paid_out_columns_per_page():
         PdfPage(f"{header}\n{'15 OCT         refund'.ljust(38)}£50.00\n{'16 OCT         shop'.ljust(49)}£20.00\n"),
         PdfPage(f"{wide_header}\n{'17 OCT         refund'.ljust(49)}£50.00\n{'18 OCT         shop'.ljust(66)}£20.00\n"),
     ]
-    statement = CreditStatement(pages, "bank", config, header.lower())
+    statement = CreditStatement(pages, "bank", config)
 
     assert [t.amount for t in statement.transactions] == [50.0, -20.0, 50.0, -20.0]
+
+
+def test_headings_may_be_worded_differently_on_each_page():
+    config = StatementConfig(
+        statement_type=EntryType.DEBIT,
+        transaction_pattern=re.compile(
+            r"(?P<transaction_date>\d{2} [A-Z]{3})\s+(?P<description>.*?)\s+(?P<amount>[\d.]+)$"
+        ),
+        header_pattern=re.compile(r"DATE.*WITHDRAWAL.*DEPOSIT"),
+        statement_date_pattern=re.compile(""),
+    )
+    pages = [
+        PdfPage(f"DATE     DETAILS      WITHDRAWAL(S)      DEPOSIT(S)\n{'15 OCT   shop'.ljust(30)}20.00\n"),
+        PdfPage(f"DATE     DETAILS         WITHDRAWAL         DEPOSIT\n{'16 OCT   shop'.ljust(30)}12.34\n"),
+    ]
+    statement = DebitStatement(pages, "bank", config)
+
+    assert [t.amount for t in statement.transactions] == [-20.0, -12.34]
 
 
 def test_debit_statement_reads_paid_in_and_paid_out_columns():
@@ -121,7 +119,7 @@ def test_debit_statement_reads_paid_in_and_paid_out_columns():
         statement_date_pattern=re.compile(""),
     )
     page = PdfPage(f"{header}\n{'15 OCT   salary'.ljust(33)}50.00\n{'16 OCT   shop'.ljust(44)}20.00\n")
-    statement = DebitStatement([page], "bank", config, header.lower())
+    statement = DebitStatement([page], "bank", config)
 
     assert [t.amount for t in statement.transactions] == [50.0, -20.0]
 
@@ -138,7 +136,7 @@ def test_previous_balance_works_alongside_paid_in_and_paid_out_columns():
         statement_date_pattern=re.compile(""),
     )
     page = PdfPage(f"{header}\nPREVIOUS BALANCE                 80.00\n{'16 OCT   shop'.ljust(44)}20.00\n")
-    statement = CreditStatement([page], "bank", config, header.lower())
+    statement = CreditStatement([page], "bank", config)
 
     assert [t.amount for t in statement.transactions] == [-80.0, -20.0]
 
@@ -165,6 +163,6 @@ def test_multiline_direction_keeps_the_column_direction_without_a_marker(stateme
         "CR",
     ]
     page = PdfPage("\n".join([header, *rows]))
-    statement = statement_cls([page], "bank", config, header.lower())
+    statement = statement_cls([page], "bank", config)
 
     assert [t.amount for t in statement.transactions] == [50.0, -20.0, 30.0]

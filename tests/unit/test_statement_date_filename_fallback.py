@@ -28,7 +28,6 @@ def test_filename_fallback_extracts_date(filename, expected_month):
         pages=pages,
         bank_name="Citibank",
         config=Citibank.credit,
-        header="date description amount",
         file_path=file_path,
     )
 
@@ -50,7 +49,6 @@ def test_content_takes_precedence_over_filename():
         pages=pages_with_date,
         bank_name="Citibank",
         config=Citibank.credit,
-        header="date description amount",
         file_path=file_path,
     )
 
@@ -81,7 +79,6 @@ def test_filename_fallback_disabled_by_default():
         pages=pages,
         bank_name="Citibank",
         config=config_without_fallback,
-        header="date description amount",
         file_path=file_path,
     )
 

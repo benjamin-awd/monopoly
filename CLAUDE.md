@@ -130,9 +130,9 @@ The ETL (Extract, Transform, Load) pipeline follows this flow:
      - Safety check settings (validates totals)
 
 3. **Statement Handling** (`handler.py`, `statements/`)
-   - `select_statement()` picks the first of the bank's `statement_candidates()` (config +
-     matched header) and builds a debit or credit statement; `GenericBank` synthesises its
-     candidate via `GenericConfigBuilder`
+   - `select_statement()` builds a debit or credit statement from the bank's `select_config()`,
+     the first config whose header is in the document; `GenericBank` synthesises its config
+     via `GenericConfigBuilder`
    - `BaseStatement` (parent of `DebitStatement` and `CreditStatement`) extracts transactions:
      - `find_rows()` (`row.py`) repairs split lines (`line_repair.py`), matches the transaction
        pattern line-by-line and applies transaction bounds to filter out summary lines

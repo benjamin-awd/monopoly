@@ -16,7 +16,7 @@ def make_statement(page_text: str) -> CreditStatement:
             r"(?P<description>PREVIOUS BALANCE)\s+" + SharedPatterns.AMOUNT_EXTENDED_WITHOUT_EOL
         ),
     )
-    return CreditStatement(pages=[PdfPage(raw_text=page_text)], bank_name="example", config=config, header="foo")
+    return CreditStatement(pages=[PdfPage(raw_text=page_text)], bank_name="example", config=config)
 
 
 def test_prev_balance_bare_minus_reads_as_credit():

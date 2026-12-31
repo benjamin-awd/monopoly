@@ -7,14 +7,15 @@ from test_utils.transactions import read_pages
 
 from monopoly.banks import Amex
 from monopoly.banks.detector import BankDetector
+from monopoly.config import StatementConfig
 from monopoly.identifiers import MetadataIdentifier
-from monopoly.pdf import PdfDocument, PdfPage
+from monopoly.pdf import PdfDocument, PdfParser
 
 FIXTURES = Path(__file__).parents[2] / "integration" / "banks" / "amex"
 
 
-def pages(statement: str) -> list[PdfPage]:
-    return [PdfPage(text) for text in read_pages(FIXTURES / statement)]
+def selected_config(statement: str) -> StatementConfig:
+    return Amex.select_config(PdfParser.from_pages(Amex, read_pages(FIXTURES / statement)))
 
 
 @patch.object(PdfDocument, "raw_text", new_callable=PropertyMock)
@@ -53,8 +54,6 @@ def test_older_metadata_needs_a_us_account(mock_raw_text, metadata_analyzer: Ban
 
 
 def test_each_config_reads_only_its_own_statements():
-    assert Amex.us.find_header(pages("us")) is not None
-    assert Amex.us.find_header(pages("us_older")) is not None
-    assert Amex.platinum.find_header(pages("us_older")) is None
-    assert Amex.platinum.find_header(pages("us")) is None
-    assert Amex.us.find_header(pages("credit")) is None
+    assert selected_config("us") is Amex.us
+    assert selected_config("us_older") is Amex.us
+    assert selected_config("credit") is Amex.platinum

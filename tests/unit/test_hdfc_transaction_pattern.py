@@ -14,7 +14,7 @@ pattern = Hdfc.credit.transaction_pattern
 
 def parse(*lines: str):
     page = PdfPage(raw_text="\n".join(lines))
-    return CreditStatement([page], Hdfc.name, Hdfc.credit, "header").get_transactions()
+    return CreditStatement([page], Hdfc.name, Hdfc.credit).get_transactions()
 
 
 def test_lakh_grouped_amount_is_read_whole():

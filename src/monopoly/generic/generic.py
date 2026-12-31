@@ -5,7 +5,7 @@ from functools import cached_property
 from itertools import chain, zip_longest
 
 from monopoly.constants import EntryType, SharedPatterns
-from monopoly.exceptions import ExtractionError
+from monopoly.exceptions import ExtractionError, MissingHeaderError
 from monopoly.pdf import MetadataIdentifier, PdfPage, search_lines
 
 from .patterns import STRPTIME_FORMATS, DateMatch, DatePattern, PatternMatcher
@@ -158,22 +158,19 @@ class DatePatternAnalyzer:
 
         return EntryType.CREDIT
 
-    def get_debit_statement_header_line(self, lines_before_first_transaction) -> tuple[str, str] | None:
-        header_pattern = re.compile(r"\b((?:date|transaction|posting|description).*$)", re.IGNORECASE)
+    def create_header_pattern(self) -> re.Pattern:
+        """Create a regex pattern for the header, the nearest line above the first transaction with a heading on it."""
+        heading = re.compile(r"\b(?:date|transaction|posting|description)", re.IGNORECASE)
 
-        for line in lines_before_first_transaction:
-            if line:
-                result = header_pattern.search(line)
-                if result:
-                    raw_header = result.group()
-                    generalized_result = re.sub(r"\s{3,}", r"\\s+", result.string)
-                    escaped_result = re.escape(generalized_result)
-                    escaped_result = escaped_result.replace("\\\\s\\+", r"\s+")
-                    logger.debug("Found header statement: %s", escaped_result)
-                    return raw_header, escaped_result
+        for line in self.lines_before_first_transaction:
+            if heading.search(line):
+                # the gaps between columns may differ from page to page
+                pattern = r"\s+".join(re.escape(column) for column in re.split(r"\s{3,}", line))
+                logger.debug("Found header statement: %s", pattern)
+                return re.compile(pattern)
 
-        logger.warning("Could not find header line before first transaction")
-        return None
+        msg = "Could not find header in statement"
+        raise MissingHeaderError(msg)
 
     def check_if_multiline(self) -> bool:
         """Check if the statement should be treated as a multiline statement."""

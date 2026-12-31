@@ -1,15 +1,10 @@
 import re
 from dataclasses import dataclass, field
 from re import Pattern
-from typing import TYPE_CHECKING, ClassVar
+from typing import ClassVar
 
 from monopoly.constants import EntryType
 from monopoly.enums import RegexEnum
-
-if TYPE_CHECKING:
-    from collections.abc import Iterable
-
-    from monopoly.pdf import PdfPage
 
 
 def compile_pattern(value: "Pattern[str] | RegexEnum | str | None") -> "Pattern[str] | None":
@@ -222,18 +217,6 @@ class StatementConfig:
             setattr(self, name, compile_pattern(getattr(self, name)))
 
     currency: str | None = None
-
-    def find_header(self, pages: "Iterable[PdfPage]") -> str | None:
-        """Return the first line matching `header_pattern`, lowercased."""
-        for page in pages:
-            for line in page.lines:
-                if match := self.header_pattern.search(line):
-                    return match.group().lower()
-        return None
-
-
-# A config to try, paired with the header line it matched (None if it matched nothing).
-Candidate = tuple[StatementConfig, str | None]
 
 
 @dataclass
