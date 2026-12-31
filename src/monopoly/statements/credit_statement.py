@@ -5,6 +5,7 @@ from typing import NamedTuple
 
 from monopoly.constants import Direction, EntryType, TransactionKind
 from monopoly.statements.payment_summary import PaymentSummary, PaymentSummaryExtractor
+from monopoly.statements.points_summary import PointsSummary, PointsSummaryExtractor
 from monopoly.statements.safety import sums_reconcile
 from monopoly.statements.transaction import Transaction
 
@@ -31,6 +32,11 @@ class CreditStatement(BaseStatement):
     def payment_summary(self) -> PaymentSummary:
         """Extract the statement's payment due date, total amount due, and minimum payment."""
         return PaymentSummaryExtractor(self.pages, self.config).extract()
+
+    @cached_property
+    def points_summary(self) -> list[PointsSummary]:
+        """Extract the rewards points earned, used and left, one for each balance the bank prints."""
+        return PointsSummaryExtractor(self.pages, self.config).extract()
 
     def get_transactions(self) -> list[Transaction]:
         transactions = super().get_transactions()

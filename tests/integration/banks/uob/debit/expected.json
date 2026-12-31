@@ -5,6 +5,7 @@
   "period_start": "2025-03-01",
   "period_end": "2025-03-31",
   "payment_summary": null,
+  "points_summary": [],
   "accounts": [
     {
       "account": "2216",

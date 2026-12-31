@@ -1,7 +1,7 @@
 import re
 
 from monopoly.banks.base import BankBase
-from monopoly.config import MultilineConfig, PaymentSummaryConfig, StatementConfig
+from monopoly.config import MultilineConfig, PaymentSummaryConfig, PointsSummaryConfig, StatementConfig
 from monopoly.constants import EntryType, SharedPatterns
 from monopoly.constants.date import ISO8601
 from monopoly.identifiers import MetadataIdentifier, TextIdentifier
@@ -59,6 +59,21 @@ class Dbs(BankBase):
             ),
             minimum_payment=re.compile(
                 r"TOTAL\s+\$\s*[\d,]+\.\d{2}\s+\$\s*(?P<amount>" + SharedPatterns.COMMA_FORMAT + r")"
+            ),
+        ),
+        points_summary_config=PointsSummaryConfig(
+            program="DBS Points",
+            # a row for each card, then their total, with any expiry date in the heading:
+            # "TOTAL   2,000   3,000   1,500   3,500   0"
+            pattern=re.compile(
+                r"DBS POINTS SUMMARY"
+                r"(?:(?:.*\n){1,5}?.* (?P<expiry_date>\d{1,2} [A-Z]{3} \d{4}) *)?"
+                r"(?:.*\n){1,30}? *TOTAL"
+                r" +(?P<previous>-?\d[\d,]*)"
+                r" +(?P<earned>-?\d[\d,]*)"
+                r" +(?P<redeemed>-?\d[\d,]*)"
+                r" +(?P<balance>-?\d[\d,]*)"
+                r"(?: +(?P<expiring>-?\d[\d,]*))?"
             ),
         ),
     )

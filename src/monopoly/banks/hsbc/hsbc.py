@@ -1,7 +1,7 @@
 import re
 
 from monopoly.banks.base import BankBase
-from monopoly.config import MultilineConfig, PaymentSummaryConfig, PdfConfig, StatementConfig
+from monopoly.config import MultilineConfig, PaymentSummaryConfig, PdfConfig, PointsSummaryConfig, StatementConfig
 from monopoly.constants import EntryType, SharedPatterns
 from monopoly.constants.date import ISO8601
 from monopoly.identifiers import IdentifierGroup, MetadataIdentifier, TextIdentifier
@@ -46,6 +46,24 @@ class Hsbc(BankBase):
                 + r"\s+(?P<amount>"
                 + SharedPatterns.COMMA_FORMAT
                 + r")"
+            ),
+        ),
+        points_summary_config=PointsSummaryConfig(
+            program="Reward Points",
+            # a box with a row for each figure, whose labels and order differ by statement vintage
+            pattern=re.compile(
+                r"(?:Previous Earned Points|Points Carried Forward).*?(?P<previous>-?\d[\d,]*)"
+                r"|Points Earned.*?(?P<earned>-?\d[\d,]*)"
+                r"|Bonus Points.*?(?P<bonus>-?\d[\d,]*)"
+                r"|Points Redeemed.*?(?P<redeemed>-?\d[\d,]*)"
+                r"|Points Expired.*?(?P<expired>-?\d[\d,]*)"
+                r"|Points Adjusted.*?(?P<adjusted>-?\d[\d,]*)"
+                r"|Total Points (?:Balance|Available).*?(?P<balance>-?\d[\d,]*)"
+                # "Expiring Points - Mar 28   400", or "Points Expiring" and a row for each of
+                # the next four months, of which the first with any points counts
+                r"|(?:Expiring Points|Points Expiring(?:.*\n){0,3}?.*)"
+                r" [-\u2013] (?P<expiry_date>[A-Z][a-z]{2} \d{2}) +(?P<expiring>[1-9][\d,]*) *$",
+                re.MULTILINE,
             ),
         ),
     )

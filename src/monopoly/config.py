@@ -92,6 +92,23 @@ class PaymentSummaryConfig:
             setattr(self, name, compile_pattern(getattr(self, name)))
 
 
+@dataclass
+class PointsSummaryConfig:
+    r"""
+    How to read the rewards points printed on a credit statement.
+
+    - `program` is what the bank calls its points, e.g. "UNI$".
+    - `pattern` is a compiled pattern searched over a whole page, including what `page_bbox`
+    leaves out, so it needs `re.MULTILINE` to use `^` or `$`. It must expose the named groups
+    `previous`, `earned` and `balance`, and may expose `bonus`, `redeemed`, `adjusted`,
+    `expired`, `expiring` and `expiry_date`. A match can be a whole row of figures, or one
+    labelled figure of several: `previous` starts a summary, and later matches fill in the rest.
+    """
+
+    program: str
+    pattern: Pattern[str]
+
+
 @dataclass(kw_only=True)
 class StatementConfig:
     r"""
@@ -160,6 +177,8 @@ class StatementConfig:
     patterns used to extract the credit statement's payment summary (payment due date,
     total amount due, minimum payment). See `CreditStatement.payment_summary`. Disabled by
     default (None).
+    - `points_summary_config` is an optional `PointsSummaryConfig` to read the rewards points
+    printed on a credit statement. See `CreditStatement.points_summary`. Disabled by default (None).
     - `currency` is the ISO 4217 settlement currency this statement type is denominated
     in (what totals, balances and the safety check are in). It is set on every
     Transaction when the statement builds it and surfaced in the JSON schema. Set per config
@@ -187,6 +206,7 @@ class StatementConfig:
     transaction_auto_direction: bool = True
     filename_fallback_pattern: Pattern[str] | None = None
     payment_summary_config: PaymentSummaryConfig | None = None
+    points_summary_config: PointsSummaryConfig | None = None
 
     PATTERN_FIELDS: ClassVar[tuple[str, ...]] = (
         "transaction_pattern",
