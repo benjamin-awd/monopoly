@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798702838570,
+  "lastUpdate": 1798705152620,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3889,6 +3889,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.55205484742,
             "range": "± 0.008870354559645808",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "9b693451390cbd0194f69f693ac1c52810617adb",
+          "message": "feat(cli)!: save Gemini results like any other statement\n\n`--parser gemini` had its own CSV writer, which ignored `--format json` and\ngave two statements from the same bank and month the same name. A Gemini\nresult is now a `ParsedStatement`, so it is printed and saved by the same\ncode as the rest.\n\nBREAKING CHANGE: files saved with `--parser gemini` use the standard name,\ne.g. `hsbc-credit-2023-06-b960bf.csv` instead of `hsbc-2023-06.csv`, and\n`--format json` now saves JSON instead of a CSV.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rcy55U8hkQP9HQWkGT2m6g",
+          "timestamp": "2026-12-31T16:17:48+08:00",
+          "tree_id": "359284d6c62cb2d481abd521ad2e3d050934fdcf",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/9b693451390cbd0194f69f693ac1c52810617adb"
+        },
+        "date": 1798705151972,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.4549506468800001,
+            "range": "± 0.07060387620030248",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.75357641418,
+            "range": "± 0.015476552816968567",
             "unit": "s"
           }
         ]
