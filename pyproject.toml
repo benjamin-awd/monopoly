@@ -60,7 +60,7 @@ dev = [
     "taskipy>=1.14.1",
     "pytest>=8.3.5",
     "pysnooper>=1.2.3",
-    "mypy>=1.16.0",
+    "ty>=1.5.0",
     "types-tqdm>=4.67.0.20250516",
     "types-dateparser>=1.2.0.20250601",
     "types-tabulate>=0.9.0.20241207",
@@ -139,27 +139,17 @@ format = "ruff format ."
 format-check = "ruff format --check ."
 lint = "ruff check ."
 test = "pytest ."
-mypy = "mypy src"
+ty = "ty check src"
 
 
-[tool.mypy]
-# check against the oldest supported Python, not the one running mypy
-python_version = "3.11"
-# also check the bodies of functions that have no annotations
-check_untyped_defs = true
+[tool.ty.analysis]
+# ships no type hints, and adds methods to its classes at runtime
+replace-imports-with-any = ["pymupdf.**"]
+# a C extension without stubs, then the optional extras
+allowed-unresolved-imports = ["pdftotext", "ocrmypdf.**", "google.**"]
 
-[[tool.mypy.overrides]]
-module = [
-    "pymupdf",
-    "ocrmypdf",
-    "ocrmypdf.exceptions",
-    "pdftotext",
-    "pdf2john",
-    "google",
-    "google.genai",
-    "google.genai.types",
-]
-ignore_missing_imports = true
+[tool.ty.terminal]
+error-on-warning = true
 
 [tool.uv]
 python-preference = "only-managed"

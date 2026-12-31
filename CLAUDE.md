@@ -93,7 +93,7 @@ ruff format .
 ruff check .
 
 # Type checking
-mypy src
+ty check src
 
 # Pre-commit hooks (runs ruff-check, ruff-format, pytest)
 pre-commit run --all-files

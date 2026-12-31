@@ -81,7 +81,7 @@ jobs:
         run: |
           uv run task format-check
           uv run task lint
-          uv run task mypy
+          uv run task ty
           uvx pre-commit run comment-style --all-files
           uvx pre-commit run card-numbers --all-files
 
