@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798472368313,
+  "lastUpdate": 1798702657410,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3817,6 +3817,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.7717938763400001,
             "range": "± 0.016311543881265534",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "af7cb78e17d98d92bde011fbc1a9e93609dad64c",
+          "message": "feat(statements): read rewards points from UOB, Citibank, HSBC and DBS\n\nAdds `CreditStatement.points_summary` and a `points_summary` list in the\nJSON output, in each bank's own points. A summary whose figures don't add\nup to the printed balance is dropped with a warning.\n\nHSBC prints its points in the column that `page_bbox` crops off, so a page\nnow keeps its uncropped text as well.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rcy55U8hkQP9HQWkGT2m6g",
+          "timestamp": "2026-12-31T15:36:07+08:00",
+          "tree_id": "2d3f1c41a372a62e01fa568394d4eed833ab87e2",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/af7cb78e17d98d92bde011fbc1a9e93609dad64c"
+        },
+        "date": 1798702656635,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.5372543847600001,
+            "range": "± 0.012108883926800608",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.8213251729,
+            "range": "± 0.023901396517470218",
             "unit": "s"
           }
         ]
