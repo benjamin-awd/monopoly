@@ -1,6 +1,7 @@
 import json
 import re
 import shutil
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -14,6 +15,7 @@ from monopoly.cli import (
 )
 from monopoly.cli.models import Report, Result
 from monopoly.examples.example_bank import ExampleBank
+from monopoly.gemini import GeminiParser, GeminiResult
 from monopoly.statements.transaction import Transaction
 
 
@@ -303,3 +305,63 @@ def test_warns_when_totals_could_not_be_checked(tmp_path, monkeypatch, flag, ban
 
     assert result.exit_code == 0
     assert ("totals could not be checked" in result.output) is warns
+
+
+@pytest.fixture
+def _gemini_reply(monkeypatch: pytest.MonkeyPatch):
+    def parse(_self, document):
+        transactions = [
+            Transaction(transaction_date="2026-05-20", description="COFFEE SHOP", amount=-5.0, auto_direction=False),
+            Transaction(transaction_date="2026-05-21", description="PAYMENT", amount=100.0, auto_direction=False),
+        ]
+        return GeminiResult(transactions, datetime(2026, 6, 21), "hsbc", file_path=document.file_path)
+
+    monkeypatch.setattr(GeminiParser, "__init__", lambda _self: None)
+    monkeypatch.setattr(GeminiParser, "parse", parse)
+
+
+def _run_gemini(cli_runner: CliRunner, output: Path, *flags: str) -> str:
+    result = cli_runner.invoke(monopoly, [EXAMPLE_PDF, "--parser", "gemini", "--output", str(output), *flags])
+    assert result.exit_code == 0
+    return result.output
+
+
+@pytest.mark.usefixtures("_gemini_reply")
+@pytest.mark.parametrize(
+    ("flags", "filename"),
+    [([], r"hsbc-credit-2026-06-[0-9a-f]{6}\.csv"), (["--preserve-filename"], r"example_statement\.csv")],
+)
+def test_gemini_saves_csv(cli_runner: CliRunner, tmp_path: Path, flags: list[str], filename: str):
+    output = _run_gemini(cli_runner, tmp_path, *flags)
+
+    (csv_file,) = tmp_path.iterdir()
+    assert re.fullmatch(filename, csv_file.name)
+    assert f"example_statement.pdf -> {csv_file.name}" in output
+    assert "totals could not be checked" in output
+    assert csv_file.read_text().splitlines() == [
+        "date,description,amount",
+        "2026-05-20,COFFEE SHOP,-5.0",
+        "2026-05-21,PAYMENT,100.0",
+    ]
+
+
+@pytest.mark.usefixtures("_gemini_reply")
+def test_gemini_saves_json(cli_runner: CliRunner, tmp_path: Path):
+    _run_gemini(cli_runner, tmp_path, "--format", "json")
+
+    (json_file,) = tmp_path.glob("*.json")
+    envelope = json.loads(json_file.read_text())
+    assert envelope["bank"] == "hsbc"
+    assert envelope["period_end"] == "2026-06-21"
+    assert [(tx["amount"], tx["direction"]) for tx in envelope["transactions"]] == [(-5.0, "debit"), (100.0, "credit")]
+
+
+@pytest.mark.usefixtures("_gemini_reply")
+def test_gemini_prints_without_saving(cli_runner: CliRunner, tmp_path: Path):
+    assert "COFFEE SHOP" in _run_gemini(cli_runner, tmp_path, "--pprint")
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.usefixtures("_gemini_reply")
+def test_gemini_nosafe_does_not_warn(cli_runner: CliRunner, tmp_path: Path):
+    assert "totals could not be checked" not in _run_gemini(cli_runner, tmp_path, "--nosafe")

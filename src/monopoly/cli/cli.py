@@ -1,4 +1,3 @@
-import csv
 import traceback
 from collections import Counter
 from collections.abc import Collection, Iterable
@@ -6,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 from functools import partial
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import click
 from tabulate import tabulate
@@ -14,17 +14,25 @@ from tqdm import tqdm
 from monopoly.cli.models import Report, Result, RunConfig, TqdmSettings
 from monopoly.log import file_context, setup_logs, worker_log_setup
 
+if TYPE_CHECKING:
+    from monopoly.statements import ParsedStatement
+
 
 def process_statement(file: Path, config: RunConfig) -> Result | None:
-    """Extract, transform, and load transactions from bank statements."""
+    """Read a bank statement, then print or save its transactions."""
     # The file_context should only be set and displayed when the verbose formatter is active,
     # but setting an additional gate here to adopt a slightly stricter security posture.
     if config.verbose:
         file_context.set(file.name)
 
-    process = _process_with_gemini if config.parser == "gemini" else _process_with_pipeline
     try:
-        return process(file, config)
+        statement = read_statement(file, config)
+
+        if config.pprint:
+            pprint_transactions(statement.transactions, statement, file)
+            return None
+
+        return save_statement(statement, file, config)
     # ruff: noqa: BLE001
     except Exception as err:
         error_info = {
@@ -34,55 +42,19 @@ def process_statement(file: Path, config: RunConfig) -> Result | None:
         return Result(file.name, error_info=error_info)
 
 
-def _process_with_gemini(file: Path, config: RunConfig) -> Result | None:
-    """Process a statement using Google Gemini for full extraction."""
-    from monopoly.gemini import GeminiParser
-    from monopoly.pdf import PdfDocument
-
-    document = PdfDocument(file)
-    document.unlock_document()
-
-    parser = GeminiParser()
-    result = parser.parse(document)
-
-    if config.pprint:
-        _print_table(result.transactions, ["date", "description", "amount"], file)
-        return None
-
-    output_directory = config.output_directory or file.parent
-    output_file = _write_gemini_csv(result, output_directory, file, preserve_filename=config.preserve_filename)
-    return Result(file.name, output_file.name)
-
-
-def _write_gemini_csv(result, output_directory: Path, file: Path, *, preserve_filename: bool) -> Path:
-    if preserve_filename:
-        filename = f"{file.stem}.csv"
-    else:
-        year = result.statement_date.year
-        month = result.statement_date.month
-        filename = f"{result.bank_name}-{year}-{month:02d}.csv"
-
-    output_path = output_directory / filename
-
-    with open(output_path, mode="w", encoding="utf8") as f:
-        writer = csv.writer(f)
-        writer.writerow(["date", "description", "amount"])
-        for tx in result.transactions:
-            writer.writerow([tx.date, tx.description, tx.amount])
-
-    return output_path
-
-
-def _process_with_pipeline(file: Path, config: RunConfig) -> Result | None:
-    """Process a statement using the standard regex-based pipeline."""
+def read_statement(file: Path, config: RunConfig) -> "ParsedStatement":
+    """Read a statement with its bank's patterns, or with Gemini if asked to."""
     # Lazily importing here prevents from CLI from having a "slow" start
     from monopoly.banks import BankDetector, banks, get_bank
+    from monopoly.gemini import GeminiParser
     from monopoly.generic import GenericBank
     from monopoly.pdf import PdfDocument, PdfParser
     from monopoly.pipeline import Pipeline
 
-    document = PdfDocument(file)
-    document.unlock_document()
+    document = PdfDocument(file).unlock_document()
+
+    if config.parser == "gemini":
+        return GeminiParser().parse(document)
 
     if config.ocr_engine == "tesseract":
         document = PdfParser.apply_ocr(document)
@@ -92,38 +64,32 @@ def _process_with_pipeline(file: Path, config: RunConfig) -> Result | None:
     else:
         analyzer = BankDetector(document)
         bank = analyzer.detect_bank(banks) or GenericBank
-    parser = PdfParser(bank, document, ocr_engine=config.ocr_engine)
-    pipeline = Pipeline(parser)
 
+    pipeline = Pipeline(PdfParser(bank, document, ocr_engine=config.ocr_engine))
     statement = pipeline.extract(safety_check=config.safety_check)
-    transactions = pipeline.transform(statement)
+    pipeline.transform(statement)
+    return statement
 
-    if config.pprint:
-        pprint_transactions(transactions, statement, file)
-        # don't load to CSV if pprint
-        return None
 
-    # saves processed statements to the same directory by default
-    output_directory = config.output_directory or file.parent
-    output_file = pipeline.load(
-        transactions,
+def save_statement(statement: "ParsedStatement", file: Path, config: RunConfig) -> Result:
+    """Save a statement, next to its PDF unless an output directory is given."""
+    from monopoly.pipeline import Pipeline
+
+    output_file = Pipeline.load(
+        statement.transactions,
         statement,
-        output_directory,
+        config.output_directory or file.parent,
         preserve_filename=config.preserve_filename,
         format_type=config.output_format,
     )
-    unchecked = config.safety_check and not statement.config.safety_check
+    unchecked = config.safety_check and not statement.has_safety_check
     return Result(file.name, output_file.name, unchecked=unchecked)
 
 
-def pprint_transactions(transactions: list, statement, file: Path) -> None:
+def pprint_transactions(transactions: list, statement: "ParsedStatement", file: Path) -> None:
     """Print transactions in a markdown style tabular format."""
-    _print_table(transactions, statement.columns, file)
-
-
-def _print_table(transactions: list, columns: list[str], file: Path) -> None:
     rows = [transaction.as_raw_dict() for transaction in transactions]
-    headers = {col: col for col in columns}
+    headers = {col: col for col in statement.columns}
     click.echo(f"{file.name}")
     click.echo(tabulate(rows, headers=headers, tablefmt="psql", numalign="right"))
     click.echo()

@@ -1,11 +1,15 @@
 import json
 import logging
 import re
+from dataclasses import dataclass, field
 from datetime import datetime
+from pathlib import Path
+from typing import ClassVar
 
-from monopoly.constants import TransactionKind
+from monopoly.constants import Columns, TransactionKind
 from monopoly.llm import MissingApiKeyError, create_client, page_to_part
 from monopoly.pdf import PdfDocument
+from monopoly.statements.account_details import AccountDetails
 from monopoly.statements.transaction import Transaction
 
 __all__ = ["GeminiParser", "GeminiResult", "MissingApiKeyError"]
@@ -75,14 +79,21 @@ def _resolve_kind(description: str, raw_kind: str | None) -> TransactionKind:
     return TransactionKind.TRANSACTION
 
 
+@dataclass
 class GeminiResult:
-    def __init__(
-        self, transactions: list[Transaction], statement_date: datetime, bank_name: str, statement_type: str = "credit"
-    ):
-        self.transactions = transactions
-        self.statement_date = statement_date
-        self.bank_name = bank_name
-        self.statement_type = statement_type
+    """A `ParsedStatement` read by Gemini, which has no way to check the totals."""
+
+    columns: ClassVar[list[str]] = [Columns.DATE, Columns.DESCRIPTION, Columns.AMOUNT]
+    has_safety_check: ClassVar[bool] = False
+
+    transactions: list[Transaction]
+    statement_date: datetime
+    bank_name: str
+    statement_type: str = "credit"
+    file_path: Path | None = None
+    # not asked of the model
+    period_start: datetime | None = None
+    accounts: list[AccountDetails] = field(default_factory=list)
 
 
 class GeminiParser:
@@ -140,4 +151,5 @@ class GeminiParser:
             statement_date=statement_date,
             bank_name=bank_name,
             statement_type=statement_type,
+            file_path=document.file_path,
         )

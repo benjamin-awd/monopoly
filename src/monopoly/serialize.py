@@ -13,7 +13,7 @@ from datetime import date, datetime
 from hashlib import sha256
 from typing import Any, TypedDict
 
-from monopoly.statements import BaseStatement, PointsSummary, Transaction
+from monopoly.statements import ParsedStatement, PointsSummary, Transaction
 from monopoly.statements.credit_statement import CreditStatement
 
 # Single integer; bump ONLY on a breaking change (remove/rename a field, change a
@@ -35,7 +35,7 @@ def _iso(value: date | datetime | None) -> str | None:
     return value.isoformat()
 
 
-def _payment_summary_to_dict(statement: BaseStatement) -> dict[str, Any] | None:
+def _payment_summary_to_dict(statement: ParsedStatement) -> dict[str, Any] | None:
     """Serialize the payment summary for credit statements, else None."""
     if not isinstance(statement, CreditStatement):
         return None
@@ -131,7 +131,7 @@ def _transaction_to_dict(transaction: Transaction, tx_id: str) -> dict[str, Any]
     }
 
 
-def statement_to_dict(statement: BaseStatement, transactions: list[Transaction]) -> dict[str, Any]:
+def statement_to_dict(statement: ParsedStatement, transactions: list[Transaction]) -> dict[str, Any]:
     """
     Build the versioned output envelope for a statement and its transactions.
 
