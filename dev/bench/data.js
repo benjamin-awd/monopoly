@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798702657410,
+  "lastUpdate": 1798702838570,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3853,6 +3853,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.8213251729,
             "range": "± 0.023901396517470218",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "6f9dfd32002e4d3df1208981af34d6673c189e36",
+          "message": "build: run ty as a pre-commit hook\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rcy55U8hkQP9HQWkGT2m6g",
+          "timestamp": "2026-12-31T15:39:19+08:00",
+          "tree_id": "d5bd178cdb0cbe0a123766f3a6eb61dde9a63119",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/6f9dfd32002e4d3df1208981af34d6673c189e36"
+        },
+        "date": 1798702837900,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.37187408056,
+            "range": "± 0.035002927893989406",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.55205484742,
+            "range": "± 0.008870354559645808",
             "unit": "s"
           }
         ]
