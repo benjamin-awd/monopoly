@@ -10,6 +10,7 @@ from .base import BaseStatement, SafetyCheckError, Transaction
 from .credit_statement import CreditStatement
 from .debit_statement import DebitStatement
 from .payment_summary import PaymentSummary
+from .points_summary import PointsSummary
 
 __all__ = [
     "AccountDetails",
@@ -21,6 +22,7 @@ __all__ = [
     "MissingStatementDateError",
     "NoTransactionsFoundError",
     "PaymentSummary",
+    "PointsSummary",
     "SafetyCheckError",
     "Transaction",
 ]

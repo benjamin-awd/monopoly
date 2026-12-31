@@ -1,7 +1,7 @@
 import re
 
 from monopoly.banks.base import BankBase
-from monopoly.config import MultilineConfig, PaymentSummaryConfig, StatementConfig
+from monopoly.config import MultilineConfig, PaymentSummaryConfig, PointsSummaryConfig, StatementConfig
 from monopoly.constants import EntryType, SharedPatterns
 from monopoly.constants.date import ISO8601
 from monopoly.identifiers import MetadataIdentifier, TextIdentifier
@@ -46,6 +46,21 @@ class Uob(BankBase):
             ),
             minimum_payment=re.compile(
                 r"Minimum Payment(?: Due)?\s+SGD\s*(?P<amount>" + SharedPatterns.COMMA_FORMAT + r")"
+            ),
+        ),
+        points_summary_config=PointsSummaryConfig(
+            program="UNI$",
+            # "Rewards Summary" row, whose card number is "-" for points that cards share:
+            # "UNI$   -   200.00   1,500.00   0.00   0.00   1,700.00   0.00   31/12/2026"
+            pattern=re.compile(
+                r"^ *UNI\$ +\S+"
+                r" +(?P<previous>-?\d[\d,]*\.\d{2})"
+                r" +(?P<earned>-?\d[\d,]*\.\d{2})"
+                r" +(?P<redeemed>-?\d[\d,]*\.\d{2})"
+                r" +(?P<adjusted>-?\d[\d,]*\.\d{2})"
+                r" +(?P<balance>-?\d[\d,]*\.\d{2})"
+                r"(?: +(?P<expiring>-?\d[\d,]*\.\d{2}) +(?P<expiry_date>\d{2}/\d{2}/\d{4}))?",
+                re.MULTILINE,
             ),
         ),
     )

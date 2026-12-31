@@ -11,9 +11,9 @@ from collections import Counter
 from dataclasses import asdict
 from datetime import date, datetime
 from hashlib import sha256
-from typing import Any
+from typing import Any, TypedDict
 
-from monopoly.statements import BaseStatement, Transaction
+from monopoly.statements import BaseStatement, PointsSummary, Transaction
 from monopoly.statements.credit_statement import CreditStatement
 
 # Single integer; bump ONLY on a breaking change (remove/rename a field, change a
@@ -42,6 +42,36 @@ def _payment_summary_to_dict(statement: BaseStatement) -> dict[str, Any] | None:
     summary = asdict(statement.payment_summary)
     summary["payment_due_date"] = _iso(summary["payment_due_date"])
     return summary
+
+
+class PointsSummaryDict(TypedDict):
+    """A `PointsSummary` in JSON-native types."""
+
+    program: str
+    previous: float
+    earned: float
+    balance: float
+    bonus: float | None
+    redeemed: float | None
+    adjusted: float | None
+    expired: float | None
+    expiring: float | None
+    expiry_date: str | None
+
+
+def _points_summary_to_dict(summary: PointsSummary) -> PointsSummaryDict:
+    return {
+        "program": summary.program,
+        "previous": summary.previous,
+        "earned": summary.earned,
+        "balance": summary.balance,
+        "bonus": summary.bonus,
+        "redeemed": summary.redeemed,
+        "adjusted": summary.adjusted,
+        "expired": summary.expired,
+        "expiring": summary.expiring,
+        "expiry_date": _iso(summary.expiry_date),
+    }
 
 
 def _balance_to_dict(transaction: Transaction) -> dict[str, Any]:
@@ -107,13 +137,15 @@ def statement_to_dict(statement: BaseStatement, transactions: list[Transaction])
 
     `period_end` is the statement date (period end); `period_start` is a nullable
     field populated from `config.period_start_pattern` where a bank configures one.
-    `payment_summary` is populated for credit statements, else None. `accounts` has a
+    `payment_summary` is populated for credit statements, else None. `points_summary` has a
+    row per balance of rewards points, and is empty where none is printed. `accounts` has a
     row per card or account number found, and is empty where none is.
 
     A previous-balance row is put in the top-level `balances` list instead of
     `transactions`, so `transactions` only holds real spending. The row still
     stays in the list internally; only the output separates them.
     """
+    points = statement.points_summary if isinstance(statement, CreditStatement) else []
     activity = [tx for tx in transactions if not tx.kind.is_balance]
     balances = [tx for tx in transactions if tx.kind.is_balance]
     return {
@@ -123,6 +155,7 @@ def statement_to_dict(statement: BaseStatement, transactions: list[Transaction])
         "period_start": _iso(statement.period_start),
         "period_end": _iso(statement.statement_date),
         "payment_summary": _payment_summary_to_dict(statement),
+        "points_summary": [_points_summary_to_dict(summary) for summary in points],
         "accounts": [asdict(account) for account in statement.accounts],
         "balances": [_balance_to_dict(tx) for tx in balances],
         "transactions": [

@@ -1,10 +1,11 @@
 import json
 import re
-from datetime import datetime
+from dataclasses import asdict
+from datetime import date, datetime
 
 from monopoly.constants import TransactionKind
 from monopoly.serialize import SCHEMA_VERSION, assign_ids, statement_to_dict
-from monopoly.statements import Transaction
+from monopoly.statements import PointsSummary, Transaction
 from monopoly.statements.credit_statement import PrevBalanceMatch
 
 TRANSACTION_KEYS = {
@@ -110,6 +111,16 @@ def test_payment_summary_present_for_credit(credit_statement):
     envelope = statement_to_dict(credit_statement, [])
     assert isinstance(envelope["payment_summary"], dict)
     assert set(envelope["payment_summary"]) == {"payment_due_date", "total_amount_due", "minimum_payment"}
+
+
+def test_points_summary_carries_every_field_with_an_iso_date(credit_statement):
+    credit_statement.statement_date = datetime(2023, 6, 30)
+    points = PointsSummary("Points", previous=100, earned=20, balance=120, expiry_date=date(2024, 3, 31))
+    credit_statement.points_summary = [points]
+
+    [row] = statement_to_dict(credit_statement, [])["points_summary"]
+
+    assert row == asdict(points) | {"expiry_date": "2024-03-31"}
 
 
 def test_payment_summary_none_for_non_credit(debit_statement):

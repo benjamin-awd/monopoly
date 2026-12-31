@@ -1,5 +1,6 @@
 import logging
 from collections.abc import Sequence
+from contextlib import suppress
 from dataclasses import dataclass, field
 from functools import cached_property
 from io import BytesIO
@@ -43,6 +44,12 @@ class PdfPage:
     """Contains the raw text of a PDF page, and allows access to the raw text."""
 
     raw_text: str
+    # The text of the whole page, where the bank's `page_bbox` leaves some out of `raw_text`.
+    uncropped_text: str | None = None
+
+    @property
+    def full_text(self) -> str:
+        return self.raw_text if self.uncropped_text is None else self.uncropped_text
 
     @cached_property
     def lines(self) -> list[str]:
@@ -235,7 +242,11 @@ class PdfParser:
         num_pages = list(range(document.page_count))
         document.select(num_pages[self.page_range])
 
+        uncropped: list[str] | list[None] = [None] * document.page_count
         if cropbox := self.page_bbox:
+            # an extra, which must not cost the statement if it can't be read
+            with suppress(RuntimeError):
+                uncropped = self._to_text(document)
             logger.debug("Will crop pages with crop box %s and remove vertical text", cropbox)
 
         pages = []
@@ -248,6 +259,18 @@ class PdfParser:
 
             pages.append(page)
 
+        text = self._to_text(document)
+
+        # assume PDF is missing OCR if text is less than 10 chars on every page
+        if all(len(page) < MIN_OCR_TEXT_LENGTH for page in text):
+            msg = "No selectable text found"
+            raise MissingOCRError(msg)
+
+        return [PdfPage(page, full) for page, full in zip(text, uncropped, strict=True)]
+
+    @staticmethod
+    def _to_text(document: PdfDocument) -> list[str]:
+        """Return the text of each page, laid out as printed."""
         # certain statements requsire garbage collection, so that duplicate objects
         # do not cause pdftotext to fail due to missing xrefs/null values
         # however, setting `garbage=2` may cause issues with other statements
@@ -257,14 +280,7 @@ class PdfParser:
         for garbage in garbage_values:
             try:
                 pdf_byte_stream = BytesIO(document.tobytes(garbage=garbage))
-                pdf = pdftotext.PDF(pdf_byte_stream, physical=True)
-
-                # assume PDF is missing OCR if text is less than 10 chars on every page
-                if all(len(page) < MIN_OCR_TEXT_LENGTH for page in pdf):
-                    msg = "No selectable text found"
-                    raise MissingOCRError(msg)
-
-                return [PdfPage(page) for page in pdf]
+                return list(pdftotext.PDF(pdf_byte_stream, physical=True))
             # a two-attempt retry, not a hot loop
             except pdftotext.Error:
                 continue

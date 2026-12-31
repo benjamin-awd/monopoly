@@ -1,7 +1,7 @@
 import re
 
 from monopoly.banks.base import BankBase
-from monopoly.config import DateOrder, PaymentSummaryConfig, PdfConfig, StatementConfig
+from monopoly.config import DateOrder, PaymentSummaryConfig, PdfConfig, PointsSummaryConfig, StatementConfig
 from monopoly.constants import EntryType, SharedPatterns
 from monopoly.constants.date import ISO8601
 from monopoly.identifiers import MetadataIdentifier, TextIdentifier
@@ -41,6 +41,23 @@ class Citibank(BankBase):
             total_amount_due=re.compile(r"Current Balance\s+\$\s*(?P<amount>" + SharedPatterns.COMMA_FORMAT + r")"),
             minimum_payment=re.compile(
                 r"Total Minimum Payment\s+\$\s*(?P<amount>" + SharedPatterns.COMMA_FORMAT + r")"
+            ),
+        ),
+        points_summary_config=PointsSummaryConfig(
+            program="ThankYou Points",
+            # the only row of figures under its heading:
+            # "9,000   500   4,500   0   0   0   14,000"
+            pattern=re.compile(
+                r"THANKYOU POINTS BALANCE SUMMARY(?:.*\n){1,11}?"
+                r" *(?P<previous>-?\d[\d,]*)"
+                r" +(?P<earned>-?\d[\d,]*)"
+                r" +(?P<bonus>-?\d[\d,]*)"
+                r" +(?P<adjusted>-?\d[\d,]*)"
+                r" +(?P<redeemed>-?\d[\d,]*)"
+                r" +(?P<expired>-?\d[\d,]*)"
+                r" +(?P<balance>-?\d[\d,]*)"
+                r" *$",
+                re.MULTILINE,
             ),
         ),
     )
