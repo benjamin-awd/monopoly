@@ -52,7 +52,7 @@ class TestBaseStatementIsAbstract:
         # and says "with abstract method"; 3.12+ says "without an implementation
         # for abstract method '...'"), so match only the stable substring.
         with pytest.raises(TypeError, match=r"abstract method '?perform_safety_check'?"):
-            BaseStatement(pages=[], bank_name="bank", config=config, header="")
+            BaseStatement(pages=[], bank_name="bank", config=config)
 
 
 class TestCreditFallbackMessage:
@@ -71,7 +71,7 @@ class TestCreditFallbackMessage:
             statement_date_pattern=re.compile("bar"),
             header_pattern=re.compile("baz"),
         )
-        statement = CreditStatement([PdfPage("Statement Page 1\nno totals listed here\n")], "bank", config, "header")
+        statement = CreditStatement([PdfPage("Statement Page 1\nno totals listed here\n")], "bank", config)
         statement.transactions = [_tx(10.0), _tx(20.0)]
 
         with pytest.raises(SafetyCheckError, match=r"Total amount 30\.0 cannot be found in credit statement"):

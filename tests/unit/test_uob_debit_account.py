@@ -12,7 +12,6 @@ def _accounts(*pages):
         pages=[PdfPage(raw_text="\n".join(lines)) for lines in pages],
         bank_name="uob",
         config=Uob.debit,
-        header=HEADER.lower(),
     )
     return [(t.description.split()[0], t.account) for t in statement.transactions]
 

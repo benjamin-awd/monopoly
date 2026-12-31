@@ -43,7 +43,7 @@ def _config_with_account_pattern(pattern):
 
 def _statement(pages, config):
     # BaseStatement is abstract; StubStatement is the minimal instantiable subclass
-    return StubStatement(pages=pages, bank_name="example", config=config, header="foo")
+    return StubStatement(pages=pages, bank_name="example", config=config)
 
 
 def test_account_none_when_no_pattern_configured():
@@ -148,7 +148,7 @@ def _statement_with_prev_balances(amounts):
     for card, amount, row in zip(("1111 2222 3333 4444", "5555 6666 7777 8888"), amounts, ("01", "02"), strict=True):
         lines += [f"CARD NO.: {card}", f"PREVIOUS BALANCE {amount}", f"{row} Oct SHOP {row} 10.00"]
     pages = [PdfPage(raw_text="\n".join(lines))]
-    statement = CreditStatement(pages=pages, bank_name="example", config=config, header="foo")
+    statement = CreditStatement(pages=pages, bank_name="example", config=config)
     return [t for t in statement.transactions if t.kind == TransactionKind.PREVIOUS_BALANCE]
 
 

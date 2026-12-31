@@ -1,4 +1,3 @@
-import logging
 import re
 from abc import ABC, abstractmethod
 from datetime import datetime
@@ -18,8 +17,6 @@ from monopoly.statements.description import read_description
 from monopoly.statements.number_extractor import NumberExtractor
 from monopoly.statements.row import Row, find_rows, read_dates
 from monopoly.statements.transaction import Transaction
-
-logger = logging.getLogger(__name__)
 
 
 class BaseStatement(ABC):
@@ -50,13 +47,11 @@ class BaseStatement(ABC):
         pages: list[PdfPage],
         bank_name: str,
         config: StatementConfig,
-        header: str,
         file_path: Path | None = None,
     ):
         self.config = config
         self.bank_name = bank_name
         self.pages = pages
-        self.header = header
         self.file_path = file_path
 
     def get_transactions(self) -> list[Transaction]:
@@ -127,67 +122,9 @@ class BaseStatement(ABC):
 
     @cached_property
     def column_layouts(self) -> list[ColumnLayout | None]:
-        """
-        The withdrawal/deposit geometry of each page, indexed by page number.
-
-        Computed once per statement. A page is `None` when either column is
-        missing from it, which is the same thing as having no usable geometry —
-        the two positions are only meaningful together.
-        """
-        layouts: list[ColumnLayout | None] = []
-        for page_number in range(len(self.pages)):
-            withdrawal = self.get_withdrawal_pos(page_number)
-            deposit = self.get_deposit_pos(page_number)
-            layouts.append(None if withdrawal is None or deposit is None else ColumnLayout(withdrawal, deposit))
-        return layouts
-
-    def get_withdrawal_pos(self, page_number: int) -> int | None:
-        return self._first_column_pos(self.withdrawal_columns, page_number)
-
-    def get_deposit_pos(self, page_number: int) -> int | None:
-        return self._first_column_pos(self.deposit_columns, page_number)
-
-    def _first_column_pos(self, common_names: tuple[str, ...], page_number: int) -> int | None:
-        """Return the position of the first of `common_names` found in the header."""
-        for name in common_names:
-            if (pos := self.get_column_pos(name, page_number=page_number)) is not None:
-                return pos
-        logger.debug("%s column not found in header on page %s", common_names, page_number)
-        return None
-
-    def get_column_pos(self, column_type: str, page_number: int) -> int | None:
-        pattern = re.compile(rf"{column_type}[\w()$]*", re.IGNORECASE)
-        if match := pattern.search(self.header):
-            return self.get_header_pos(match.group(), page_number)
-        return None
-
-    def get_header_pos(self, column_name: str, page_number: int) -> int | None:
-        """
-        Return position of the 'WITHDRAWAL' or 'DEPOSIT' header for a particular page.
-
-        An assumption is made here that numbers are right aligned, meaning
-        that if an amount matches with the end of the withdrawal string position,
-        the item is in fact a withdrawal
-
-        e.g.
-        ```
-        DATE         DESCRIPTION          WITHDRAWAL         DEPOSIT
-        15 OCT       bill payment             322.07
-        16 OCT       item                                     123.12
-        ```
-        """
-        header_pattern = self.config.header_pattern
-        lines = self.pages[page_number].lines
-        for line in lines:
-            if match := header_pattern.search(line):
-                header = match.string.lower()
-                header_start_pos = header.find(column_name.lower())
-                if header_start_pos == -1:
-                    continue
-                return header_start_pos + len(column_name)
-
-        logger.debug("Column header %s cannot be found on page %s", column_name, page_number)
-        return None
+        """The withdrawal and deposit columns of each page, or None for a page without both."""
+        names = self.withdrawal_columns, self.deposit_columns
+        return [ColumnLayout.find(page.lines, self.config.header_pattern, *names) for page in self.pages]
 
     @property
     def has_safety_check(self) -> bool:

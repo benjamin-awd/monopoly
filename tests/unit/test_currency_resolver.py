@@ -43,7 +43,7 @@ def _config(currency_pattern, currency="SGD"):
 
 
 def _statement(pages, config):
-    return StubStatement(pages=pages, bank_name="example", config=config, header="foo")
+    return StubStatement(pages=pages, bank_name="example", config=config)
 
 
 SECTIONS = [
@@ -140,7 +140,7 @@ DBS_MULTI = PdfPage(
 
 
 def test_dbs_consolidated_rows_take_their_sections_currency():
-    statement = DebitStatement(pages=[DBS_MULTI], bank_name="dbs", config=Dbs.consolidated, header="date")
+    statement = DebitStatement(pages=[DBS_MULTI], bank_name="dbs", config=Dbs.consolidated)
 
     assert [(t.description, t.currency) for t in statement.transactions] == [
         ("GIRO EXAMPLE PAYEE", "SGD"),

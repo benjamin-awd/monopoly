@@ -315,24 +315,13 @@ def test_get_statement_type_mixed_debit(date_pattern_analyzer: DatePatternAnalyz
     assert date_pattern_analyzer.get_statement_type() == EntryType.DEBIT
 
 
-def test_get_debit_statement_header_line(lines_before_first_transaction, date_pattern_analyzer: DatePatternAnalyzer):
-    class MockPdfPage:
-        def __init__(self, lines):
-            self.lines = lines
-
-    pages = [MockPdfPage(lines_before_first_transaction)]
-    date_pattern_analyzer.pages = pages
-    date_pattern_analyzer.matches = [MockDateMatch(line_number=22, page_number=0)]
+def test_create_header_pattern(lines_before_first_transaction, date_pattern_analyzer: DatePatternAnalyzer):
+    date_pattern_analyzer.lines_before_first_transaction = lines_before_first_transaction
     expected_regex = (
         "\\ DATE\\s+DETAILS\\ OF\\ TRANSACTIONS\\s+WITHDRAWAL\\(\\$\\)" + "\\s+DEPOSIT\\(\\$\\)\\s+BALANCE\\(\\$\\)"
     )
-    expected_raw = "DATE    DETAILS OF TRANSACTIONS     WITHDRAWAL($)    DEPOSIT($)     BALANCE($)"
 
-    result = date_pattern_analyzer.get_debit_statement_header_line(lines_before_first_transaction)
-    assert result is not None
-    raw_header, escaped_regex = result
-    assert raw_header == expected_raw
-    assert escaped_regex == expected_regex
+    assert date_pattern_analyzer.create_header_pattern().pattern == expected_regex
 
 
 def test_check_if_multiline(date_pattern_analyzer: DatePatternAnalyzer):
