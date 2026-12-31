@@ -96,9 +96,10 @@ stable per-transaction `id`):
 monopoly path/to/file.pdf --output ./out --format json
 ```
 Each transaction also carries `currency` (the statement's settlement currency),
-`posting_date`, a normalized `direction` (`"credit"`/`"debit"`), and a nullable
-`account` slot. Per-transaction FX/original-currency and account last-4 extraction
-are a planned follow-up (currently `null`).
+`posting_date`, a normalized `direction` (`"credit"`/`"debit"`), and `account`, the
+last 4 digits of its card or account. The top-level `accounts` list gives each one's
+name and amount due. These are `null` where the bank doesn't print them or isn't
+supported yet.
 
 If you need to run monopoly on a password protected file, ensure that passwords are set in the .env file:
 ```sh
