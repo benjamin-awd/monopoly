@@ -9,7 +9,7 @@ from strenum import StrEnum
 class AutoEnum(StrEnum):
     """Generates lower case values for enums e.g. CITIBANK -> citibank."""
 
-    def _generate_next_value_(self: str, *_):  # type: ignore[override]
+    def _generate_next_value_(self: str, *_):
         return self.lower()
 
 
