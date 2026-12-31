@@ -222,7 +222,8 @@ class DatePatternAnalyzer:
                 logger.debug("Balance match found")
                 if word_match := re.search(r"(\b[a-zA-Z'\s]+)", balance_match.string):
                     words = word_match[0].strip()
-                    pattern = SharedPatterns.DESCRIPTION.replace(".*?", words) + SharedPatterns.AMOUNT
+                    description = SharedPatterns.DESCRIPTION.replace(".*?", words)
+                    pattern = description + SharedPatterns.AMOUNT_EXTENDED_WITHOUT_EOL
                     logger.debug("Found words, generated pattern %s", pattern)
                     return re.compile(pattern)
         return None

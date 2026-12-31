@@ -365,9 +365,21 @@ def test_create_previous_balance_regex(date_pattern_analyzer: DatePatternAnalyze
     date_pattern_analyzer.pages = [page]
     date_pattern_analyzer.get_first_transaction_location = lambda: (0, 5)
 
-    expected = re.compile(rf"(?P<description>Balance Brought Forward)\s+{SharedPatterns.AMOUNT}")
+    expected = re.compile(rf"(?P<description>Balance Brought Forward)\s+{SharedPatterns.AMOUNT_EXTENDED_WITHOUT_EOL}")
     result = date_pattern_analyzer.create_previous_balance_regex()
     assert result == expected
+
+
+def test_previous_balance_regex_reads_a_credit_marker(date_pattern_analyzer: DatePatternAnalyzer):
+    line = "PREVIOUS BALANCE     100.00 CR"
+    date_pattern_analyzer.pages = [PdfPage(f"{line}\n" + "01 Oct   ValueVille    123.12\n" * 5)]
+    date_pattern_analyzer.get_first_transaction_location = lambda: (0, 1)
+
+    pattern = date_pattern_analyzer.create_previous_balance_regex()
+    assert pattern is not None
+    match = pattern.search(line)
+    assert match is not None
+    assert match.groupdict().get("direction") == "CR"
 
 
 def test_create_previous_balance_regex_near_top_of_page(date_pattern_analyzer: DatePatternAnalyzer):
@@ -375,7 +387,7 @@ def test_create_previous_balance_regex_near_top_of_page(date_pattern_analyzer: D
     date_pattern_analyzer.pages = [page]
     date_pattern_analyzer.get_first_transaction_location = lambda: (0, 1)
 
-    expected = re.compile(rf"(?P<description>Balance Brought Forward)\s+{SharedPatterns.AMOUNT}")
+    expected = re.compile(rf"(?P<description>Balance Brought Forward)\s+{SharedPatterns.AMOUNT_EXTENDED_WITHOUT_EOL}")
     assert date_pattern_analyzer.create_previous_balance_regex() == expected
 
 
