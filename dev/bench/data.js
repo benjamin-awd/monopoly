@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798705152620,
+  "lastUpdate": 1798707072583,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3925,6 +3925,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.75357641418,
             "range": "± 0.015476552816968567",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "323d31721acccfe05b944c19a9f901ed65a3abed",
+          "message": "refactor(statements)!: find the withdrawal and deposit columns on each page\n\nThe header line of the first page was passed from the bank to the\nstatement, then used to look up the column names again on every page. Each\npage's own header is now read once, by `ColumnLayout.find()`.\n\nThis also fixes a withdrawal read as a deposit when a later page words its\nheadings differently, e.g. \"WITHDRAWAL\" after \"WITHDRAWAL(S)\".\n\nBREAKING CHANGE: statements no longer take a `header` argument, and\n`BankBase.statement_candidates()` is replaced by `select_config()`.\n`StatementConfig.find_header()`, `config.Candidate` and the statements'\n`get_*_pos()` methods are removed.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rcy55U8hkQP9HQWkGT2m6g",
+          "timestamp": "2026-12-31T16:49:33+08:00",
+          "tree_id": "7fd793f69140301fef4772d73ca5a512c2862283",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/323d31721acccfe05b944c19a9f901ed65a3abed"
+        },
+        "date": 1798707071921,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.50922446586,
+            "range": "± 0.0020076810496680773",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.8905908848000001,
+            "range": "± 0.01887432228386595",
             "unit": "s"
           }
         ]
