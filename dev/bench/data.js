@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798707072583,
+  "lastUpdate": 1798707153607,
   "repoUrl": "https://github.com/benjamin-awd/monopoly",
   "entries": {
     "monopoly CLI performance": [
@@ -3961,6 +3961,42 @@ window.BENCHMARK_DATA = {
             "name": "Integration (10 banks)",
             "value": 0.8905908848000001,
             "range": "± 0.01887432228386595",
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "committer": {
+            "email": "benjamindornel@gmail.com",
+            "name": "Benjamin Dornel",
+            "username": "benjamin-awd"
+          },
+          "distinct": true,
+          "id": "6ab4fce7a3d75a49a21ccdb57459e50ecc8c231a",
+          "message": "fix(ocr): keep the file path after OCR\n\nOCR returned a document without its path, so `--ocr --preserve-filename`\nsaved under a generated name, and a statement date could not be read from\nthe file name.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Rcy55U8hkQP9HQWkGT2m6g",
+          "timestamp": "2026-12-31T16:50:15+08:00",
+          "tree_id": "ab69311499ee583ce43ba6a9f4b19ceb6f856736",
+          "url": "https://github.com/benjamin-awd/monopoly/commit/6ab4fce7a3d75a49a21ccdb57459e50ecc8c231a"
+        },
+        "date": 1798707153128,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Single file",
+            "value": 0.44914444796,
+            "range": "± 0.005529444291046452",
+            "unit": "s"
+          },
+          {
+            "name": "Integration (10 banks)",
+            "value": 0.7509030254400001,
+            "range": "± 0.012815563664006558",
             "unit": "s"
           }
         ]
