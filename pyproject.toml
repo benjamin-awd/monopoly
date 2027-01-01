@@ -44,7 +44,7 @@ gemini = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.10.12,<0.14"]
+requires = ["uv_build>=0.10.12,<0.15"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
